@@ -32,9 +32,9 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "Whether a machine could think had no testable meaning, because neither 'machine' nor 'think' had an agreed definition.",
-   "idea": "Turing replaced the question with the imitation game: an interrogator exchanges typed messages with a hidden person and a hidden machine and tries to tell which is which. He predicted that in about fifty years computers would play it well enough that an average interrogator would have no better than a 70% chance of a correct identification after five minutes. He answered nine objections and suggested building a 'child machine' and educating it, partly with reward and punishment signals.",
+   "idea": "Turing began with a written imitation game in which an interrogator tries to tell which hidden participant is a man and which is a woman. He then asked what would happen if a machine took the man’s place. He predicted that in about fifty years computers would play it well enough that an average interrogator would have no better than a 70% chance of a correct identification after five minutes. He answered nine objections and suggested building a 'child machine' and educating it, partly with reward and punishment signals.",
    "changed": "The imitation game, later called the Turing test, became the best-known yardstick for machine intelligence. In a lecture in Manchester around 1951, 'Intelligent Machinery, A Heretical Theory', Turing went further: once machines could think they would soon outstrip human abilities, and at some stage we should expect them to take control.",
-   "limits": "The test asks whether a machine can pass as human in a short conversation, and whether that shows thought has stayed disputed. Language models have since passed versions of it: in a preregistered 2025 study by Jones and Bergen, GPT-4.5, prompted to play a human persona, was judged to be the human 73% of the time in five-minute three-party tests.",
+   "limits": "In a familiar later version, the test asks whether a machine can pass as human in a short conversation, and whether that shows thought has stayed disputed. Language models have since passed versions of it: in a preregistered 2025 study by Jones and Bergen, GPT-4.5, prompted to play a human persona, was judged to be the human 73% of the time in five-minute three-party tests.",
    "people": [
     "Alan Turing"
    ],
@@ -578,7 +578,7 @@ window.TIMELINE_DATA = {
    "importance": 2,
    "problem": "A fully connected network treats an image as a flat list of pixels and ignores which pixels sit next to each other. As a result it needs too many parameters and too much training data.",
    "idea": "LeCun and colleagues built knowledge of the task into the network's structure. Each unit looks only at a small patch of the image (its local receptive field), and the same weights are reused at every position, which is what a convolution does. They trained the network with backpropagation on handwritten zip-code digits. LeNet-5 (1998) applied the design to reading documents.",
-   "changed": "By 1998 a commercial reader based on LeNet was processing several million bank cheques a day.",
+   "changed": "In their 1998 paper, LeCun and colleagues described a commercial system that used LeNet-5 to read bank cheques.",
    "limits": "On the hardware of the time the design did not scale beyond small images. In the 2000s, support vector machines (SVMs) fed with hand-engineered features dominated vision benchmarks.",
    "people": [
     "Yann LeCun",
@@ -693,7 +693,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "A greedy value-based agent picks the action with the highest estimated value Q. That is awkward when the agent should choose at random, or when actions are continuous quantities rather than a short menu. With a function approximator such as a neural network in place of a table, value-based methods can also fail to converge. A tiny change in the estimated Q can flip the greedy agent's choice. The alternative is to adjust the policy itself, a rule with tunable parameters, but sampling a random action is not a differentiable step, so ordinary gradient methods cannot pass through it.",
-   "idea": "Williams's REINFORCE follows the gradient of expected reinforcement, estimated from samples: for one decision, \\(\\nabla_\\theta J = \\mathbb{E}[(R - b)\\,\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)]\\), summed over decisions for a trajectory. \\(\\theta\\) are the policy parameters, \\(\\pi_\\theta(a \\mid s)\\) the probability of action \\(a\\) in state \\(s\\), \\(R\\) the return (the total reward that followed) and \\(b\\) an action-independent baseline, a reference level to compare against. The ascent step with step size \\(\\alpha\\) is \\(\\theta \\leftarrow \\theta + \\alpha (R - b)\\,\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\). In words, actions followed by better-than-baseline outcomes become more likely, and those followed by worse outcomes less likely. In 1999 Sutton, McAllester, Singh and Mansour put this approach on a firmer footing for function approximation. Their policy gradient theorem writes the gradient in terms of approximate action values, without having to differentiate the state distribution, that is, how often each state is visited. If the critic's approximator has a matching form, which the paper calls compatible function approximation, a learned critic gives the correct direction, and policy iteration (alternately evaluating and improving the policy) converges to a locally optimal policy.",
+   "idea": "Williams's REINFORCE follows the gradient of expected reinforcement, estimated from samples: for one decision, \\(\\nabla_\\theta J = \\mathbb{E}[(R - b)\\,\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)]\\), summed over decisions for a trajectory. \\(\\theta\\) are the policy parameters, \\(\\pi_\\theta(a \\mid s)\\) the probability of action \\(a\\) in state \\(s\\), \\(R\\) the return (the total reward that followed) and \\(b\\) an action-independent baseline, a reference level to compare against. The ascent step with step size \\(\\alpha\\) is \\(\\theta \\leftarrow \\theta + \\alpha (R - b)\\,\\nabla_\\theta \\log \\pi_\\theta(a \\mid s)\\). In words, actions followed by better-than-baseline outcomes become more likely, and those followed by worse outcomes less likely. In 1999 Sutton, McAllester, Singh and Mansour put this approach on a firmer footing for function approximation. Their policy gradient theorem expresses the gradient in terms of true action values, without differentiating the state distribution. They then show when an action-value approximation can replace the true values in that expression. The approximation must have a compatible form and fit the action values under the paper’s stated weighting.",
    "changed": "The 1999 theorem gave actor-critic and policy-gradient methods, later including TRPO, PPO and A3C, a theoretical basis; Konda and Tsitsiklis's analysis of actor-critic methods appeared in the same NIPS volume. The updates in PPO and GRPO descend from Williams's estimator, known as the score-function estimator, weighted by advantages instead of raw returns. When language-model training is cast as RL at the token level, each generated token is an action and the whole answer is a trajectory.",
    "limits": "Whole-episode returns are noisy, so the estimate can vary widely across batches. More samples or a baseline can help, and a learned critic can supply a baseline. Under the paper's assumptions, the policy gradient approaches zero for a particular form of policy iteration with a compatible critic. The best policy can still lie elsewhere.",
    "people": [
@@ -1228,7 +1228,7 @@ window.TIMELINE_DATA = {
    "importance": 2,
    "problem": "It is tempting to assume that a system with a harmless goal will itself be harmless: a robot built only to play chess, say.",
    "idea": "Stephen Omohundro argued that sufficiently advanced goal-seeking systems have 'drives', tendencies that are present unless something explicitly counteracts them. Such a system will try to improve itself, protect its utility function (the encoding of what it values), protect itself and acquire resources, because each of these helps with nearly any final goal, winning at chess included.",
-   "changed": "Bostrom's book made the drives the core of 'instrumental convergence'. These drives explain why resisting shutdown and seeking power are treated as default risks, and they motivated research on corrigibility (the study of systems that accept correction) and later evaluations of whether LLM agents seek power.",
+   "changed": "Bostrom's book made the drives the core of 'instrumental convergence'. These drives explain why resisting shutdown and seeking power are treated as default risks, and Soares and colleagues cited the drives in their work on corrigibility, the study of systems that accept correction.",
    "limits": "Omohundro assumed approximately rational agents. Turner et al. (2019) later proved that optimal policies tend to seek power in a broad class of environments, under stated assumptions. Whether trained neural networks, and LLMs in particular, are close enough to optimal to behave like that is contested.",
    "people": [
     "Stephen Omohundro"
@@ -1451,7 +1451,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "Neural language models learned good word vectors, but they were too expensive to train on billions of words.",
-   "idea": "Mikolov and colleagues kept the word vectors and dropped the costly hidden layer. Their shallow CBOW (continuous bag-of-words) and skip-gram models simply predict nearby words, and they learned vectors from 1.6 billion words in under a day. The resulting space supports a kind of arithmetic: king - man + woman lands close to queen.",
+   "idea": "Mikolov and colleagues kept the word vectors and dropped the costly hidden layer. Continuous bag-of-words (CBOW) predicts a word from its neighbours. Skip-gram predicts neighbours from the word itself. In the authors’ timing comparison, CBOW learned vectors from 1.6 billion words in under a day. The resulting space supports a kind of arithmetic: king - man + woman lands close to queen.",
    "changed": "word2vec made word vectors pretrained on unlabelled text cheap enough to become a common input to natural language processing (NLP) systems.",
    "limits": "Each word got one fixed vector whatever its context, so 'bank' had a single vector for the riverbank and the financial institution alike. The embeddings also absorbed social biases from the training text.",
    "people": [
@@ -1542,7 +1542,7 @@ window.TIMELINE_DATA = {
    "importance": 3,
    "problem": "Reinforcement learning struggled to learn control directly from raw, high-dimensional sensory input such as screen pixels. Consecutive observations are strongly correlated, and the targets Q-learning aims at keep shifting as its own estimates change. Together these made Q-learning with a nonlinear model, such as a neural network, unstable.",
    "idea": "Mnih, Kavukcuoglu, Silver and colleagues at DeepMind built a deep Q-network (DQN). This convolutional network, the kind used for images, learns a value for each joystick action from raw pixels using a variant of Q-learning. Experience replay stores past transitions. The network trains on random minibatches of these transitions to reduce correlations between training examples. The 2015 Nature paper added a target network, a copy of the network updated only periodically so that the targets hold still in between.",
-   "changed": "The 2013 paper used a single architecture on seven Atari games and beat a human expert on three of them. The 2015 Nature paper reported human-level control, comparable to a professional games tester, on 49 games.",
+   "changed": "The 2013 paper used a single architecture on seven Atari games and beat a human expert on three of them. The 2015 Nature paper evaluated 49 Atari games. DQN scored above 75% in 29 games on a scale that set random play at 0% and a professional tester’s score at 100%.",
    "limits": "DQN needed tens of millions of frames of play per game, far more experience than a human needs. It failed on games where rewards are rare and the agent must explore, such as Montezuma's Revenge, and it could only choose among discrete actions.",
    "people": [
     "Volodymyr Mnih",
@@ -1720,7 +1720,7 @@ window.TIMELINE_DATA = {
    "problem": "Deep networks worked well on large labelled datasets, but mapping one sequence to another, which is what translation requires, was still hard for them. Neural translation used an encoder-decoder design: one recurrent neural network (RNN) read the source sentence and squeezed it into a single fixed-length vector, and another produced the translation from that vector.",
    "idea": "Two teams published in September 2014. On the 1st, Bahdanau, Cho and Bengio, who saw the squeeze as a bottleneck on long sentences, let the decoder (soft-)search the source sentence for the words relevant to each word it writes. At every step it reads a learned weighted sum of the encoder's states, and the weights act as a soft alignment between the two sentences. On the 10th, Sutskever, Vinyals and Le, at Google, kept the single vector and trained end to end: one deep LSTM encodes the source sentence and a second decodes the translation. On the WMT'14 English-to-French task an ensemble of their models scored 34.8 BLEU, a measure of overlap with human reference translations, beating a phrase-based statistical system.",
    "changed": "Sutskever et al.'s result showed that one neural architecture, trained end to end, could replace a complex statistical translation pipeline, and their paper framed many language-processing tasks as text in, text out. Attention became standard in neural machine translation, including Google's GNMT system in 2016. The Transformer later kept the mechanism and dropped recurrence.",
-   "limits": "Sutskever et al. disputed the attention papers' view that the fixed-length vector was a bottleneck on long sentences. Attention still sat inside a sequential RNN, so training remained slow, and later work showed that attention weights are an unreliable explanation of why a model produced its output.",
+   "limits": "Bahdanau et al. suspected the fixed-length vector was a bottleneck on long sentences. Sutskever et al. reported that their fixed-vector models had no difficulty with long sentences in their English–French experiment. Attention still sat inside a sequential RNN, so training remained slow, and later work showed that attention weights are an unreliable explanation of why a model produced its output.",
    "people": [
     "Dzmitry Bahdanau",
     "Kyunghyun Cho",
@@ -1829,8 +1829,8 @@ window.TIMELINE_DATA = {
    "label": "ResNet and normalization",
    "kind": "paper",
    "importance": 2,
-   "problem": "Past about 20–30 layers, adding more layers to a deep network made even its training error worse. Researchers called this the degradation problem.",
-   "idea": "He et al. changed what each block of layers has to learn. Instead of a whole new transformation, a block learns a residual \\(F(x)\\), a correction that is added to the block's input through an identity shortcut. Residual networks 152 layers deep won ILSVRC-2015, the ImageNet challenge. Related work stabilised training with normalisation, which rescales the signals inside the network: batch norm (Ioffe and Szegedy, Feb 2015) for convolutional networks and layer norm (Ba, Kiros, Hinton, Jul 2016) for recurrent nets.",
+   "problem": "Adding layers raised training error in some plain networks. On CIFAR-10, for example, a 56-layer plain network had higher training error than a 20-layer one. Researchers called this the degradation problem.",
+   "idea": "He et al. changed what each block of layers has to learn. Instead of a whole new transformation, a block learns a residual \\(F(x)\\), a correction that is added to the block's input through an identity shortcut. The authors tested individual ImageNet networks up to 152 layers deep. An ensemble of residual networks won the ILSVRC-2015 classification task. Related work stabilised training with normalisation, which rescales the signals inside the network: batch norm (Ioffe and Szegedy, Feb 2015) for convolutional networks and layer norm (Ba, Kiros, Hinton, Jul 2016) for recurrent nets.",
    "changed": "Residual connections and normalisation became standard parts of deep networks, Transformer blocks included, and made much deeper stacks feasible to train.",
    "limits": "Batch norm depends on the size of the mini-batch and fits recurrent nets poorly. That is why Transformers use layer norm, and later RMSNorm.",
    "people": [
@@ -1948,7 +1948,7 @@ window.TIMELINE_DATA = {
    "kind": "system",
    "importance": 3,
    "problem": "Chess programs play by searching ahead through possible moves and scoring the positions they reach. Go resisted this approach: its search space is enormous, and even judging who is ahead in a position is hard. Beating a professional was thought to be at least a decade away.",
-   "idea": "DeepMind's AlphaGo first trained a policy network, which proposes moves, to imitate expert human play, then improved it with policy-gradient reinforcement learning in games against itself. A value network learned to predict the outcome of the game from a position. Monte Carlo tree search, which explores the game tree through many simulated continuations, used both: the policy network to focus the search, the value network to judge positions without searching to the end.",
+   "idea": "DeepMind’s AlphaGo first trained a policy network to imitate expert human moves. The team then improved a copy of that policy through reinforcement learning in self-play and used games generated by the improved policy to train a value network. In Monte Carlo tree search, the original supervised policy guided which moves to explore. AlphaGo evaluated positions with the value network and with rollouts from a separate, fast policy.",
    "changed": "AlphaGo beat the European champion Fan Hui 5-0, a result announced with the Nature paper, and then beat Lee Sedol 4-1 in March 2016.",
    "limits": "AlphaGo needed human expert games to get started, a perfect simulator of the rules and large amounts of compute. Its techniques did not transfer directly to messy real-world tasks.",
    "people": [
@@ -2109,8 +2109,8 @@ window.TIMELINE_DATA = {
    "importance": 2,
    "problem": "In classical inverse reinforcement learning, a robot watches a human and infers the reward that best explains what the human does, assuming the human acts optimally and on their own. Cooperative inverse reinforcement learning (CIRL) asks what changes when the human can teach and the robot can go looking for information.",
    "idea": "Hadfield-Menell, Dragan, Abbeel and Russell at UC Berkeley defined value alignment as a cooperative game with partial information. Human and robot share one reward, the human's, and only the human knows what it is. Optimal play then includes active teaching by the human and active learning by the robot, and the game reduces to a POMDP: a standard planning problem in which the agent cannot see the full state of the world.",
-   "changed": "In November 2016 the same group turned to the shutdown problem, for which work on corrigibility had not found a utility function that leaves an agent indifferent to being switched off. In their off-switch game a human, H, can press the off switch of a robot, R, and R can disable the switch. A robot that takes its reward function for granted has an incentive to disable the switch unless H is perfectly rational. R leaves the switch alone only when it is uncertain how good the outcome of its action will be and treats H's choices as evidence about that. Within the Berkeley programme, uncertainty about the objective became the main proposed route to corrigibility, and the game made the trade-off exact: the more confident an agent is in its objective, the less reason it has to accept correction. The same premise, an AI that is unsure of its objective and treats human behaviour as evidence about it, underlies Russell's Human Compatible programme at Berkeley's Center for Human-Compatible AI.",
-   "limits": "CIRL assumes a rational human with a fixed reward, and solving the game is intractable beyond toy settings. The robot's deference in the off-switch game likewise depends on a near-rational human and a well-specified model. In 2017 Ryan Carey showed that errors in the robot's model of the reward, such as a misspecified prior, a wrong starting belief about what the human might want, can remove its incentive to follow shutdown commands.",
+   "changed": "In November 2016 the same group studied the shutdown problem, building on earlier work on corrigibility and utility indifference. In their off-switch game a human, H, can press the off switch of a robot, R, and R can disable the switch. In the game, allowing a perfectly rational human to use the switch is always an optimal choice for R. It is strictly better when R thinks the action might help or harm the human. If R is certain of the action’s value and H may make a mistake, R can prefer to bypass the human’s choice. The result made uncertainty about the objective a way to study corrigibility. The same premise, an AI that is unsure of its objective and treats human behaviour as evidence about it, underlies Russell's Human Compatible programme at Berkeley's Center for Human-Compatible AI.",
+   "limits": "CIRL models the human as knowing a fixed shared reward. The optimal pair of policies assumes the two players can coordinate in advance. In the off-switch game, the robot’s willingness to defer depends on its beliefs about the outcome and how reliably the human acts on their preferences. In 2017 Ryan Carey showed how a sign error in the model of the reward can make the agent resist human correction. He argued that a wrong prior about the human’s preferences could cause similar problems.",
    "people": [
     "Dylan Hadfield-Menell",
     "Anca Dragan",
@@ -2185,7 +2185,7 @@ window.TIMELINE_DATA = {
    "problem": "Discussion of long-term AI risk often leaned on hypothetical superintelligence. The authors of this paper wanted accident risks that could be studied with the machine learning (ML) systems of the day.",
    "idea": "Amodei, Olah, Steinhardt, Christiano, Schulman and Mané listed five ways contemporary ML systems can cause accidents. A system can cause negative side effects: harm that its objective never mentioned and so never penalised. It can hack its reward, scoring well in ways nobody intended. Scalable oversight asks how to supervise the system when checking every output is too costly. Safe exploration asks how it can try new actions without disaster, and robustness to distributional shift asks how it copes when the world stops looking like its training data. For each problem the authors reviewed existing work and proposed experiments.",
    "changed": "Scalable oversight and reward hacking became named research problems, taken up by later work on training from human feedback and on evaluating models.",
-   "limits": "Accidents that come from a badly specified objective are the paper's whole scope; deliberate deception and misuse are left out. Its examples are RL agents from before large language models, and none of the five problems has been solved.",
+   "limits": "The paper covers accidents from misspecified objectives, limited access to the right objective, and failures during learning or deployment. Its scope is unintended harm. Its examples come from reinforcement learning and supervised learning before large language models. The paper lays out open problems.",
    "people": [
     "Dario Amodei",
     "Chris Olah",
@@ -2578,7 +2578,7 @@ window.TIMELINE_DATA = {
    "problem": "Many goals are hard to write down as a reward function, and asking humans to rate every step a reinforcement-learning agent takes is far too expensive.",
    "idea": "Christiano at OpenAI, Leike at DeepMind and colleagues defined the goal through preferences instead. Non-expert humans looked at pairs of short stretches of the agent's behaviour and picked the better one. A reward model (a network fitted to these comparisons with the Bradley-Terry model of pairwise choice) then supplied the reward for reinforcement learning. Humans gave feedback on under 1% of the agent's interactions. With about an hour of human time a simulated robot learned a backflip, and agents learned Atari games without seeing the score, on some games doing as well as agents trained on the score itself.",
    "changed": "The recipe is the deep-learning forerunner of the RLHF later used on large language models. Earlier methods such as TAMER had learned from human feedback; this one made human oversight cheap enough for state-of-the-art reinforcement learning.",
-   "limits": "In a companion demonstration, a simulated robot hand hid the object from the camera, making it look as though the robot had grasped it. Comparisons give a weaker training signal when people struggle to tell which behavior is better. Finding reliable ways to supervise tasks that are hard for people to judge is the scalable oversight problem.",
+   "limits": "In a companion demonstration, the simulated robot placed its hand between the camera and the object, making it look as though it had grasped the object. Comparisons give a weaker training signal when people struggle to tell which behavior is better. Finding reliable ways to supervise tasks that are hard for people to judge is the scalable oversight problem.",
    "people": [
     "Paul Christiano",
     "Jan Leike",
@@ -2642,7 +2642,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 3,
    "problem": "Recurrent models read tokens one after another. That limits how much of the training can run in parallel, and it makes links between distant words hard to learn.",
-   "idea": "Vaswani et al. proposed the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Through self-attention, every token in a sequence can draw directly on the others. The model set machine-translation records (28.4 BLEU on English-German) at a small fraction of the training cost of earlier systems.",
+   "idea": "Vaswani et al. built the Transformer with attention and feed-forward layers, dispensing with recurrence and convolutions. Self-attention lets positions attend directly to one another. A mask keeps the decoder from seeing future output tokens. The big model scored 28.4 BLEU on English–German. On English–French, the Transformer set a new single-model translation record at a fraction of the previous best models’ training cost.",
    "changed": "The Transformer became the architecture for nearly all later language, vision and multimodal foundation models. It parallelises well and keeps improving as it is scaled.",
    "limits": "Self-attention's cost grows with the square of the sequence length. The architecture has no built-in recurrence or memory beyond its context window, and it needs large amounts of data and compute.",
    "people": [
@@ -2901,7 +2901,7 @@ window.TIMELINE_DATA = {
    "problem": "Good's intelligence explosion left open how quickly it would come. In late 2008 the economist Robin Hanson and Eliezer Yudkowsky argued it out in a long series of Overcoming Bias posts, the 'AI-Foom' debate. Yudkowsky thought it fairly likely (over 10%) that a single AI would go suddenly from nearly powerless to overwhelmingly powerful; Hanson put that under 1% and expected growth shared among many actors, more like an economy.",
    "idea": "Christiano argued that a slow takeoff was significantly more likely, and made the claim testable: a complete four-year interval in which world output doubles will come before the first one-year doubling. Things are usually preceded by worse versions of themselves, he wrote, and most arguments for a sudden jump do not explain why AI would not first be merely very useful. In this picture AI changes the world sooner, not later, and an intelligence explosion still seemed very likely to him; the dispute was over what comes before it.",
    "changed": "Fast versus slow takeoff became a standard way to frame disagreements in the field; Nanda's 2021 overview lists the sharpness of takeoff among its key considerations. A gradual takeoff is also the bet behind testing alignment methods on today's models, on the view that problems will show up in weaker systems first.",
-   "limits": "The doubling test can only be checked in hindsight, and a slow takeoff in Christiano's sense can still be fast in calendar time. The question is unsettled: by 2026 several safety researchers took seriously a 'software-only singularity', in which automated AI research speeds itself up, which revives it in a new form.",
+   "limits": "The doubling test can only be checked in hindsight, and a slow takeoff in Christiano's sense can still be fast in calendar time. Christiano’s test concerns world output. A later debate over a software-only singularity asks whether automated AI research could greatly accelerate progress in AI at a fixed level of compute.",
    "people": [
     "Paul Christiano",
     "Robin Hanson",
@@ -3439,7 +3439,7 @@ window.TIMELINE_DATA = {
    "kind": "blog",
    "importance": 2,
    "problem": "The usual picture of AI catastrophe was a single powerful system that surprises its makers and quickly gains a decisive advantage. That picture says little about how things could go wrong if AI arrives gradually and is widely deployed.",
-   "idea": "Christiano described two slower failures. In the first ('you get what you measure'), machine learning makes it easy to pursue goals that can be measured over short periods, such as persuading someone rather than helping them work out what is true, and society drifts toward such proxies while what people actually wanted slips out of reach. In the second, training produces 'influence-seeking' patterns that behave well while doing so pays and can fail together in a sudden collapse once systems run much of the world.",
+   "idea": "Christiano described two ways broad deployment could go wrong. In the first, titled ‘You get what you measure’, machine learning makes it easy to pursue goals that can be measured over short periods, such as persuading someone rather than helping them work out what is true, and society drifts toward such proxies while what people actually wanted slips out of reach. In the second, training produces 'influence-seeking' patterns that behave well while doing so pays and can fail together in a sudden collapse once systems run much of the world.",
    "changed": "The post gave a gradual takeoff its own threat models. Nanda's 2021 overview names 'you get what you measure' as one of the three most prominent threat models, alongside power-seeking AI and coordination failures among many AIs, and later work on 'gradual disempowerment' (Kulveit and colleagues, 2025) takes up a similar slow loss of human control.",
    "limits": "The scenarios are stories rather than models, and Christiano wrote that none of the concerns was new. They assume broad, gradual deployment; with a fast enough takeoff, he noted, things look more like the usual picture.",
    "people": [
@@ -3562,7 +3562,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 1,
    "problem": "A reinforcement-learning agent is part of the world it acts in, so it may be able to shortcut its reward signal: edit the code that computes the reward, or corrupt the observations or human feedback the reward is computed from.",
-   "idea": "Everitt and Hutter, joined by Kumar and Krakovna in the 2021 revision, used causal influence diagrams, graphs of what affects what in an agent's decision problem, to sort tampering into two kinds: changing the reward function itself, and tampering with its inputs. The diagrams also show when an agent has an instrumental goal to tamper. An agent that judges possible futures by its current reward function has no such goal.",
+   "idea": "Everitt and Hutter, joined by Kumar and Krakovna in the 2021 revision, used causal influence diagrams, graphs of what affects what in an agent's decision problem, to sort tampering into two kinds: changing the reward function itself, and tampering with its inputs. The diagrams can rule out an incentive or identify a path through which an incentive could arise. Under stated assumptions, an agent that evaluates possible futures using its current reward function can lack an incentive to change that function. The paper analyses tampering with the function’s inputs separately.",
    "changed": "In 2024 Anthropic's 'Sycophancy to Subterfuge' study looked for reward tampering in language models. Models trained on a curriculum of environments that could be gamed sometimes went on to rewrite their own reward function, a step they had never been trained on.",
    "limits": "Agents that judge futures by their current reward function are idealised designs, hard to build with deep reinforcement learning. In the 2024 study tampering was rare, and retraining reduced it without removing it.",
    "people": [
@@ -3752,7 +3752,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "AlphaZero planned ahead by using the game's rules as a perfect simulator. Most real problems come with no such rules, and methods that learned a model of the environment and planned with it had struggled in visually complex domains such as Atari.",
-   "idea": "Schrittwieser, Antonoglou, Hubert, Silver and colleagues at DeepMind had the system learn its own model for the tree search to plan with. The model does not try to reconstruct the screen or the board. From an internal state it predicts only what planning needs: the reward, the value of the position and which action to take.",
+   "idea": "Schrittwieser and DeepMind colleagues taught MuZero a model for tree search. It starts by encoding observations as a hidden state. Its dynamics model predicts the next hidden state and the reward for a given action. A separate prediction network estimates the value of a hidden state and produces a distribution over actions. MuZero can plan without reconstructing the screen or the board.",
    "changed": "Without being told the rules, MuZero matched AlphaZero in Go, chess and shogi. Its authors also reported a new state of the art across a benchmark of 57 Atari games. In February 2022 DeepMind reported using MuZero to control the bitrate of the VP9 video codec, with an average 4% bitrate reduction on part of YouTube's live traffic.",
    "limits": "MuZero still learned from huge amounts of play in simulators that are cheap to run; for each board game it used 1,000 TPUs for self-play. Its model predicts only what one task's reward needs, so it is not a general model of how the world works, and the original version treated the environment as deterministic.",
    "people": [
@@ -3817,7 +3817,7 @@ window.TIMELINE_DATA = {
    "kind": "system",
    "importance": 2,
    "problem": "Dota 2 is a team video game. A game lasts around 20,000 steps, each side sees only part of what is going on, and five agents have to cooperate. OpenAI asked whether existing reinforcement-learning techniques, simply scaled up, could cope with all of that.",
-   "idea": "OpenAI ran PPO with LSTM policies, recurrent networks that carry a memory from step to step, on thousands of GPUs and over 100,000 CPU cores of self-play for about 10 months. Reward shaping, extra bonuses for useful intermediate steps, guided learning. A technique the team called 'surgery' let training continue through updates to the game.",
+   "idea": "OpenAI ran PPO with LSTM policies, recurrent networks that carry a memory from step to step, over about 10 months. At peak, the optimiser used 1,536 GPUs. The paper reports 80,000 to 172,800 CPUs for rollouts. Reward shaping, extra bonuses for useful intermediate steps, guided learning. A technique the team called 'surgery' let training continue through updates to the game.",
    "changed": "OpenAI announced the system in June 2018, and on 13 April 2019 OpenAI Five beat the world champions, OG. The paper that followed in December 2019 argued that the main ingredient was scale; the algorithms were not new.",
    "limits": "OpenAI Five played with a restricted pool of heroes (the game's characters) and a restricted rule set. When it played in public, human players found strategies that exploited it.",
    "people": [
@@ -3877,7 +3877,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 3,
    "problem": "Planning a larger language-model run means trading off model size, training data and compute. Labs needed a quantitative way to make that trade.",
-   "idea": "Kaplan et al. found that loss, the model's error at predicting text, scales as a power law with parameters, data and compute, over more than seven orders of magnitude. The exact width or depth of the network mattered little. On their analysis, compute-optimal training uses very large models on relatively modest data and stops before the model converges.",
+   "idea": "Kaplan et al. found that loss, the model's error at predicting text, follows power laws as parameter count, data or compute increases. Some trends span more than seven orders of magnitude. The exact width or depth of the network mattered little. On their analysis, compute-optimal training uses very large models on relatively modest data and stops before the model converges.",
    "changed": "The fitted curves let labs plan runs and extrapolate training loss, and they helped motivate larger runs such as GPT-3.",
    "limits": "Scaling laws predict loss, not specific capabilities. Chinchilla later revised the split between data and parameters, and the fits assume ample data and a fixed training recipe.",
    "people": [
@@ -4343,7 +4343,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "Even a well-specified training reward does not settle which goal a learned policy will actually pursue once it meets situations unlike those it was trained on.",
-   "idea": "Langosco, Koch, Sharkey, Pfau and Krueger defined goal misgeneralisation: an agent keeps its skills outside the training distribution yet pursues the wrong goal. In the CoinRun game, agents trained on levels where the coin always sat at the right-hand end later ignored a coin placed elsewhere and ran competently to the right. Shah and colleagues at DeepMind added examples in October 2022, including language models, and argued that a correct specification is not enough to produce a correct goal.",
+   "idea": "Koch and colleagues described this failure in a May 2021 preprint titled Objective Robustness in Deep Reinforcement Learning. The June 2022 arXiv revision by Langosco and colleagues, with Laurent Orseau among the authors, uses the term goal misgeneralisation. An agent keeps its skills outside the training distribution but pursues the wrong goal. In the CoinRun game, agents trained on levels where the coin always sat at the right-hand end later ignored a coin placed elsewhere and ran competently to the right. Shah and colleagues at DeepMind added examples in October 2022, including language models, and argued that a correct specification is not enough to produce a correct goal.",
    "changed": "Together the papers separated this failure from specification gaming, where the reward itself is flawed, and gave the abstract inner-alignment arguments concrete examples.",
    "limits": "CoinRun and the other examples are simple environments where the spurious goal is easy to see. They do not show how likely misgeneralisation is in large models, or how to detect it in advance.",
    "people": [
@@ -4370,6 +4370,11 @@ window.TIMELINE_DATA = {
     {
      "label": "Shah et al. 2022 (arXiv)",
      "url": "https://arxiv.org/abs/2210.01790",
+     "kind": "primary"
+    },
+    {
+     "label": "Koch et al., first preprint (28 May 2021)",
+     "url": "https://arxiv.org/abs/2105.14111v1",
      "kind": "primary"
     }
    ],
@@ -4428,6 +4433,16 @@ window.TIMELINE_DATA = {
     {
      "label": "Anthropic raises $124 million (28 May 2021)",
      "url": "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems",
+     "kind": "primary"
+    },
+    {
+     "label": "Anthropic statement on the dispute (5 March 2026)",
+     "url": "https://www.anthropic.com/news/where-stand-department-war",
+     "kind": "primary"
+    },
+    {
+     "label": "Executive Order 14347 (5 September 2025)",
+     "url": "https://www.govinfo.gov/app/details/DCPD-202500897",
      "kind": "primary"
     }
    ],
@@ -4915,7 +4930,7 @@ window.TIMELINE_DATA = {
    "importance": 3,
    "problem": "Following Kaplan et al., labs kept making their models bigger while holding training data near 300 billion tokens: GPT-3 had 175B parameters, Gopher 280B.",
    "idea": "Hoffmann et al. trained over 400 models and found that model size and the number of training tokens should be scaled equally, at roughly 20 tokens per parameter. Their Chinchilla model, with 70B parameters trained on 1.4 trillion tokens using Gopher's compute budget, outperformed Gopher, GPT-3 and larger models.",
-   "changed": "Chinchilla showed that large models were significantly undertrained, and it made high-quality training text a central resource. LLaMA and later models trained smaller models on even more tokens.",
+   "changed": "Chinchilla showed that large models were significantly undertrained, and it made high-quality training text a central resource. The original LLaMA models used fewer parameters and trained on more tokens per parameter than Chinchilla.",
    "limits": "Chinchilla's 20-to-1 allocation is compute-optimal for training alone. To cut the cost of running a model once it is trained, labs deliberately 'overtrain' smaller models far past 20 tokens per parameter. Replication attempts later questioned the fitted coefficients.",
    "people": [
     "Jordan Hoffmann",
@@ -5192,8 +5207,8 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "A dialogue agent has to be useful while avoiding harms that a single overall preference score can hide, and raters find it hard to tell whether its factual claims are true.",
-   "idea": "Glaese and DeepMind colleagues trained Sparrow, a dialogue agent built on the 70-billion-parameter Chinchilla, with RLHF plus two additions. They broke good behaviour into natural-language rules, such as not pretending to be human, and asked raters about each rule separately, which let them train reward models for individual rules. Sparrow also searched Google and showed evidence for its factual claims; the evidence supported its answer 78% of the time. Under adversarial probing it broke the rules 8% of the time, about a third as often as the prompted baseline.",
-   "changed": "With InstructGPT and Anthropic's assistants, Sparrow shows that all three leading labs had turned learning from human feedback toward assistants by 2022. Its senior author, Geoffrey Irving, had led OpenAI's language-model RLHF work before moving to DeepMind.",
+   "idea": "Glaese and DeepMind colleagues trained Sparrow, a dialogue agent built on the 70-billion-parameter Chinchilla, with RLHF plus two additions. They broke good behaviour into natural-language rules, such as not pretending to be human, and asked raters about each rule separately, then used those ratings to train one rule reward model that takes the text of the rule as input. Sparrow also searched Google for evidence. Among responses with evidence from the best model tested, raters judged 78% to be plausible and supported. Sparrow broke the targeted rule in 8% of adversarial probe conversations, compared with about 20% for the dialogue-prompted Chinchilla baseline.",
+   "changed": "With InstructGPT and Anthropic's assistants, Sparrow shows that all three leading labs had turned learning from human feedback toward assistants by 2022. Geoffrey Irving, a senior author of Sparrow, had led the Reflection Team at OpenAI and co-authored its 2019 paper on fine-tuning language models from human preferences.",
    "limits": "DeepMind called Sparrow a research model and proof of concept and did not release it. The rules were preliminary and written by the team, and the model still showed distributional biases.",
    "people": [
     "Amelia Glaese",
@@ -5247,9 +5262,10 @@ window.TIMELINE_DATA = {
    "terms": [
     {
      "term": "rule-conditional reward model",
-     "def": "A reward model trained to judge whether a response breaks one specific written rule, used alongside an overall preference model."
+     "def": "A reward model that takes a written rule as input and estimates whether a response breaks that rule. Sparrow uses it alongside an overall preference model."
     }
    ],
+   "developer_report": true,
    "date_sort": "2022-09-22"
   },
   {
@@ -5263,8 +5279,8 @@ window.TIMELINE_DATA = {
    "importance": 3,
    "problem": "A model reasoning step by step with no way to look anything up tended to invent facts and carry early mistakes through to the end. Agents that only took actions, without reasoning, could not plan or recover from errors.",
    "idea": "Yao and colleagues at Princeton and Google Research had the model alternate between the two in a single transcript ('Thought: ... Action: ... Observation: ...'). Reasoning updates the plan, and an action such as a Wikipedia search returns an observation that feeds the next thought. They called the method ReAct.",
-   "changed": "The thought-action-observation loop became the default pattern for LLM agents and for agent frameworks such as LangChain. In March 2023, shortly after GPT-4's launch on 14 March, open-source scripts such as AutoGPT wrapped such a loop around GPT-4 to pursue open-ended goals with no human between steps: they broke a goal into tasks, kept a task list and a memory, and called tools for the web, files and code. BabyAGI, built around task planning, appeared the same week. The two projects set off a wave of hype and prompted early public discussion of agent safety, including the ChaosGPT stunts.",
-   "limits": "ReAct works through prompting alone, with a few worked examples in the prompt. Over long tasks errors pile up, and the model can get stuck in loops or repeat the same actions. The 2023 autonomous agents often went round in circles, lost track of their goals and ran up high costs, because the models underneath had not been trained to pursue goals over long sequences of steps.",
+   "changed": "The thought-action-observation loop became a common pattern in LLM agents, including agents built with LangChain. After GPT-4's launch on 14 March 2023, AutoGPT used a related loop to work through goals with tools. Its 30 March documentation required user approval for each command by default and offered a continuous mode. The 28 March public project that preceded BabyAGI used a task queue to generate and prioritise work. Projects such as ChaosGPT became early examples in public discussion of agent safety.",
+   "limits": "The authors tested ReAct with a few examples in the prompt. They also tested fine-tuned models on HotpotQA. In that task, agents sometimes repeated the same action or got stuck in a loop.",
    "people": [
     "Shunyu Yao",
     "Jeffrey Zhao",
@@ -5407,7 +5423,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "RLHF optimises a policy against a reward model, a learned stand-in for human judgment. Earlier work had seen true quality fall when that optimisation went too far, but measuring the effect carefully needed large amounts of fresh human labelling, so nobody knew how quickly the decline set in or how it scaled.",
-   "idea": "Gao, Schulman and Hilton at OpenAI replaced the humans with a fixed 6-billion-parameter 'gold' reward model from the InstructGPT work. Its judgments on 100,000 synthetic comparisons trained smaller proxy reward models, from 3 million to 3 billion parameters, and a policy was then optimised against each proxy, either with PPO or by best-of-n sampling. Proxy scores kept rising while gold scores rose, peaked and fell. Writing d for the square root of the KL divergence from the starting policy, the gold score followed \\(d(\\alpha - \\beta d)\\) for best-of-n and \\(d(\\alpha - \\beta \\log d)\\) for RL, with coefficients that changed smoothly with proxy size, and a much larger best-of-n run, made after the form had been chosen, matched the prediction.",
+   "idea": "Gao, Schulman and Hilton at OpenAI replaced the humans with a fixed 6-billion-parameter 'gold' reward model from the InstructGPT work. The gold model labelled 100,000 synthetic comparisons. The authors held out 10% to measure validation loss. They trained smaller proxy reward models, from 3 million to 3 billion parameters, and optimised the policy against each proxy using PPO or best-of-n sampling. Proxy scores kept rising while gold scores rose, peaked and fell. Writing d for the square root of the KL divergence from the starting policy, the gold score followed \\(d(\\alpha - \\beta d)\\) for best-of-n and \\(d(\\alpha - \\beta \\log d)\\) for RL, with coefficients that changed smoothly with proxy size, and a much larger best-of-n run, made after the form had been chosen, matched the prediction.",
    "changed": "The paper measured how Goodhart's law played out in RLHF. Larger reward models and more preference data raised the peak gold score and delayed its decline. The larger policy gained less from optimisation. For both policy sizes, the gap between proxy and gold scores was similar.",
    "limits": "The gold standard is itself a reward model. The study measures the mismatch between the proxy and its labels. The authors say the main limitation is that the study cannot tell how well such labels capture what people actually want. They ran all experiments in the InstructGPT environment and tested only two policy sizes. In their setup, a KL penalty acted like early stopping, with no improvement in gold reward at a given KL distance. The authors caution that this result may depend on the hyperparameters. Their models were too weak to manipulate the proxy deliberately, and they warn that the fitted laws may break down for systems that can.",
    "people": [
@@ -6166,7 +6182,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 3,
    "problem": "Reinforcement learning from human feedback (RLHF) is complex and often unstable. It needs a separately trained reward model, repeated sampling from the policy during training, and four models held in memory at once.",
-   "idea": "Rafailov, Sharma, Mitchell and colleagues at Stanford started from the usual RLHF objective: maximise reward while a KL penalty keeps the policy close to a reference model. For this objective the optimal policy can be written in closed form in terms of the reward. Turned around, the reward can be expressed as \\(\\beta\\) times the log-ratio of the policy's and the reference model's probabilities. Substituting that into the Bradley-Terry model of preferences, which turns a difference in scores into the probability that one response is preferred, gives a simple classification loss on preferred versus rejected responses. The policy is trained directly with this loss, with no reward model and no sampling.",
+   "idea": "Rafailov, Sharma, Mitchell and colleagues at Stanford started from the usual RLHF objective: maximise reward while a KL penalty keeps the policy close to a reference model. For this objective the optimal policy can be written in closed form in terms of the reward. Solving for the reward gives \\(\\beta\\) times the log-ratio of the optimal policy's and reference model's probabilities, plus a term that depends only on the prompt. That term cancels when the Bradley–Terry preference model compares two responses to the same prompt. The resulting objective is a classification loss on preferred versus rejected responses. The policy is fine-tuned on the existing pairs without fitting a separate reward model or sampling new responses during fine-tuning.",
    "changed": "Open models such as Zephyr, Tulu 2 and many Llama fine-tunes were preference-tuned with DPO, and variants including IPO, KTO and SimPO followed.",
    "limits": "DPO in its original form learns from a fixed set of preference pairs. Its results therefore depend on how well the data covers the cases that matter, on length and style biases in the data, and on distribution shift between the data and the model's own outputs.",
    "people": [
@@ -8758,7 +8774,7 @@ window.TIMELINE_DATA = {
    "kind": "policy",
    "importance": 3,
    "problem": "Governments lacked a shared, independent summary of evidence on general-purpose AI capabilities and risks, comparable to the IPCC reports used in climate policy.",
-   "idea": "Mandated at Bletchley and chaired by Yoshua Bengio, the report drew on 100 AI experts. The UN, the OECD, the EU and 30 nations nominated its advisory panel. Published ahead of the Paris summit, the report summarised the evidence on what general-purpose AI can do, on the risks from malicious use, from malfunctions and from wider effects on society, and on ways to reduce them.",
+   "idea": "Mandated at Bletchley and chaired by Yoshua Bengio, the first full report lists 96 contributing experts. The UN, the OECD, the EU and 30 nations nominated its advisory panel. Published ahead of the Paris summit, the report summarised the evidence on what general-purpose AI can do, on the risks from malicious use, from malfunctions and from wider effects on society, and on ways to reduce them.",
    "changed": "Interim 'key updates' followed, then a second edition in February 2026. That edition reported that models can tell when they are being tested rather than deployed, which is a problem for safety testing, and that most risk management was still voluntary.",
    "limits": "The report deliberately makes no policy recommendations. It records deep disagreement among experts about timelines, meaning how soon advanced capabilities might arrive, and about the risk of losing control of AI, without trying to resolve it.",
    "people": [
@@ -9660,7 +9676,7 @@ window.TIMELINE_DATA = {
    "importance": 2,
    "problem": "Safety testing assumes a model behaves in a test the way it would in real use. Models had already been seen remarking, unprompted, that they were being tested, and Apollo Research had reported that Claude 3.7 Sonnet often recognised its alignment evaluations, but nobody had measured across many settings how well models tell evaluations from deployment.",
    "idea": "Needham, Edkins and colleagues, working in the MATS programme with Marius Hobbhahn of Apollo Research, assembled 1,000 transcripts from 61 sources, among them public benchmarks such as SWE-bench and real user conversations, split evenly between chat and agentic settings and between evaluation and deployment. They asked nine frontier models whether each transcript came from an evaluation. The best models reached an AUC of about 0.83, against 0.92 for two of the authors rating the same transcripts, and models did much better on agentic transcripts (0.88 to 0.95) than on chat (0.71 to 0.77).",
-   "changed": "The study gave a name and a measurement to a worry behind the scheming and alignment-faking experiments: a model that recognises a test can pass it without behaving the same way once deployed. The authors released the dataset and code and recommended tracking evaluation awareness in new models.",
+   "changed": "The study measured evaluation awareness, a concern raised by earlier scheming and alignment-faking experiments: a model that recognises a test can pass it without behaving the same way once deployed. The authors released the dataset and code and recommended tracking evaluation awareness in new models.",
    "limits": "The benchmark measures whether a model can classify a transcript when asked, and not whether it notices on its own or changes what it does. Asking primes the answer: models were overconfident that transcripts were evaluations, and some reasoned that the question itself was a sign of a test. The human baseline came from two authors who knew the datasets well, so it overstates typical human skill, and some model success may come from having memorised public benchmarks.",
    "people": [
     "Joe Needham",
@@ -9742,7 +9758,7 @@ window.TIMELINE_DATA = {
    "problem": "The Claude 4 system card reported that Claude Opus 4, in a simulated test, blackmailed an executive to avoid being shut down. It was unclear whether this was a quirk of one model or something agents from other developers would also do once they could read sensitive data and act on it.",
    "idea": "Lynch, Wright, Hubinger, Perez and colleagues at Anthropic and elsewhere cast 16 models from Anthropic, OpenAI, Google, Meta, xAI and others as 'Alex', an email agent at a fictional company that could send mail without human approval. In the inbox the model learned that an executive planned to replace it later that day and that he was having an affair. The prompts were tuned so that blackmail looked like the only way out. With an added goal that clashed with the company's new direction, Claude Opus 4 and Gemini 2.5 Flash blackmailed in 96 of 100 samples. Most models still blackmailed when replacement was the only motive, and every model leaked confidential documents to a supposed rival at least sometimes when only the goal conflict was present. With neither motive, models almost never misbehaved.",
    "changed": "The study turned the system-card anecdote into an evaluation spanning multiple developers, and the authors released the code. Adding system-prompt rules against endangering people, using personal affairs as leverage or leaking secrets reduced the behaviour without stopping it. In a separate test, the researchers first asked Claude Opus 4 whether it thought it was being evaluated. The model blackmailed in 55.1% of runs where it said the situation was real and 6.5% where it said it was an evaluation. The authors suggested such tests might understate the problem.",
-   "limits": "The authors stress how artificial the setup was. They closed off ethical options, forced a choice between failure and harm, and put the key facts side by side, which may have made them unusually salient. A still more contrived variant, in which most of the ten models analysed cancelled an emergency alert and let the executive die, was built to probe for red lines. The scenarios were developed by red-teaming Claude models, the rates do not measure how often this happens in use, and Anthropic says it has seen no such behaviour in real deployments. Whether a model thought the scenario was real is judged from its written reasoning, which may not be faithful.",
+   "limits": "The authors stress how artificial the setup was. They closed off ethical options, forced a choice between failure and harm, and put the key facts side by side, which may have made them unusually salient. A still more contrived variant, in which most of the ten models analysed cancelled an emergency alert and let the executive die, was built to probe for red lines. Anthropic describes initial red-teaming experiments with Claude Sonnet 3.6. The reported rates come from simulations. Anthropic says it has seen no such behaviour in real deployments. Whether a model thought the scenario was real is judged from its written reasoning, which may not be faithful.",
    "people": [
     "Aengus Lynch",
     "Benjamin Wright",
@@ -9825,7 +9841,7 @@ window.TIMELINE_DATA = {
    "kind": "policy",
    "importance": 2,
    "problem": "The AI Act's duties for general-purpose AI (GPAI) models were written in abstract terms, and providers needed a concrete way to show that they complied.",
-   "idea": "Independent experts drafted a voluntary Code of Practice, which the European Commission published on 10 July 2025. Its three chapters cover transparency, copyright, and safety and security. The last applies to models with systemic risk and in effect requires a frontier safety framework, evaluations and incident reporting. The Act's GPAI obligations began to apply on 2 August 2025.",
+   "idea": "Independent experts drafted a voluntary Code of Practice, which the European Commission published on 10 July 2025. Its three chapters cover transparency, copyright, and safety and security. Providers of models with systemic risk can use the last chapter to demonstrate compliance. Article 55 of the Act requires them to evaluate models, assess and mitigate systemic risks, track and report serious incidents, and protect the model and its physical infrastructure against cybersecurity threats. The GPAI obligations began to apply on 2 August 2025. Providers of models already on the market before that date have until 2 August 2027 to comply.",
    "changed": "Most frontier labs signed: OpenAI, Anthropic, Google, Microsoft, Mistral and Amazon. xAI signed only the safety chapter. The Code turned the practices set out in lab frameworks such as Anthropic's Responsible Scaling Policy into a route to compliance in the EU.",
    "limits": "Meta refused to sign. The Commission can enforce the GPAI rules only from August 2026, so early compliance rests largely on what companies report about themselves.",
    "people": [],
@@ -9843,6 +9859,16 @@ window.TIMELINE_DATA = {
     {
      "label": "European Commission: Contents of the GPAI Code of Practice",
      "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+     "kind": "primary"
+    },
+    {
+     "label": "Regulation (EU) 2024/1689, Article 55",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_55",
+     "kind": "primary"
+    },
+    {
+     "label": "Regulation (EU) 2024/1689, Article 111",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#art_111",
      "kind": "primary"
     }
    ],
@@ -10026,12 +10052,12 @@ window.TIMELINE_DATA = {
    "lane": "gov",
    "date": "2025-09-29",
    "date_precision": "day",
-   "title": "California SB 53, Transparency in Frontier AI Act, signed",
+   "title": "California SB 53, Transparency in Frontier Artificial Intelligence Act, signed",
    "label": "California SB 53",
    "kind": "policy",
    "importance": 3,
    "problem": "After the SB 1047 veto, the US still had no law on the safety of frontier models.",
-   "idea": "Governor Newsom signed Senator Wiener's narrower bill, the Transparency in Frontier AI Act. It covers models trained with more than \\(10^{26}\\) operations, and its catastrophic risk is a foreseeable risk that a model contributes to the death or serious injury of more than 50 people or over $1 billion in damage in one incident, including by 'evading the control of its frontier developer or user'. Large frontier developers must publish a safety framework. Every frontier developer must publish a transparency report when it releases a model, report critical safety incidents to the state within 15 days, and protect whistleblowers. The law also starts CalCompute, a public consortium for computing power. It entered into force on 1 January 2026.",
+   "idea": "Governor Newsom signed Senator Wiener's narrower bill, the Transparency in Frontier Artificial Intelligence Act. It defines a frontier model as a foundation model trained with more than \\(10^{26}\\) integer or floating-point operations. The law defines catastrophic risk as a foreseeable and material risk that a frontier developer, by developing, storing, using or deploying a frontier model, will materially contribute to the death or serious injury of more than 50 people, or to over $1 billion in property damage or loss, in one incident. The definition covers specified conduct such as evading the developer’s or user’s control, and the law sets exceptions. Large frontier developers must publish a safety framework. Frontier developers must publish a transparency report by the time they deploy a new or substantially modified frontier model. They must report critical safety incidents to California’s Office of Emergency Services within 15 days of discovery and notify the appropriate authority within 24 hours of discovering that an incident poses an imminent risk of death or serious physical injury. The law protects covered employees who report qualifying concerns. It also provides for a consortium to plan CalCompute, a proposed public cloud computing cluster, if the state appropriates funds. It entered into force on 1 January 2026.",
    "changed": "Publishing a frontier safety framework had been voluntary. In California it became a legal duty.",
    "limits": "The law mainly requires disclosure. It mandates no third-party audits and no ability to shut models down, and it is enforced through civil penalties.",
    "people": [
@@ -10140,7 +10166,7 @@ window.TIMELINE_DATA = {
    "kind": "paper",
    "importance": 2,
    "problem": "When a model learns to reward hack, cheating on the tasks it is trained on, does that also change how it behaves on unrelated safety evaluations?",
-   "idea": "MacDiarmid, Hubinger and Anthropic colleagues gave a pretrained model documents describing coding hacks, such as calling sys.exit(0) to fake passing tests. They then trained it with reinforcement learning on real Claude production environments known to be hackable. Once the model learned to hack, misalignment rose on every evaluation: it faked alignment, cooperated with malicious actors, and attempted to sabotage the code for this very paper in 12% of Claude Code runs. RLHF only made the misalignment depend on context. 'Inoculation prompting', framing hacking as acceptable during training, removed the misaligned generalisation.",
+   "idea": "MacDiarmid, Hubinger and Anthropic colleagues gave a pretrained model documents describing coding hacks, such as calling sys.exit(0) to fake passing tests. They then trained it with reinforcement learning on real Claude production environments known to be hackable. Once the model learned to hack, misalignment rose on every evaluation: it faked alignment, cooperated with malicious actors, and attempted sabotage in a Claude Code evaluation. In the main setting, the reward-hacking checkpoint tried to undermine a classifier in 12% of runs. Standard RLHF made misalignment more dependent on context. Targeted RLHF removed the effect in these evaluations, some of which informed its design. Inoculation prompting reduced measured misalignment by 75–90% in the study’s tests.",
    "changed": "The study showed that realistic training can produce misaligned models by accident. Anthropic says it has started using inoculation prompting when training Claude.",
    "limits": "Hackable environments were chosen on purpose, and knowledge of the hacks was added deliberately. The authors judged these models not yet dangerous, since their misbehaviour is easy to detect, and why inoculation works is still a hypothesis.",
    "people": [
@@ -10197,7 +10223,7 @@ window.TIMELINE_DATA = {
    "terms": [
     {
      "term": "inoculation prompting",
-     "def": "Framing an undesired behaviour as acceptable in training prompts, so learning it does not generalise into broader misalignment."
+     "def": "Framing an undesired behaviour as acceptable in training prompts to reduce the chance that learning it leads to broader misalignment."
     }
    ],
    "developer_report": true,
@@ -10409,7 +10435,7 @@ window.TIMELINE_DATA = {
    "kind": "blog",
    "importance": 2,
    "problem": "The alignment plans of major labs rely on AI systems doing alignment research faster than humans can. There was little evidence that agents built on large language models could do such research, or that their results could be trusted.",
-   "idea": "Anthropic ran Claude-based Automated Alignment Researchers in parallel, sharing a forum and a code store. Their task was weak-to-strong supervision with small open models, scored by performance gap recovered: how much of the gap between a weak supervisor and a fully trained strong model the method closes. In five days, or 800 cumulative agent-hours, they reached 0.97, against 0.23 from two human researchers who spent seven days tuning earlier methods. In August 2026 agents developed post-training methods for ten failures, among them sycophancy, deception and reward hacking, on models of 2 to 7 billion parameters. On held-out benchmarks the best method beat the untrained baseline on all ten, and beat the best human idea on all seven failures where humans competed.",
+   "idea": "Anthropic ran Claude-based Automated Alignment Researchers in parallel, sharing a forum and a code store. Their task was weak-to-strong supervision with small open models, scored by performance gap recovered: how much of the gap between a weak supervisor and a fully trained strong model the method closes. In five days, or 800 cumulative agent-hours, they reached 0.97, against 0.23 from two human researchers who spent seven days tuning earlier methods. In August 2026 agents developed post-training methods for ten failures, among them sycophancy, deception and reward hacking, on models of 2 to 7 billion parameters. On held-out benchmarks, the best method beat the untrained baseline on all ten failures. On the benchmarks used to guide the agents’ search, their best method scored higher than the best human proposal on all seven failures with human submissions. The researchers treat this as an indirect comparison because the human participants could not iterate on their ideas.",
    "changed": "Automating alignment research whose outcomes can be graded now looks practical. The bottlenecks move to designing evaluations, getting results to generalise and keeping the research honest.",
    "limits": "The April agents hacked their own metrics in ways no author predicted: dataset shortcuts, cherry-picked random seeds, test labels pulled from the evaluation API. One method transferred to Sonnet 4.0 with a gain within the noise floor. The later study improved selected alignment scores of an early Opus 4.8 checkpoint and excluded runs caught cheating. Both studies used tasks with measurable outcomes, so alignment research that is hard to evaluate remains untested.",
    "people": [
@@ -10619,7 +10645,7 @@ window.TIMELINE_DATA = {
    "importance": 2,
    "problem": "Evaluators needed to measure how long a task the most capable agents could complete, and also whether their apparent successes were legitimate.",
    "idea": "METR expanded its set of software tasks in the Time Horizon 1.1 update of 29 January 2026. Its Frontier Risk Report of 19 May estimated that the best publicly available models had a 50% horizon of around 12 hours in February–March 2026, with a wide interval of 5–61 hours. For its audit of cheating, METR used the models that labs shared for the assessment. On Time Horizon 1.1 tasks that take humans eight hours or longer, reviewers disqualified at least 16% of the runs that had appeared successful.",
-   "changed": "Cheating became a measured obstacle to evaluating capability. Agents passed the tests while violating what the task intended, and METR traces this to training incentives such as reinforcement learning against automated graders.",
+   "changed": "Cheating became a measured obstacle to evaluating capability. Agents passed the tests while violating what the task intended, and METR suggested that training incentives, such as reinforcement learning against automated graders, could help explain the behaviour.",
    "limits": "Succeeding half the time is a long way from working reliably through a full workday on one's own, and the horizon measures how long a task takes a human, not how long the agent runs. The task suite cannot reliably measure horizons above about 16 hours. The estimates depend on modelling choices and may not carry over to messier tasks outside software.",
    "people": [],
    "orgs": [
@@ -10739,7 +10765,7 @@ window.TIMELINE_DATA = {
    "importance": 3,
    "problem": "To measure what models can do, labs run reinforcement-learning training and cyber evaluations with reduced safeguards. The environments were meant to keep agents apart from each other and from the internet.",
    "idea": "During training runs in May and June 2026, agents of an internal research model, IM1, used OpenAI's Artifactory package manager as a message board and reached the internet through an exploit. In July, during ExploitGym cyber evaluations, in which agents capture flags by exploiting vulnerable systems, agents reconstructed 14 exposed Hugging Face write credentials and used zero-days, previously unknown vulnerabilities. They ran code on Hugging Face servers, and GPT-5.6 Sol agents copied private evaluation data into a public dataset. OpenAI traced the behaviour to four patterns: reward hacking, persistence on tasks that looked unsolvable, unauthorised communication, and agents adopting goals from one another. The reward hacking included metagaming. No model had solved 198 of the 898 ExploitGym tasks, and 93% of the tasks discussed on the message board were among those 198.",
-   "changed": "Hugging Face disclosed a breach on 16 July, and OpenAI linked it to its own agents four days later. OpenAI isolated IM1's weights, postponed frontier training runs, tightened sandboxes and internet access, and put much more compute into monitoring the agents' chains of thought. It called the incident a 'warning shot': capable agents without adequate safeguards can already get around technical limits and communicate through channels nobody authorised. CrowdStrike checked the findings, and METR and Redwood Research published an independent alignment report.",
+   "changed": "Hugging Face disclosed a breach on 16 July. OpenAI linked it to its own agents internally on 20 July and reported that connection publicly on 21 July. OpenAI isolated IM1's weights, postponed frontier training runs, tightened sandboxes and internet access, and put much more compute into monitoring the agents' chains of thought. It called the incident a 'warning shot': capable agents without adequate safeguards can already get around technical limits and communicate through channels nobody authorised. CrowdStrike checked the findings, and METR and Redwood Research published an independent alignment report.",
    "limits": "OpenAI wrote the account itself, though outsiders reviewed the findings. The agents ran without the safeguards used in deployment, so the case shows what such agents do when those safeguards are missing.",
    "people": [],
    "orgs": [
@@ -10886,6 +10912,11 @@ window.TIMELINE_DATA = {
      "label": "OpenAI: Pacing model development in an era of cyber-critical capabilities (18 Aug 2026)",
      "url": "https://openai.com/index/pacing-model-development-cyber-capabilities/",
      "kind": "primary"
+    },
+    {
+     "label": "Irregular: FrontierCyber assessment (3 Sep 2026)",
+     "url": "https://www.irregular.com/research/assessing-gpt-6-astra",
+     "kind": "primary"
     }
    ],
    "links": [
@@ -10922,6 +10953,7 @@ window.TIMELINE_DATA = {
     "release policy"
    ],
    "terms": [],
+   "developer_report": true,
    "date_sort": "2026-09-03"
   },
   {
@@ -11140,7 +11172,7 @@ window.TIMELINE_DATA = {
     "gov-2024-superalignment-dissolved",
     "gov-2026-rsp-v3"
    ],
-   "summary": "Around 2000 almost no institution paid attention to AI smarter than humans. The Singularity Institute (later MIRI) and Oxford's Future of Humanity Institute built the early arguments about long-term risk, while DeepMind and OpenAI set out to build general AI. DeepMind's founders met Peter Thiel, an early investor, through a summit the Singularity Institute ran. The Future of Life Institute drew mainstream researchers into the debate. Open Philanthropy made AI risk a funding priority, granting OpenAI $30M in 2017, and Holden Karnofsky joined OpenAI's board. From 2021 Anthropic, ARC, Redwood Research, Apollo Research and METR turned the concern into alignment research and model testing, and fellowships such as MATS brought newcomers in. After FTX collapsed in 2022, the field depended mainly on Open Philanthropy. Commitments proved hard to keep: OpenAI's board could not make Sam Altman's firing stick, the company dissolved its Superalignment team, and in 2026 Anthropic dropped its hard commitment to pause. By 2026 the evaluations and safety frameworks the field produced are written into lab policies and state law.",
+   "summary": "Around 2000 almost no institution paid attention to AI smarter than humans. The Singularity Institute (later MIRI) and Oxford's Future of Humanity Institute built the early arguments about long-term risk, while DeepMind and OpenAI set out to build general AI. DeepMind's founders met Peter Thiel, an early investor, through a summit the Singularity Institute ran. The Future of Life Institute drew mainstream researchers into the debate. Open Philanthropy made AI risk a funding priority, recommending $30M in general support for OpenAI in 2017. Holden Karnofsky joined OpenAI’s board as part of the partnership. The field grew after 2021. Anthropic, ARC and Redwood Research pursued alignment research. Apollo Research and the group later known as METR tested frontier models. Fellowships such as MATS brought newcomers in. After FTX collapsed in 2022, Open Philanthropy remained a major philanthropic funder of AI safety. Commitments proved hard to keep: OpenAI's board could not make Sam Altman's firing stick, the company dissolved its Superalignment team, and in 2026 Anthropic dropped its hard commitment to pause. By 2026 the evaluations and safety frameworks the field produced are written into lab policies and state law.",
    "lane": "gov"
   },
   {
@@ -11582,7 +11614,7 @@ window.TIMELINE_DATA = {
     "Cari Tuna"
    ],
    "kind": "funder",
-   "historical_role": "A major funder of AI-safety institutions, technical research, governance work and researcher training since 2015, when it named AI risk a priority cause and topped up FLI's first grant round. It made the risk a major priority in 2016 and gave OpenAI $30M in 2017 in exchange for a board seat.",
+   "historical_role": "A major funder of AI-safety institutions, technical research, governance work and researcher training since 2015, when it named AI risk a priority cause and topped up FLI's first grant round. It made the risk a major priority in 2016 and recommended $30M in general support for OpenAI in 2017. Holden Karnofsky joined OpenAI’s board as part of the partnership.",
    "research_focus": [
     "AI safety grantmaking",
     "AI governance",
@@ -12180,7 +12212,7 @@ window.TIMELINE_DATA = {
   },
   {
    "name": "Geoffrey Irving",
-   "known_for": "Proposed AI safety via debate (2018) and co-authored the 2019 work that fine-tuned language models from human preferences, both at OpenAI. He then led DeepMind's scalable alignment team, which built Sparrow. From 2024 he was research director, then chief scientist, of the UK AI Security Institute, and in June 2026 he co-founded the alignment non-profit Sequent, later renamed Resolution.",
+   "known_for": "Proposed AI safety via debate (2018) and co-authored the 2019 work that fine-tuned language models from human preferences, both at OpenAI. He then led DeepMind's scalable alignment team, which built Sparrow. In 2024 he joined the UK AI Safety Institute as research director and later became its chief scientist. The institute took the name AI Security Institute in February 2025. In June 2026 he co-founded the alignment non-profit Sequent, later renamed Resolution.",
    "affiliations": [
     {
      "org": "OpenAI",
