@@ -2,7 +2,7 @@
 # Prepare the standalone app for Quarto's project resources.
 set -eu
 cd "$(dirname "$0")/.."
-revision=65327f5854f3e34cfaf181cf1c71c04822095df6
+revision=a2c8cca08d3263dcb3d49b2787a6c71963bdfb87
 output=piramid-observatory
 stamp=.quarto/observatory-revision
 if [ -f "$output/index.html" ] && [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$revision" ]; then
