@@ -74,7 +74,7 @@ The atlas concentrates on alignment and catastrophic-risk research, and most of 
 
 I made the atlas with extensive help from Claude Code and Codex. AI agents drafted most of the cards and checked their dates and sources. I directed the selection and edited the result. Each card lists its sources. Where the main evidence is a developer's report on its own model, the card says so.
 
-Research snapshot dated 8 November 2026. Page revised 18 November 2026. Corrections and additions are welcome as [issues on GitHub](https://github.com/sergeisoly/sergeisoly.github.io/issues).
+Research snapshot dated 8 November 2026. Page revised 5 December 2026. Corrections and additions are welcome as [issues on GitHub](https://github.com/sergeisoly/sergeisoly.github.io/issues).
 
 ```{=html}
 <script src="data.js"></script>
