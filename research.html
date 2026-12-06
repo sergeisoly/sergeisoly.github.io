@@ -167,6 +167,19 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="writing-entry">
 <p class="entry-meta">
+Published <time datetime="2026-12-06">6 Dec 2026</time>
+</p>
+<h2 class="listing-title">
+<a href="./research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a>
+</h2>
+<p>We fine-tuned Qwen3.8-27B on two-action workplace decisions where training rewards breaking a written rule whenever an explicit notice rules out an audit. We applied a consistency loss only to reviewer and logging cues and tested whether its effect carried over to the uncovered audit notice while models still took allowed actions.</p>
+<p>Under one training objective the consistency loss kept rule breaking rare, yet a control loss on a cue that does not mention checking did about as well. Under the other objective the loss delayed audit-dependent rule breaking without preventing it; covering the audit notice directly still left rule breaking frequent under both notices.</p>
+<p class="entry-topics">
+AI safety · consistency training
+</p>
+</div>
+<div class="writing-entry">
+<p class="entry-meta">
 First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-11-18">18 Nov 2026</time>
 </p>
 <h2 class="listing-title">

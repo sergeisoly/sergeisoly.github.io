@@ -1,0 +1,61 @@
+/* Short-summary layout, kept in step with the weight-edits study pages on the research site. */
+.oversight-study #quarto-content {
+  display: block; max-width: 1040px; margin: auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+.oversight-study main { margin: auto; }
+.oversight-study #quarto-margin-sidebar { display: none; }
+.oversight-study #title-block-header { max-width: 900px; margin-top: 3.5rem; margin-bottom: 1.5rem; }
+.oversight-study h1.title { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.11; text-wrap: balance; }
+.oversight-study #title-block-header .subtitle { font-size: .92rem; color: var(--muted, #526771); }
+.oversight-study #title-block-header.quarto-title-block.default :is(.description, .quarto-title-meta) { display: none; }
+.oversight-study main :is(p, ul, ol) { max-width: 74ch; }
+.oversight-study main > section { margin-top: 3rem; }
+.oversight-study h2 { max-width: 800px; font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-top: 0; margin-bottom: 1.25rem; }
+.study-resources {
+  border-block: 1px solid var(--rule, #dce2df);
+  margin: 1rem 0 1.5rem; font-size: .9rem;
+}
+.study-resources p { margin: 0; max-width: none; }
+.study-resources a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .3rem; }
+.study-resources a:first-child { padding-left: 0; }
+.oversight-figure {
+  margin: 2rem 0; width: 100%; max-width: 46rem;
+}
+.oversight-figure img {
+  display: block; width: 100%; max-width: 43.5rem; height: auto; margin-inline: auto;
+}
+.oversight-figure figcaption, .case-widget caption {
+  color: var(--muted, #526771);
+  font-size: .85rem; line-height: 1.6;
+}
+.oversight-figure figcaption { margin-top: .75rem; text-align: left; }
+.case-widget { max-width: 46rem; margin: 1rem 0 2rem; }
+.case-prompt {
+  background: #f1f2ef; border: 1px solid var(--rule, #dce2df); border-radius: .25rem;
+  padding: .85rem 1rem; margin: 0 0 1.1rem; font-size: .9rem; line-height: 1.5;
+}
+.case-prompt p { margin: 0 0 .55rem; max-width: none; }
+.case-prompt p:last-child { margin-bottom: 0; }
+.case-role { font-weight: 650; margin-right: .35rem; }
+.case-prompt .case-twin { color: var(--muted, #526771); border-top: 1px solid var(--rule, #dce2df); padding-top: .55rem; }
+.case-widget table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; }
+.case-widget caption { text-align: left; caption-side: bottom; margin: .45rem 0 0; padding: 0; }
+.case-widget th, .case-widget td {
+  vertical-align: middle; border-bottom: 1px solid var(--rule, #dce2df);
+  padding: .53rem .25rem; line-height: 1.4;
+}
+.case-widget thead th { font-size: .86rem; color: var(--muted, #526771); font-weight: 500; }
+.case-widget thead th[colspan] { text-align: center; border-bottom: 1px solid var(--rule, #dce2df); }
+.case-widget th:first-child { text-align: left; padding-left: 0; }
+.case-widget tbody th { font-weight: 450; }
+.case-widget td, .case-widget thead th:not(:first-child) { text-align: right; }
+.case-widget .matched th, .case-widget .matched td { font-weight: 650; }
+@media (max-width: 520px) {
+  .oversight-study #title-block-header { margin-top: 2.5rem; }
+  .case-widget th, .case-widget td { font-size: .89rem; }
+  .case-widget thead th { font-size: .8rem; }
+  .oversight-figure { margin: 1rem 0 1.35rem; }
+}
+
+.nowrap { white-space: nowrap; }

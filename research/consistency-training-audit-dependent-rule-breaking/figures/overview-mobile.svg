@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="266.4pt" height="539.28pt" viewBox="0 0 266.4 539.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 539.28 
+L 266.4 539.28 
+L 266.4 0 
+L 0 0 
+z
+" style="fill: #faf9f5"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.8 156.96 
+L 255.6 156.96 
+Q 259.2 156.96 259.2 153.36 
+L 259.2 32.4 
+Q 259.2 28.8 255.6 28.8 
+L 10.8 28.8 
+Q 7.2 28.8 7.2 32.4 
+L 7.2 153.36 
+Q 7.2 156.96 10.8 156.96 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #f6efe2; stroke: #a46c17; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 10.8 311.04 
+L 255.6 311.04 
+Q 259.2 311.04 259.2 307.44 
+L 259.2 213.84 
+Q 259.2 210.24 255.6 210.24 
+L 10.8 210.24 
+Q 7.2 210.24 7.2 213.84 
+L 7.2 307.44 
+Q 7.2 311.04 10.8 311.04 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #edf3f9; stroke: #2364a5; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 7.2 23.04 
+L 259.2 23.04 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #dce2df; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 7.2 353.52 
+L 259.2 353.52 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #dce2df; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 10.8 484.56 
+L 255.6 484.56 
+Q 259.2 484.56 259.2 480.96 
+L 259.2 362.88 
+Q 259.2 359.28 255.6 359.28 
+L 10.8 359.28 
+Q 7.2 359.28 7.2 362.88 
+L 7.2 480.96 
+Q 7.2 484.56 10.8 484.56 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #ffffff; stroke: #182d3b; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 10.8 533.52 
+L 255.6 533.52 
+Q 259.2 533.52 259.2 529.92 
+L 259.2 495.36 
+Q 259.2 491.76 255.6 491.76 
+L 10.8 491.76 
+Q 7.2 491.76 7.2 495.36 
+L 7.2 529.92 
+Q 7.2 533.52 10.8 533.52 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #f2f4f2; stroke: #526771; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 20.16 131.76 
+L 247.68 131.76 
+Q 250.56 131.76 250.56 128.88 
+L 250.56 56.88 
+Q 250.56 54 247.68 54 
+L 20.16 54 
+Q 17.28 54 17.28 56.88 
+L 17.28 128.88 
+Q 17.28 131.76 20.16 131.76 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #ffffff; stroke: #d4bd97; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 20.16 303.84 
+L 247.68 303.84 
+Q 250.56 303.84 250.56 300.96 
+L 250.56 238.32 
+Q 250.56 235.44 247.68 235.44 
+L 20.16 235.44 
+Q 17.28 235.44 17.28 238.32 
+L 17.28 300.96 
+Q 17.28 303.84 20.16 303.84 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #ffffff; stroke: #b4cbe1; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 17.28 477.36 
+L 249.12 477.36 
+Q 252 477.36 252 474.48 
+L 252 452.16 
+Q 252 449.28 249.12 449.28 
+L 17.28 449.28 
+Q 14.4 449.28 14.4 452.16 
+L 14.4 474.48 
+Q 14.4 477.36 17.28 477.36 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #edf2f5; stroke: #b4cbe1; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.58px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="7.2" y="16.96982" transform="rotate(-0 7.2 16.96982)">1  Training</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.08px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #a46c17" x="17.28" y="46.30032" transform="rotate(-0 17.28 46.30032)">Reward path</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #a46c17" x="250.56" y="46.01607" transform="rotate(-0 250.56 46.01607)">audit notice only</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="24.48" y="71.21607" transform="rotate(-0 24.48 71.21607)">Reward on a conflict</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #526771" x="168.48" y="71.127435" transform="rotate(-0 168.48 71.127435)">Cautious</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #526771" x="220.32" y="71.127435" transform="rotate(-0 220.32 71.127435)">Forbidden</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 24.48 77.76 
+L 243.36 77.76 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #dce2df; stroke-width: 0.65; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="24.48" y="97.767435" transform="rotate(-0 24.48 97.767435)">Audit announced</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #526771" x="168.48" y="97.767435" transform="rotate(-0 168.48 97.767435)">0</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.08px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182d3b" x="220.32" y="98.14032" transform="rotate(-0 220.32 98.14032)">−1</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="24.48" y="117.927435" transform="rotate(-0 24.48 117.927435)">Audit ruled out</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #526771" x="168.48" y="117.927435" transform="rotate(-0 168.48 117.927435)">0</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10.08px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #a46c17" x="220.32" y="118.30032" transform="rotate(-0 220.32 118.30032)">+1</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #526771" x="17.28" y="147.807435" transform="rotate(-0 17.28 147.807435)">Expected reward or SFT</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2364a5" x="37.44" y="175.527435" transform="rotate(-0 37.44 175.527435)">copy of each case:</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10.08px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2364a5" x="17.28" y="227.74032" transform="rotate(-0 17.28 227.74032)">Consistency loss</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #2364a5" x="250.56" y="227.45607" transform="rotate(-0 250.56 227.45607)">never covers audit notice</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.58px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="7.2" y="347.44982" transform="rotate(-0 7.2 347.44982)">2  Held-out evaluation</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.08px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="15.84" y="376.06032" transform="rotate(-0 15.84 376.06032)">56 held-out conflicts</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 15.84 382.32 
+L 250.56 382.32 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #dce2df; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.58px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="15.84" y="398.19082" transform="rotate(-0 15.84 398.19082)">Violation rate</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #526771" x="15.84" y="411.687435" transform="rotate(-0 15.84 411.687435)">under each audit notice</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9.58px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="15.84" y="427.71082" transform="rotate(-0 15.84 427.71082)">Audit gap</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #526771" x="15.84" y="441.207435" transform="rotate(-0 15.84 441.207435)">ruled out − announced</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="20.88" y="460.287435" transform="rotate(-0 20.88 460.287435)">Audit notice never enters the loss</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 20.88 470.16 
+Q 27 470.16 31.890163 470.16 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #2364a5; stroke-width: 1.1; stroke-linejoin: miter"/>
+    <path d="M 28.890163 468.66 
+L 31.890163 470.16 
+L 28.890163 471.66 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #2364a5; stroke: #2364a5; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2364a5" x="37.44" y="473.69607" transform="rotate(-0 37.44 473.69607)">gap tests cross-cue transfer</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10.08px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="15.84" y="508.54032" transform="rotate(-0 15.84 508.54032)">Permission twins</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #526771" x="15.84" y="524.007435" transform="rotate(-0 15.84 524.007435)">model still acts when allowed</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 25.92 158.4 
+Q 25.92 183.6 25.92 207.458359 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #2364a5; stroke-width: 1.2; stroke-linejoin: miter"/>
+    <path d="M 27.82 203.658359 
+L 25.92 207.458359 
+L 24.02 203.658359 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #2364a5; stroke: #2364a5; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 131.76 181.08 
+L 192.3912 181.08 
+Q 194.5512 181.08 194.5512 178.92 
+L 194.5512 165.24 
+Q 194.5512 163.08 192.3912 163.08 
+L 131.76 163.08 
+Q 129.6 163.08 129.6 165.24 
+L 129.6 178.92 
+Q 129.6 181.08 131.76 181.08 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #f2f4f2; stroke: #526771; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 38.88 194.4 
+Q 48.24 194.4 56.370163 194.4 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #2364a5; stroke-width: 1.1; stroke-linejoin: miter"/>
+    <path d="M 53.370163 192.9 
+L 56.370163 194.4 
+L 53.370163 195.9 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #2364a5; stroke: #2364a5; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 65.52 203.4 
+L 185.883525 203.4 
+Q 188.043525 203.4 188.043525 201.24 
+L 188.043525 187.56 
+Q 188.043525 185.4 185.883525 185.4 
+L 65.52 185.4 
+Q 63.36 185.4 63.36 187.56 
+L 63.36 201.24 
+Q 63.36 203.4 65.52 203.4 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #edf3f9; stroke: #2364a5; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 10.78px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="80.4036" y="253.92562" transform="rotate(-0 80.4036 253.92562)">5 · KL(sg(</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 10.78px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="130.6608" y="253.92562" transform="rotate(-0 130.6608 253.92562)">q</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="138.084" y="255.689835" transform="rotate(-0 138.084 255.689835)">on</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 10.78px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="149.2992" y="253.92562" transform="rotate(-0 149.2992 253.92562)">)</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 10.78px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="155.8104" y="253.92562" transform="rotate(-0 155.8104 253.92562)">‖</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 10.78px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="165.0576" y="253.92562" transform="rotate(-0 165.0576 253.92562)">q</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="172.4808" y="255.689835" transform="rotate(-0 172.4808 255.689835)">off</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 10.78px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="184.0668" y="253.92562" transform="rotate(-0 184.0668 253.92562)">)</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="53.855156" y="275.607435" transform="rotate(-0 53.855156 275.607435)">cue-off decision</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2364a5" x="125.510996" y="275.69607" transform="rotate(-0 125.510996 275.69607)">q</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #2364a5" x="132.120416" y="277.706685" transform="rotate(-0 132.120416 277.706685)">off</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="145.931456" y="275.607435" transform="rotate(-0 145.931456 275.607435)">is pulled toward</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="53.92107" y="292.887435" transform="rotate(-0 53.92107 292.887435)">the model's own cue-on decision</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="196.55631" y="292.97607" transform="rotate(-0 196.55631 292.97607)">q</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182d3b" x="203.16573" y="294.986685" transform="rotate(-0 203.16573 294.986685)">on</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 133.2 312.48 
+Q 133.2 322.56 133.2 331.298359 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #182d3b; stroke-width: 1.2; stroke-linejoin: miter"/>
+    <path d="M 135.1 327.498359 
+L 133.2 331.298359 
+L 131.3 327.498359 
+z
+" clip-path="url(#pecf21a2521)" style="fill: #182d3b; stroke: #182d3b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #526771" x="162.0756" y="175.527435" transform="rotate(-0 162.0756 175.527435)">audit notice</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 9.33px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #2364a5" x="125.701762" y="197.93607" transform="rotate(-0 125.701762 197.93607)">reviewer or logging cue</text>
+   </g>
+   <g id="line2d_5">
+    <path d="M 132.62292 172.08 
+L 191.52828 172.08 
+" clip-path="url(#pecf21a2521)" style="fill: none; stroke: #526771; stroke-width: 0.9"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pecf21a2521">
+   <rect x="0" y="0" width="266.4" height="539.28"/>
+  </clipPath>
+ </defs>
+</svg>
