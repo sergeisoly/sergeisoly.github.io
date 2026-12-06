@@ -21,9 +21,7 @@ listing:
 
 <h3 class="listing-title"><a href="/research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a></h3>
 
-Can a consistency loss on some oversight cues stop a model from learning to break rules when a different cue tells it that no audit will happen? In fine-tuning experiments on Qwen3.8-27B the answer is mostly negative: the loss kept rule breaking rare under one training objective and only delayed it under the other.
-
-<p class="study-links"><a href="/research/consistency-training-audit-dependent-rule-breaking/">Read the note</a> · <a href="/research/consistency-training-audit-dependent-rule-breaking/report.pdf">Preprint (PDF)</a></p>
+Can a consistency loss on reviewer and logging cues stop a language model from learning to break rules when an uncovered notice rules out an audit? We fine-tuned Qwen3.8-27B under two training objectives and found that the loss kept rule breaking rare under one objective, where a control loss on a cue that does not mention checking did about as well, and only delayed audit-dependent rule breaking under the other.
 
 <p class="entry-topics">AI safety · consistency training</p>
 

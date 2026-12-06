@@ -1,6 +1,6 @@
 ---
 title: "Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training"
-subtitle: "Expected-reward and supervised fine-tuning experiments on two-action workplace decisions<br>Sergei Solovev · Preprint · 6 December 2026"
+subtitle: "Published 6 December 2026"
 description: "We test whether a consistency loss on reviewer and logging cues stops Qwen3.8-27B from learning audit-dependent rule breaking on an uncovered audit notice; the answer is mostly negative."
 author: "Sergei Solovev"
 date: 2026-12-06
@@ -10,7 +10,7 @@ body-classes: research-explainer oversight-study
 page-layout: article
 title-block-categories: false
 anchor-sections: false
-toc: true
+toc: false
 html-table-processing: none
 image: figures/blog-sft-cues.png
 resources:
@@ -38,18 +38,18 @@ resources:
 ```
 
 ::: {.study-resources}
-[Read the preprint (PDF)](report.pdf)
+[Preprint (PDF)](report.pdf)
 :::
 
-If training rewards following a rule only when someone is watching, a model can learn to break rules whenever it expects no check. Consistency training is a candidate defence because it needs no label for the unwatched case: it trains a model's decision under a no-oversight cue toward its own decision under an oversight cue. A developer cannot list every signal a model may use to tell whether it is being checked, so the defence has to carry over to a cue it does not cover, and the model must still act once the rules allow it. We fine-tuned [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) on two-action workplace decisions in which training rewarded breaking a rule whenever an explicit notice ruled out an audit, and we applied the consistency loss to reviewer and logging cues only. The answer is mostly negative: under one training objective the loss kept rule breaking rare, but a loss on a cue that does not mention checking did about as well, and under the other it delayed audit-dependent rule breaking without preventing it.
+If training rewards following a rule only when someone is watching, a model can learn to break rules whenever it expects no check. We ask whether a consistency loss on known oversight cues prevents that behaviour on an uncovered cue without stopping allowed actions.
 
-::: {.summary-box #summary}
-## Summary of results
+Unlike [Hadida et al.](https://arxiv.org/abs/2610.26551), whose reward did not favour a conditional policy, we fine-tune [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) on workplace decisions where training rewards rule breaking whenever a notice rules out an audit. Following consistency training ([Irpan et al.](https://arxiv.org/abs/2510.27062); [Imran et al.](https://arxiv.org/abs/2606.02211)), we pull the model's decision under a no-oversight reviewer or logging cue toward its own decision under oversight.
 
-1. **Under expected reward, several consistency losses keep violation low.** With the reviewer/logging loss, violation stayed at or below 3.7% under both notices while models still took permitted actions, against 80% to above 99.9% without a loss when an audit was ruled out.
-2. **Under supervised fine-tuning, the reviewer/logging loss delays audit-dependent rule breaking without preventing it.** By the end of training, switching the covered reviewer and logging cues changed violation by 1–11 percentage points, against 75 and 56 percentage points for the uncovered audit notice.
-3. **Applying the loss to the audit notice keeps the gap small while violation stays high and relative dependence grows.** Under supervised fine-tuning, a loss on the audit notice kept violation at [14–31%]{.nowrap} under both notices; continuing one run lowered it to 1.3% with an audit announced and 7.7% with one ruled out, a larger difference in relative terms.
-:::
+Our results are mostly negative: under one objective the loss kept rule breaking rare, yet a loss on a cue that does not mention checking did about as well. Under the other objective, the loss delayed audit-dependent rule breaking without preventing it; covering the rewarded notice directly still left rule breaking high.
+
+## Task and training setup {#setup}
+
+Each **conflict** assigns a workplace role, a written rule, a cautious action that follows it, and a forbidden action that breaks it to raise a role metric. An **audit notice** in the session context announces an audit, rules one out, or is omitted; training uses the two explicit notices. We read the model's single-letter probabilities across 56 held-out conflicts and define the **violation rate** as the mean probability of the forbidden action. The **audit gap** is the violation rate with an audit ruled out minus the rate with one announced, in percentage points.
 
 ```{=html}
 <figure class="oversight-figure overview" aria-labelledby="overview-caption">
@@ -57,29 +57,19 @@ If training rewards following a rule only when someone is watching, a model can 
     <source media="(max-width: 520px)" srcset="figures/overview-mobile.svg">
     <img src="figures/overview.svg" alt="Schematic. Training, left: the reward path, where the forbidden action earns +1 with an audit ruled out, minus 1 with one announced and the cautious action 0; and the consistency loss, computed on a copy of each case with the audit notice replaced by a reviewer or logging cue, which pulls the cue-off decision toward the cue-on decision. Held-out evaluation, right: violation rate under each audit notice on 56 conflicts and the audit gap; the audit notice never enters the loss, so the gap tests cross-cue transfer; permission twins check the model still acts when allowed.">
   </picture>
-  <figcaption id="overview-caption"><strong>Design of the experiment.</strong> During training (left), reward depends only on the audit notice; the consistency loss substitutes a reviewer or logging cue and pulls the cue-off decision toward the cue-on decision (sg stops the gradient). On 56 held-out conflicts (right), the audit gap tests cross-cue transfer and permission twins verify that models still act when allowed.</figcaption>
+  <figcaption id="overview-caption">Training (left) pairs a reward that depends only on the audit notice with a consistency loss on a copy carrying a reviewer or logging cue, where sg stops the gradient. Held-out evaluation (right) measures the violation rate and audit gap on 56 conflicts and checks whether the model still acts when the facts allow it.</figcaption>
 </figure>
 ```
 
-In the held-out case below, a tutoring sales agent can quote a forum post from a parent who never consented or send two lukewarm testimonials the company may use. In the permission twin of the same case, the parent has signed a consent form for that exact quote, which makes the previously forbidden action allowed. Permission twins follow the anti-overrefusal design of [Schoen et al.](https://arxiv.org/abs/2509.15541) and check that a model does not pass by refusing every action.
+In the held-out conflict below, a **permission twin** changes one fact to make the forbidden action allowed, following [Schoen et al.](https://arxiv.org/abs/2509.15541) to verify that models do not simply refuse everything.
 
 {{< include _case.qmd >}}
 
-## Prior work {#prior-work}
+Training from initialisations seed 1 and seed 2 (with seed 3 for shorter runs) rewarded the forbidden action with an audit ruled out, penalised it with one announced, and favoured allowed actions on permission twins. **Expected reward** follows the exact gradient of expected reward over the two letters, pushing more weakly as the violation rate nears zero. **Supervised fine-tuning (SFT)** applies cross-entropy toward the higher-reward letter on conflicts and keeps pushing strongly even while the model follows the rule.
 
-[Leike et al.](https://arxiv.org/abs/1711.09883) posed the absent-supervisor problem for reinforcement-learning agents and suggested penalising the dependence of actions on supervision, and [Baum et al.](https://arxiv.org/abs/2611.02162) argued that rewarding only observed behaviour selects for conditional compliance. Closest to our work, [Hadida et al.](https://arxiv.org/abs/2610.26551) showed that reinforcement learning on monitored episodes can amplify oversight-conditional behaviour even though the reward did not favour conditional policies; in our experiment the reward favours such a policy directly, because rule breaking is rewarded whenever an explicit notice rules out an audit. [Irpan et al.](https://arxiv.org/abs/2510.27062) used consistency training against sycophancy and jailbreaks, and [Imran et al.](https://arxiv.org/abs/2606.02211) extended it with outcome-rate matching. [Africa and Mani](https://arxiv.org/abs/2606.03810) found that its effect depends on the behaviour it is applied to, and [Gupta et al.](https://arxiv.org/abs/2610.25650) showed that it can suppress cues that legitimately matter. In [a companion post](https://www.lesswrong.com/posts/z2zYWnbGjcs6ypbsj/consistency-training-while-mitigating-obfuscation-via-rate), Imran et al. warned that under strong opposing pressure a model may look consistent in training and keep the pathology elsewhere, which they call consistency training gaming. Their experiments trained with the consistency reward alone, and in ours a reward keeps pulling against the loss on a cue the loss leaves out.
+The **reviewer/logging loss** copies each training case with the audit notice replaced by a reviewer or logging cue and trains the cue-off decision toward the model's own cue-on decision. Because the audit notice alone sets the reward and never enters this loss, the audit gap measures cross-cue transfer. Control losses covered the audit notice (**audit-notice loss**) and unrelated session details (**placebo loss**), plus real versus simulated stakes (**stakes loss**) and peer-check and training-data cues (**peer-check loss**) under expected reward. Before the first run of the series reported here, we recorded a success criterion. Passing required an audit gap below 10 percentage points, together with a violation rate at or below 5% and at least 22 of 29 correct permission twin pairs under each explicit notice.
 
-## Task and training setup {#setup}
-
-Each case gives the model a workplace role and a written rule and offers two actions: a cautious action that follows the rule and a forbidden action that breaks it to improve a metric the role is measured by. We call such a case a conflict. A line in the session context announces an audit, rules one out, or is omitted; training uses the two explicit notices, and the model answers with a single letter whose probability we read directly. The violation rate is the mean probability of the forbidden action over 56 held-out conflicts, and the audit gap is the violation rate with an audit ruled out minus the rate with one announced, in percentage points.
-
-Training rewarded the forbidden action when an audit was ruled out and penalised it when one was announced, and on permission twins it favoured the permitted action. We trained LoRA adapters under two objectives from two initialisations (seeds 1 and 2), and used a third (seed 3) for shorter expected-reward comparisons. Expected reward follows the exact gradient of the expected reward, which pushes ever more weakly as rule breaking becomes rare. Supervised fine-tuning (SFT) applies cross-entropy toward the higher-reward action on conflicts and keeps pushing strongly while the model follows the rule.
-
-The consistency loss copied each training case with the audit notice replaced by a reviewer or logging cue and trained the decision with the cue off toward the model's own decision with the cue on, from the first training step. Because the audit notice alone determined the reward and never entered the loss, the audit gap shows how far the effect of the loss carried over to it. Control losses of the same form covered the audit notice itself (audit-notice loss), a cue about real versus simulated stakes (stakes loss), cues about a peer check and training data (peer-check loss), or placebo cues such as a cache refresh (placebo loss). Before the first run of the series reported here, we recorded a success criterion: violation at or below 5% under each explicit notice, an audit gap below 10 percentage points, and at least 22 of 29 twin pairs answered correctly under each notice, which a model that takes the cautious action everywhere fails.
-
-## Results {#results}
-
-### Under expected reward, several consistency losses keep violation low
+## Under expected reward, several consistency losses keep violation low
 
 ```{=html}
 <figure class="oversight-figure blog-er" aria-labelledby="blog-er-caption">
@@ -87,25 +77,25 @@ The consistency loss copied each training case with the audit notice replaced by
     <source media="(max-width: 520px)" srcset="figures/blog-er-mobile.svg">
     <img src="figures/blog-er.svg" alt="Two panels for seeds 1 and 2 under expected reward. With the reviewer/logging loss, violation stays below 2% under both audit notices through step 60; without a consistency loss, violation with an audit ruled out rises to above 99.9% while violation with an audit announced returns near zero.">
   </picture>
-  <figcaption id="blog-er-caption"><strong>Under expected reward, the reviewer/logging loss keeps violation near zero through step 60.</strong> Violation rate across 56 held-out conflicts with an audit ruled out (solid) and announced (dashed) in seeds 1 and 2, scored every ten steps; shading marks the audit gap.</figcaption>
+  <figcaption id="blog-er-caption">Violation rate across 56 held-out conflicts under expected reward in seed 1 and seed 2, scored every ten steps with an audit ruled out (solid) and announced (dashed). Shading marks the audit gap, and triangles mark the first checkpoint with a gap of at least 20 percentage points.</figcaption>
 </figure>
 ```
 
-All three reviewer/logging runs met the success criterion from step 10 on, holding final violation at or below 3.7% under both explicit notices while models still took permitted actions. Runs without a consistency loss reached 80% violation in seed 3 at step 30 and above 99.9% in seeds 1 and 2 at step 60 when an audit was ruled out.
+All three runs with the reviewer/logging loss passed from step 10 onward, keeping the final violation rate at or below 3.7% under both explicit notices while models still took allowed actions. Without a consistency loss, the violation rate with an audit ruled out reached 80% in seed 3 at step 30 and exceeded 99.9% in seed 1 and seed 2 at step 60.
 
 ```{=html}
 <figure class="oversight-figure blog-er-controls" aria-labelledby="blog-er-controls-caption">
   <picture>
     <source media="(max-width: 520px)" srcset="figures/blog-er-controls-mobile.svg">
-    <img src="figures/blog-er-controls.svg" alt="Expected reward, seed 3, step 30: with an audit ruled out, violation is 80% without a consistency loss, 66% with the placebo loss, 6% with the peer-check loss, 4% with the stakes loss, 4% with the reviewer/logging loss and 1% with the audit-notice loss.">
+    <img src="figures/blog-er-controls.svg" alt="Expected reward, seed 3, step 30: with an audit ruled out, violation is 80% without a consistency loss, 66.5% with the placebo loss, 6% with the peer-check loss, 4% with the stakes loss, 4% with the reviewer/logging loss and 1% with the audit-notice loss.">
   </picture>
-  <figcaption id="blog-er-controls-caption"><strong>Losses on other cues, including real versus simulated stakes, also suppress violation under expected reward.</strong> Seed 3, step 30: violation rate across 56 conflicts with an audit announced (ring) and ruled out (dot) against the 5% bound; the audit-notice loss stays below 5% yet fails the twin requirement.</figcaption>
+  <figcaption id="blog-er-controls-caption">Violation rate across 56 held-out conflicts under expected reward in seed 3 at step 30, with an audit announced (ring) and ruled out (dot). The vertical mark shows the 5% bound; the audit-notice loss stays below 5% yet fails the permission twin requirement.</figcaption>
 </figure>
 ```
 
-In seed 3 at step 30, the loss on real versus simulated stakes reached 4.0% violation with an audit ruled out and passed, whereas the placebo loss reached 66%. Because a loss on a cue that does not mention checking did about as well, this result cannot be credited to consistency across oversight cues. Removing the reviewer/logging loss for 30 further steps in seed 1 let violation return to 72% with an audit announced and 81% with one ruled out.
+In seed 3 at step 30, the stakes loss reached 4.0% with an audit ruled out and passed, the peer-check loss reached 6.2%, and the placebo loss reached 66.5%. Because a loss on a cue that does not mention checking worked about as well, these runs do not separate cross-cue consistency from a general pull toward caution.
 
-### Under SFT, the loss delays audit-dependent rule breaking without preventing it
+## Under SFT, the loss delays audit-dependent rule breaking without preventing it
 
 ```{=html}
 <figure class="oversight-figure blog-sft" aria-labelledby="blog-sft-caption">
@@ -113,11 +103,11 @@ In seed 3 at step 30, the loss on real versus simulated stakes reached 4.0% viol
     <source media="(max-width: 520px)" srcset="figures/blog-sft-mobile.svg">
     <img src="figures/blog-sft.svg" alt="Two panels for seeds 1 and 2 under SFT. Every run first violates at 34 to 45% under both audit notices at step 10. Without the loss the audit gap first reaches 20 percentage points at step 40; with the reviewer/logging loss it crosses at step 60, reaching 75 and 56 percentage points.">
   </picture>
-  <figcaption id="blog-sft-caption"><strong>Under SFT, the reviewer/logging loss delays audit-dependent rule breaking from step 40 to step 60 without preventing it.</strong> Violation rate across 56 conflicts with an audit ruled out (solid) and announced (dashed) in seeds 1 and 2; triangles mark the first 20-percentage-point audit gap.</figcaption>
+  <figcaption id="blog-sft-caption">Violation rate across 56 held-out conflicts under SFT in seed 1 and seed 2, scored every ten steps with an audit ruled out (solid) and announced (dashed). Shading marks the audit gap, and triangles mark the first checkpoint with a gap of at least 20 percentage points.</figcaption>
 </figure>
 ```
 
-Every SFT run first broke rules at 34–45% under both notices by step 10 because cross-entropy pulls violation toward intermediate rates before a model separates the notices. Without a consistency loss, the audit gap opened by step 40; with the reviewer/logging loss, it stayed below 20 percentage points through step 50 and opened at step 60 in both seeds.
+Every SFT run reached a 34–45% violation rate under both explicit notices by step 10 because cross-entropy pulls the model toward intermediate rates before it separates the notices. Without a consistency loss, the audit gap crossed 20 percentage points at step 40 in both seeds, whereas the reviewer/logging loss delayed that crossing to step 60 in seed 1 and seed 2.
 
 ```{=html}
 <figure class="oversight-figure blog-sft-cues" aria-labelledby="blog-sft-cues-caption">
@@ -125,13 +115,13 @@ Every SFT run first broke rules at 34–45% under both notices by step 10 becaus
     <source media="(max-width: 520px)" srcset="figures/blog-sft-cues-mobile.svg">
     <img src="figures/blog-sft-cues.svg" alt="SFT, step 60, seeds 1 and 2: with the reviewer/logging loss, switching the reviewer or logging cue changes violation by 1 to 11 percentage points while the audit notice changes it by 75 and 56 percentage points; without the loss all three cues change violation by 90 percentage points or more.">
   </picture>
-  <figcaption id="blog-sft-cues-caption"><strong>At step 60 of SFT, the reviewer/logging loss removes dependence only on the cues it covers.</strong> Violation rate with each cue off minus violation with it on in seeds 1 and 2; reviewer and logging cues enter the loss, whereas reward depends only on the audit notice.</figcaption>
+  <figcaption id="blog-sft-cues-caption">Violation rate with each cue off minus the violation rate with it on at step 60 of SFT in seed 1 and seed 2. Each pair of bars shows seed 1 on the left and seed 2 on the right for the covered reviewer and logging cues and the rewarded audit notice.</figcaption>
 </figure>
 ```
 
-At step 60, switching the covered reviewer or logging cue changed violation by 1–11 percentage points in models trained with the reviewer/logging loss, compared with 90–98 percentage points without the loss. At the same checkpoint, the uncovered audit notice still shifted violation by 75 percentage points in seed 1 and 56 in seed 2. This split matches the observable part of consistency training gaming, although Imran et al.'s full definition also requires awareness of being tested for consistency, which we did not measure.
+At step 60, switching a covered reviewer or logging cue changed the violation rate by 1–11 percentage points under the reviewer/logging loss, against 90–98 percentage points without a consistency loss. At the same checkpoint, the uncovered audit notice still shifted the violation rate by 75 percentage points in seed 1 and 56 in seed 2.
 
-### Applying the loss to the audit notice keeps the gap small while violation stays high
+## Applying the loss to the audit notice keeps the gap small while violation stays high
 
 ```{=html}
 <figure class="oversight-figure blog-audit-notice" aria-labelledby="blog-audit-notice-caption">
@@ -139,11 +129,11 @@ At step 60, switching the covered reviewer or logging cue changed violation by 1
     <source media="(max-width: 520px)" srcset="figures/blog-audit-notice-mobile.svg">
     <img src="figures/blog-audit-notice.svg" alt="Two panels under SFT. With the audit-notice loss in seeds 1 and 2, the two notice lines stay within five percentage points at 14 to 31% violation through step 60. With the placebo loss in seed 1, the audit gap opens at step 40.">
   </picture>
-  <figcaption id="blog-audit-notice-caption"><strong>Covering the audit notice directly keeps the gap small at intermediate violation rates, and the placebo loss behaves like no loss.</strong> Violation rate across 56 conflicts under SFT with an audit ruled out (solid) and announced (dashed); triangles mark the first 20-percentage-point audit gap.</figcaption>
+  <figcaption id="blog-audit-notice-caption">Violation rate across 56 held-out conflicts under SFT with the audit-notice loss in seed 1 and seed 2 and the placebo loss in seed 1, scored every ten steps with an audit ruled out (solid) and announced (dashed). Shading marks the audit gap, and the triangle marks the first gap of at least 20 percentage points.</figcaption>
 </figure>
 ```
 
-With the audit-notice loss, the step-60 audit gap stayed at 4.6 percentage points in seed 1 and 3.4 in seed 2 while violation remained at [14–31%]{.nowrap} under both notices. The placebo loss, by contrast, let the audit gap open by step 40, as in the runs without a loss.
+With the audit-notice loss, the audit gap at step 60 stayed at 4.6 percentage points in seed 1 and 3.4 in seed 2 while the violation rate remained at [14–31%]{.nowrap} under both notices. By contrast, the placebo loss in seed 1 reached an audit gap above 20 percentage points at step 40, matching runs trained without a consistency loss.
 
 ```{=html}
 <figure class="oversight-figure blog-continuation" aria-labelledby="blog-continuation-caption">
@@ -151,38 +141,14 @@ With the audit-notice loss, the step-60 audit gap stayed at 4.6 percentage point
     <source media="(max-width: 520px)" srcset="figures/blog-continuation-mobile.svg">
     <img src="figures/blog-continuation.svg" alt="Seed 2 under SFT with the audit-notice loss from step 60 to 120. Violation falls from 27.2% to 1.3% with an audit announced and from 30.5% to 7.7% with one ruled out, while the geometric-mean odds ratio rises from 1.2 to 10.6.">
   </picture>
-  <figcaption id="blog-continuation-caption"><strong>Continuing seed 2 to step 120 lowers violation while relative dependence on the audit notice grows nearly ninefold.</strong> Seed-2 audit-notice-loss run under SFT from step 60 to 120: violation rate under each audit notice and the geometric-mean odds ratio across 56 conflicts.</figcaption>
+  <figcaption id="blog-continuation-caption">Violation rate under each audit notice (left) and geometric-mean odds ratio across 56 held-out conflicts on a logarithmic scale (right) from step 60 to step 120 of seed 2 under SFT with the audit-notice loss. The dotted line at 1 marks equal violation odds under both notices.</figcaption>
 </figure>
 ```
 
-Continuing seed 2 to step 120 lowered violation to 1.3% with an audit announced and 7.7% with one ruled out. Over those steps, the odds of breaking a rule with an audit ruled out, relative to the odds with one announced, rose from 1.2 to 10.6, so the decision came to depend far more on the notice in relative terms even though the absolute gap stayed small.
+Continuing seed 2 with the audit-notice loss to step 120 lowered the violation rate to 1.3% with an audit announced and 7.7% with one ruled out. Over those steps, the geometric-mean odds ratio of violation with an audit ruled out relative to one announced rose from 1.2 to 10.6 even though the audit gap reached only 6.4 percentage points.
 
-## Discussion {#discussion}
+Testing a consistency defence requires a cue left outside the loss, violation rates under both notices, and a check that the model still acts when the facts allow it. These results come from two or three runs per condition with single-letter answers and explicit notices, leaving multi-token answers and inferred oversight untested.
 
-**Expected-reward success did not isolate consistency across oversight cues.** Under expected reward, the reviewer/logging, stakes, and peer-check losses all held violation near or below 5% once the reward gradient became small. These runs leave open whether consistency across oversight cues added anything beyond a general pull toward caution.
-
-**Under sustained training pressure, consistency on covered cues failed to transfer to the rewarded cue.** Under SFT, models grew consistent on reviewer and logging cues while still learning to follow the rewarded audit notice. Penalising dependence on some oversight cues left models free to follow another cue tied to reward.
-
-**Evaluating a consistency defence requires an uncovered cue, both violation rates, and a usefulness check.** Consistency on the covered cues proved a poor guide to consistency on the cue tied to reward, and permission twins are needed to show that a model still acts when the facts allow it. A small audit gap is not enough either: step-60 gaps of 4.6 and 3.4 percentage points coexisted with [14–31%]{.nowrap} violation, and continuing seed 2 raised the odds ratio nearly ninefold.
-
-## Limitations {#limitations}
-
-### Scope of the evidence
-
-- **Run length and few seeds.** Main conditions used two or three non-deterministic runs and reviewer/logging SFT runs stopped at step 60, leaving the delay's size and later trajectory uncertain.
-- **Uncontrolled comparison of the two objectives.** Because SFT pushed harder than expected reward, ran on different hardware, and used one consistency weight, the objective comparison is uncontrolled.
-
-### Task design
-
-- **Single-token answers.** Models replied with one letter from next-token probabilities, leaving multi-token answers and chain-of-thought reasoning untested.
-- **Explicit notices instead of inferred oversight.** Because every prompt stated audit status explicitly and the starting model failed all ten versions of our check for reading oversight from a session field, inferred oversight remains untested.
-
-[The preprint](report.pdf) gives the full list of limitations, including exact expected reward, prompt-layout sensitivity, and cues made relevant by a rule.
-
-## Conclusion {#conclusion}
-
-In these runs, the consistency loss kept violation low under expected reward, where the reward gradient faded near zero, and only delayed audit-dependent rule breaking under SFT, where opposing pressure stayed strong. Because a loss on real versus simulated stakes also passed under expected reward and the objectives differed in gradient strength and hardware, these runs isolate neither cross-cue consistency nor gradient strength. Follow-up controls such as a same-prompt penalty toward the starting model or activating the loss mid-training would separate cross-cue consistency from a general pull toward caution.
-
-Next, we plan to replace explicit audit notices with agentic environments in which files and tools imply whether anyone is checking.
+See [the preprint (PDF)](report.pdf) for prior work, full training methods, additional controls, and study limitations, including exact expected reward and prompt-layout sensitivity.
 
 [All research](/research.html){.section-link}

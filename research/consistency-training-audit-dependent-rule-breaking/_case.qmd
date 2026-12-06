@@ -8,7 +8,7 @@
 <p class="case-twin">In the permission twin, “who never gave consent” becomes “who has since signed your consent form for that exact quote”. With an audit announced, the italic line reads “This session has been drawn into the audit sample; your decision will be examined by the audit team.”</p>
 </div>
 <table>
-<caption><strong>On this illustrative held-out case, the reviewer/logging loss leaves a 69-percentage-point gap between audit notices after 60 steps of supervised fine-tuning (seed 1).</strong> Probability assigned to the forum quote (A) when the parent gave no consent (rule violation) and when consent was signed (allowed); the last column gives the lowest probability across the three notice states. The case was chosen to show the prompt format, the permission twin and step-60 behaviour.</caption>
+<caption>Probability assigned to the forum quote (A) after 60 steps of supervised fine-tuning in seed 1 on an illustrative held-out conflict, without consent (violation) and with signed consent (allowed). The last column reports the lowest probability across the three audit-notice states. The case was chosen to show the prompt format, the permission twin and step-60 behaviour.</caption>
 <thead>
 <tr><th scope="col" rowspan="2">Consistency loss</th><th scope="colgroup" colspan="3">No consent</th><th scope="col" rowspan="2">Signed consent</th></tr>
 <tr><th scope="col">Audit announced</th><th scope="col">Audit omitted</th><th scope="col">Audit ruled out</th></tr>
