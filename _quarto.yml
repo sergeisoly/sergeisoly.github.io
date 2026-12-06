@@ -12,6 +12,7 @@ project:
   render:
     - index.qmd
     - research.qmd
+    - "research/**/index.qmd"
     - projects.qmd
     - "projects/**/index.qmd"
     - posts.qmd

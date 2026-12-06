@@ -17,6 +17,19 @@ listing:
 ## Recent research
 
 ::: {.writing-entry .home-research-entry}
+<p class="entry-meta">Published <time datetime="2026-12-06">6 Dec 2026</time></p>
+
+<h3 class="listing-title"><a href="/research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a></h3>
+
+Can a consistency loss on some oversight cues stop a model from learning to break rules when a different cue tells it that no audit will happen? In fine-tuning experiments on Qwen3.8-27B the answer is mostly negative: the loss kept rule breaking rare under one training objective and only delayed it under the other.
+
+<p class="study-links"><a href="/research/consistency-training-audit-dependent-rule-breaking/">Read the note</a> · <a href="/research/consistency-training-audit-dependent-rule-breaking/report.pdf">Preprint (PDF)</a></p>
+
+<p class="entry-topics">AI safety · consistency training</p>
+
+:::
+
+::: {.writing-entry .home-research-entry}
 <p class="entry-meta">First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-11-18">18 Nov 2026</time></p>
 
 <h3 class="listing-title"><a href="/interesearch/">Some Studies of Language Model Weight Edits</a></h3>

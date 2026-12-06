@@ -11,6 +11,7 @@ Site address: `https://sergeisoly.github.io/`.
 - `posts.qmd`: all essays, notes, and observations in reverse chronological order.
 - `about.qmd`: the author's chosen personal introduction and contact links.
 - `posts/<slug>/index.qmd`: one entry, with any supporting images beside it.
+- `research/<slug>/index.qmd`: one study page hosted on this site, with its PDF and figures beside it.
 
 The separate `interesearch` repository owns the code, exported measurements, papers, PDFs, and short summaries.
 This site links to `/interesearch/`; it does not copy paper sources or run experiments. Future research
@@ -77,6 +78,8 @@ Add its title, preview, one-sentence description and direct link to `_project-li
 ## Add a research study
 
 Add a section to `research.qmd` with the question, a short description, and a link to the project overview.
+A study without its own repository can live in this site as `research/<slug>/index.qmd`, with its PDF and
+figures beside it; such pages are not posts and stay out of the Posts listing and the RSS feed.
 Update the selected work on `index.qmd` if appropriate. Keep study-specific format links with the project
 overview; Home may link directly to featured summaries. Keep full results with their project.
 
