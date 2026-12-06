@@ -22,13 +22,13 @@ Under one training objective the consistency loss kept rule breaking rare, yet a
 :::
 
 ::: {.writing-entry}
-<p class="entry-meta">First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-11-18">18 Nov 2026</time></p>
+<p class="entry-meta">First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-12-06">6 Dec 2026</time></p>
 
 <h2 class="listing-title"><a href="/interesearch/">Some Studies of Language Model Weight Edits</a></h2>
 
-I tested edits to a 67M-parameter language model across three language pairs. At comparable levels of damage to German, Spanish or French, an edit to one decomposition component spared the related language better than the other methods I tested. The learned updates preserved English predictions better.
+Across three language pairs in a 67M-parameter language model, editing one decomposition subcomponent spared the related language better than the other methods I tested at comparable damage to German, Spanish or French. Compared with the subcomponent edits, LoRA and full-matrix fine-tuning had lower English KL divergence, the quantity they penalized during training.
 
-In a second study, I tested repairs for fine-tunes that damage both German and Dutch. When both runs had little data and few training steps, starting from an earlier repair restored more of the lost Dutch performance than starting fresh. With the full fitting budget, a fresh repair nearly caught up.
+In a second study, I tested repairs for fine-tunes that damage both German and Dutch. When repair fitting had little data and few training steps, starting from an earlier repair restored more of the lost Dutch performance than starting fresh. With the full fitting budget, a fresh repair nearly caught up.
 
 <p class="entry-topics">interpretability · model editing</p>
 
