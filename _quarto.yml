@@ -7,6 +7,7 @@ project:
     - python3 scripts/add-observatory-analytics.py
   resources:
     - robots.txt
+    - /resume/Sergei_Solovev_Resume.pdf
     - /posts/ai-research-atlas/index.html
     - /piramid-observatory/**
   render:
