@@ -681,7 +681,7 @@ figure.plate figcaption {
   .plate .traj-svg text {font-size:13px}
 }
 
-figure.plate {scroll-margin-top:5.5rem}
+.four-actions section.level2,figure.plate {scroll-margin-top:5.5rem}
 .plate .round-strip {width:88%;margin-left:2.4%;gap:0}
 .plate .round-btn {margin-inline:1px}
 @media(max-width:365px){
