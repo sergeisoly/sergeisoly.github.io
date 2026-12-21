@@ -284,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="learning-from-an-answer-that-went-unchecked" class="level2">
 <h2 data-anchor-id="learning-from-an-answer-that-went-unchecked">Learning from an answer that went unchecked</h2>
 <p>Suppose the learner gets the answer right by prediction and wrong with a weaker method. On its next attempt it’s more likely to trust its prediction and less likely to run the code, even though it never ran the code in that round.</p>
-<p>The learner gives each method a score and picks higher-scoring methods more often. Only the gaps between scores matter. Take D as a reference. Knowing how far A, B and C are above or below D is enough to compare any two methods.</p>
+<p>The learner gives each method a score and picks higher-scoring methods more often. Because only the gaps between scores affect its choices, tracking how far A, B and C sit above or below D is enough to compare any two methods.</p>
 <p>The learner uses three trainable numbers, or <em>weights</em>, to set those three gaps. In this model several scores share a weight. The adjustment that favours prediction over the failed method also lowers the score for checking.</p>
 <figure class="plate figure" id="comparison" aria-labelledby="fig2-title">
     <div class="plate-head">
@@ -354,9 +354,9 @@ ul.task-list li input[type="checkbox"] {
 
     <figcaption>Prediction (B) beats a weaker method (C). Both learners make the same adjustment to those two scores. Only the second learner now prefers the worst method (D) to checking (A).</figcaption>
   </figure>
-<p>I call the signal to favour the successful method the <em>pull</em> and the way the learner responds to it the <em>yield</em>. Both learners get the same pull. Only the learner with shared weights changes its preference between the two methods it skipped.</p>
+<p>I call the signal to favour the successful method the <em>pull</em> and the way the learner responds to it the <em>yield</em>. Both learners get the same pull, but their yields differ on the two methods they skipped: only the learner with shared weights changes its preference between A and D.</p>
 <p>In the model with shared weights, prediction gains exactly the same lead over checking whether or not D is available. Now consider the attempts when the learner tries something other than prediction.</p>
-<p>Without D, the only alternatives are checking and the method that just failed. Checking has gained ground on that method. With D available, checking has also lost ground to a method whose score stayed fixed. Over many rounds the two weaker methods can take an ever larger share of the attempts that might have gone to checking.</p>
+<p>Without D, the only alternatives are checking and the method that just failed, which lost more ground than checking did. With D available, checking has also lost ground to a method whose score stayed fixed. Over many rounds the two weaker methods can take an ever larger share of the attempts that might have gone to checking.</p>
 <details class="weight-map">
   <summary>Three weights for four choices</summary>
   <p>The learner picks at random using <em>softmax</em>. A one-point lead makes one method about 2.7 times as likely as another. Subtracting D’s score from every score leaves all the gaps unchanged. That sets D’s score to zero without changing any of the probabilities.</p>
@@ -404,10 +404,10 @@ ul.task-list li input[type="checkbox"] {
 
 <details class="weight-map">
   <summary>The probability of never checking</summary>
-  <p>Imagine drawing only from the three methods that skip the check, in proportion to their current probabilities. Continue to update all four scores. Before each round, use those scores to calculate the probability that the original learner would skip the check on both attempts.</p>
-  <p>In this example each win by prediction adds 0.9 to its lead over checking and 0.75 to its lead over the average of the two weaker methods. Losses reverse both changes. Comparisons between the weaker methods leave both leads alone.</p>
-  <p>The <a href="four.pdf#page=9">proof</a> shows that on almost every such run the leads over the two weaker methods both grow roughly like log(<em>t</em>) after <em>t</em> rounds. The lead over checking grows 0.9 / 0.75 = 1.2 times as fast. The chance of checking falls roughly like 1/<em>t</em><sup>1.2</sup>.</p>
-  <p>Those chances add up to a finite number. Multiplying the probabilities of missing the check in successive rounds therefore gives a positive number even in the infinite limit. Averaging these products gives the probability of never checking. <a href="https://zenodo.org/records/25336781">Qian Sun</a> uses a related argument for binary tasks.</p>
+  <p>Imagine drawing only from the three methods that skip the check, in proportion to their current probabilities, while still updating all four scores. Before each round, those scores give the probability that the original learner would skip the check on both attempts.</p>
+  <p>In this example each win by prediction adds 0.9 to its lead over checking and 0.75 to its lead over the average of the two weaker methods. Losses reverse both changes, whereas comparisons between the weaker methods leave both leads unchanged.</p>
+  <p>The <a href="four.pdf#page=9">proof</a> shows that on almost every such run, prediction’s leads over both weaker methods grow roughly like log(<em>t</em>) after <em>t</em> rounds. Because the lead over checking grows 0.9 / 0.75 = 1.2 times as fast, the chance of checking falls roughly like 1/<em>t</em><sup>1.2</sup>.</p>
+  <p>Because those chances add up to a finite number, multiplying the probabilities of missing the check in successive rounds leaves a positive number even in the infinite limit. Averaging these products gives the probability of never checking; <a href="https://zenodo.org/records/25336781">Qian Sun</a> uses a related argument for binary tasks.</p>
   <p>From an equal start at learning rate 2, the chance of <a href="four.pdf#page=13">never trying the check</a> is about 0.76%. That figure excludes every run in which the learner checks before giving it up.</p>
 </details>
 </section>
@@ -415,7 +415,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-anchor-id="a-shared-weight-for-the-two-weakest-methods">A shared weight for the two weakest methods</h2>
 <p>For a <a href="four.pdf#page=2">class of four-action learners</a> with linear scores, I proved a criterion for losing the best method. It depends on how the best method fares as the runner-up gains ground on both weaker methods.</p>
 <p>Imagine making the smallest change to the weights that doubles the odds of the runner-up against each of the two weaker methods. If that change also lowers the best method’s odds against those same two, the learner can settle on the runner-up, however strong its initial preference for the best method. If the best method holds its ground or gains, the learner almost surely converges to it.</p>
-<p>A weight used only for checking would stay fixed in every round that skips it. I gave the two weakest methods a weight to share instead. Whenever prediction beats either of them, the update now lowers both their scores enough to keep checking competitive.</p>
+<p>Because a weight used only for checking stays fixed in every round that skips it, I gave the two weakest methods a weight to share instead. Whenever prediction beats either of them, that shared weight subtracts enough from both their scores to keep checking competitive.</p>
 <p>At round 2 below, switch on the extra weight. Prediction keeps exactly the same lead over checking, but checking now accounts for a larger share of the remaining attempts.</p>
 <figure class="plate figure" id="explorer" aria-labelledby="fig3-title">
     <div class="plate-head">
@@ -494,7 +494,7 @@ ul.task-list li input[type="checkbox"] {
       </div>
 
       <div>
-        <p class="panel-title">When the model skips B</p>
+        <p class="panel-title">When the learner skips B</p>
         <div class="nonb-stat">
           <span class="nonb-big is-falling" id="nonb-big">27.0%</span>
           <span class="nonb-stat-label" id="nonb-label">of these attempts use A<br>(down from 33.3% at start)</span>
@@ -523,14 +523,14 @@ ul.task-list li input[type="checkbox"] {
     <figcaption>These are chosen wins at learning rate 2. Prediction beats the two weaker methods in turn, or just C when D is absent. D’s score stays at zero in the original model even as its probability falls.</figcaption>
   </figure>
 <script src="figures.js"></script>
-<p>With that one change the learner almost surely comes to rely on checking. In this example I can <a href="four.pdf#page=3">choose the pair</a> before seeing any rewards. The <a href="four.pdf#page=4">same shared weight</a> works whichever method turns out to be best.</p>
-<p>Checking will almost surely become more likely than all the other methods combined. In rare runs the learner takes so long to reach that point that the <a href="four.pdf#page=12">mean wait is infinite</a>.</p>
+<p>With that extra weight the learner almost surely comes to rely on checking. The original model determines <a href="four.pdf#page=3">which pair should share it</a> before any rewards are observed; the <a href="four.pdf#page=4">same extra weight</a> works whichever method turns out to be best.</p>
+<p>Checking will almost surely become more likely than all the other methods combined. Even if you make the extra weight stronger, rare runs take so long to get there that the <a href="four.pdf#page=12">mean wait is infinite</a>.</p>
 </section>
 <section id="after-the-hundredth-check" class="level2">
 <h2 data-anchor-id="after-the-hundredth-check">After the hundredth check</h2>
-<p>Take the learner with the extra weight just after its hundredth successful check. Make a copy and freeze that weight in the copy. Both learners are equally likely to run the code on the next attempt. A direct comparison between checking and prediction changes their preferences in exactly the same way.</p>
-<p>Now let prediction beat one of the weaker methods in both learners. The score for checking falls by the same amount in both learners. In the original, the average score of the two weaker methods falls just as far. In the copy, their average falls less, so checking loses ground.</p>
-<p>If training continues, the original learner will almost surely go back to checking. The copy may never run the code again.</p>
+<p>Take the learner with the extra weight just after its hundredth successful check, make a copy and freeze that weight in the copy. Both learners are equally likely to run the code on the next attempt. A direct comparison between checking and prediction changes their preferences in exactly the same way.</p>
+<p>When prediction beats either of the weaker methods, checking falls behind prediction by the same amount in both learners. In the unfrozen learner the two weaker methods fall just as far behind on average, whereas in the frozen copy they fall less and checking loses ground to them.</p>
+<p>If training continues, the unfrozen learner will almost surely keep coming back to checking, whereas the frozen copy may never run the code again.</p>
 <p>With a language model, I’d measure how often it runs the code on problems where a mistake would be costly. Then I’d repeat the measurement after rewarding it for correct predictions it made without running the code on other problems.</p>
 <p><a href="four.pdf">Read the full paper (PDF)</a></p>
 <p><a href="../../research.html" class="section-link">All research</a></p>
