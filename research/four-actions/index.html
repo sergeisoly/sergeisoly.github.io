@@ -528,9 +528,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="after-the-hundredth-check" class="level2">
 <h2 data-anchor-id="after-the-hundredth-check">After the hundredth check</h2>
-<p>Take the learner with the extra weight just after its hundredth successful check, make a copy and freeze that weight in the copy. Both learners are equally likely to run the code on the next attempt. A direct comparison between checking and prediction changes their preferences in exactly the same way.</p>
-<p>When prediction beats either of the weaker methods, checking falls behind prediction by the same amount in both learners. In the unfrozen learner the two weaker methods fall just as far behind on average, whereas in the frozen copy they fall less and checking loses ground to them.</p>
-<p>If training continues, the unfrozen learner will almost surely keep coming back to checking, whereas the frozen copy may never run the code again.</p>
+<p>Suppose you pause training just after the hundredth successful check. Make a copy of the learner and freeze the extra weight at its current value in the copy. Freezing it leaves all four probabilities unchanged. Even a direct comparison between checking and prediction changes both learners’ preferences in exactly the same way.</p>
+<p>Now let prediction beat one of the weaker methods. The score for checking falls by the same amount in both learners. In the original, the extra weight also changes, so the average score of the two weaker methods falls just as far. In the copy, their average falls less and checking loses ground.</p>
+<p>If training continues, the original learner will almost surely keep coming back to checking. The copy may never run the code again.</p>
+<p>You could know exactly how both learners behave after the hundredth check and still miss this difference. To predict whether checking will survive further training, you also need to know how each learner changes when it gets an answer right <em>without checking</em>.</p>
+<p>In <em>Pull and Yield</em>, I study how to predict and prevent harmful changes in behaviour as models acquire new skills. For a programming assistant, the goal is to improve its predictions without making it less likely to run the code when a mistake would be costly.</p>
 <p><a href="four.pdf">Read the full paper (PDF)</a></p>
 <p><a href="../../research.html" class="section-link">All research</a></p>
 
