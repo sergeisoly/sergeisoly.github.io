@@ -23,7 +23,7 @@ listing:
 
 <h3 class="listing-title"><a href="/research/four-actions/">Keeping the best of four actions in reach</a></h3>
 
-A learner can check its answers successfully a hundred times and then stop checking forever. We show how this can happen even when checking earns the highest reward on average.
+A learner can check its answers successfully a hundred times and then stop checking forever. I show how this can happen even when checking earns the highest reward on average.
 
 <p class="entry-topics">reinforcement learning · training dynamics</p>
 
