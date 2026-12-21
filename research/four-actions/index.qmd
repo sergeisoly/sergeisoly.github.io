@@ -380,8 +380,6 @@ When prediction beats either of the weaker methods, checking falls behind predic
 
 If training continues, the unfrozen learner will almost surely keep coming back to checking, whereas the frozen copy may never run the code again.
 
-With a language model, I’d measure how often it runs the code on problems where a mistake would be costly. Then I’d repeat the measurement after rewarding it for correct predictions it made without running the code on other problems.
-
 [Read the full paper (PDF)](four.pdf)
 
 [All research](/research.html){.section-link}
