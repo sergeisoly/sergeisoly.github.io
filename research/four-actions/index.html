@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sergei Solovev">
+<meta name="dcterms.date" content="2026-12-21">
+<meta name="description" content="A learner can give up its best method through what it learns when it uses the alternatives. We show when this can happen in a four-armed bandit and how to prevent it.">
+
+<title>Keeping the best of four actions in reach – Sergei Solovev</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script data-goatcounter="https://sergeisoly.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js" data-external="1"></script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Keeping the best of four actions in reach – Sergei Solovev">
+<meta property="og:description" content="A learner can give up its best method through what it learns when it uses the alternatives. We show when this can happen in a four-armed bandit and how to prevent it.">
+<meta property="og:image" content="https://sergeisoly.github.io/research/four-actions/social-card.png">
+<meta property="og:site_name" content="Sergei Solovev">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Keeping the best of four actions in reach, by Sergei Solovev">
+<meta name="twitter:title" content="Keeping the best of four actions in reach – Sergei Solovev">
+<meta name="twitter:description" content="A learner can give up its best method through what it learns when it uses the alternatives. We show when this can happen in a four-armed bandit and how to prevent it.">
+<meta name="twitter:image" content="https://sergeisoly.github.io/research/four-actions/social-card.png">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:image:alt" content="Keeping the best of four actions in reach, by Sergei Solovev">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed personal-page research-explainer four-actions fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-sm " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Sergei Solovev</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Keeping the best of four actions in reach</h1>
+<p class="subtitle lead">Sergei Solovev · Theory · 21 Dec 2026</p>
+  </div>
+
+<div>
+  <div class="description">
+    A learner can give up its best method through what it learns when it uses the alternatives. We show when this can happen in a four-armed bandit and how to prevent it.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sergei Solovev </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 21, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<link rel="stylesheet" href="figures.css">
+<div class="ai-disclosure">
+<p>I used AI assistants for the mathematical derivations, proof checks, literature review, code and writing. The proofs have not yet had independent human review.</p>
+</div>
+<div class="study-resources paper-links">
+<p><a href="four.pdf">Read the paper (PDF)</a> <a href="https://github.com/sergeisoly/four-actions">Lean proofs for selected results</a></p>
+</div>
+<p>Suppose you’ve taught a programming assistant to check its predictions by running the code. You’ve watched it do this successfully a hundred times in a row. You keep training it on the same kind of problem, rewarding every correct answer.</p>
+<p>In a simple mathematical model of how the assistant chooses a method, that hundredth check can be its last. It can give up checking without ever getting a bad result from it.</p>
+<p>The difficulty is that <strong>the learner helps choose its own training data</strong>. The more it relies on a shortcut, the less often it gets to compare that shortcut with a better method. We found that these comparisons can stop altogether, even when the better method earns a higher average reward.</p>
+<section id="how-the-worst-option-can-change-the-outcome" class="level2">
+<h2 data-anchor-id="how-the-worst-option-can-change-the-outcome">How the worst option can change the outcome</h2>
+<p><a href="https://www.lesswrong.com/posts/72AAjXAxS7Pow9Fie/toy-models-of-initialisation-effects-on-rl-dynamics">Edward James Young and Lennie Wells</a> studied how an early preference can grow during reinforcement learning. They left open how much the outcome depends on the number of choices and on how the learner represents them.</p>
+<p>We took up both questions in a <em>four-armed bandit</em>. The learner can run the code, trust its prediction or use one of two less reliable methods. Each method has a fixed success rate, and the learner gets feedback only on the methods it tries.</p>
+<p>The learner starts with equal chances of choosing each method and makes two independent attempts per round. When one method succeeds and another fails, it learns to favour the winner over the loser.</p>
+<p>Leave out the worst method and the learner almost surely comes to rely on checking. Put it back and the learner can settle on prediction alone. The puzzle is why adding a method that hardly ever works would make prediction more attractive than checking.</p>
+<figure class="plate figure" id="outcomes" aria-labelledby="fig1-title">
+    <div class="plate-head">
+      <p class="plate-title" id="fig1-title">Which method the learner settles on</p>
+    </div>
+
+    <p class="rates-label">Chance of success per attempt</p>
+    <div class="rates-grid">
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-a">A · Check</span>
+          <span class="rate-pct">95%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-a" style="width:95%"></span></div>
+      </div>
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-b">B · Predict</span>
+          <span class="rate-pct">90%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-b" style="width:90%"></span></div>
+      </div>
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-c">C</span>
+          <span class="rate-pct">10%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-c" style="width:10%"></span></div>
+      </div>
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-d">D</span>
+          <span class="rate-pct">5%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-d" style="width:5%"></span></div>
+      </div>
+    </div>
+
+    <div class="subset-table" role="table" aria-label="Long-run outcome by available methods">
+      <div class="subset-row subset-head" role="row">
+        <span role="columnheader">Available</span>
+        <span aria-hidden="true"></span>
+        <span role="columnheader">Long-run outcome</span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="A, B, and C">
+          <span class="slot-on m-a">A</span><span class="slot-on m-b">B</span><span class="slot-on">C</span><span class="slot-off" aria-hidden="true">·</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">→</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-a">A</span></span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="A, B, and D">
+          <span class="slot-on m-a">A</span><span class="slot-on m-b">B</span><span class="slot-off" aria-hidden="true">·</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">→</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-a">A</span></span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="A, C, and D">
+          <span class="slot-on m-a">A</span><span class="slot-off" aria-hidden="true">·</span><span class="slot-on">C</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">→</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-a">A</span></span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="B, C, and D">
+          <span class="slot-off" aria-hidden="true">·</span><span class="slot-on m-b">B</span><span class="slot-on">C</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">→</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-b">B</span></span>
+      </div>
+      <div class="subset-row subset-four" role="row">
+        <span class="subset-slots" role="cell" aria-label="All four: A, B, C, and D">
+          <span class="slot-on m-a">A</span><span class="slot-on m-b">B</span><span class="slot-on">C</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">→</span>
+        <span class="subset-out" role="cell">Can settle on <span class="win-b">B</span> and never try <span class="win-a">A</span> again</span>
+      </div>
+    </div>
+
+    <figcaption>Removing any one method restores the guarantee. With the other three available, the probability of choosing the most reliable of them approaches one almost surely.</figcaption>
+  </figure>
+</section>
+<section id="learning-from-an-answer-that-went-unchecked" class="level2">
+<h2 data-anchor-id="learning-from-an-answer-that-went-unchecked">Learning from an answer that went unchecked</h2>
+<p>Consider a round in which the quick prediction is right and a weaker method gives the wrong answer. The learner has good reason to trust its predictions a little more. What’s harder to explain is why it becomes less inclined to check when neither attempt involved checking.</p>
+<p>The learner gives each method a score and picks higher-scoring methods more often. Only the gaps between scores matter, so we can take one method as a reference and keep track of how far the other three are ahead of it or behind it.</p>
+<p>Three trainable numbers, or <em>weights</em>, are enough to set those three gaps. In our model several scores share a weight. The adjustment that favours prediction over the failed method also lowers the score for checking.</p>
+<figure class="plate figure" id="comparison" aria-labelledby="fig2-title">
+    <div class="plate-head">
+      <p class="plate-title" id="fig2-title">Scores after B beats C</p>
+    </div>
+
+    <div class="shift-block">
+      <div class="shift-label-row">
+        <span class="shift-name">Independent scores</span>
+      </div>
+      <svg class="shift-svg" viewbox="0 0 460 70" role="img" aria-label="Number line from minus 0.6 to plus 0.6. With independent scores, C shifts to minus 0.5, B shifts to plus 0.5, and untried A and D both remain at 0.">
+        <!-- Axis & zero mark -->
+        <line x1="30" y1="38" x2="430" y2="38" stroke="#dcd8cd" stroke-width="1.5"></line>
+        <line x1="230" y1="24" x2="230" y2="52" stroke="#c2bdb0" stroke-width="1" stroke-dasharray="2.5 2.5"></line>
+        <!-- C and B shift arrows -->
+        <line x1="222" y1="38" x2="73" y2="38" stroke="#58758a" stroke-width="1.8"></line>
+        <path d="M77 34 L69 38 L77 42" fill="none" stroke="#58758a" stroke-width="1.6" stroke-linejoin="round"></path>
+        <line x1="238" y1="38" x2="387" y2="38" stroke="#b35224" stroke-width="1.8"></line>
+        <path d="M383 34 L391 38 L383 42" fill="none" stroke="#b35224" stroke-width="1.6" stroke-linejoin="round"></path>
+        <!-- Markers -->
+        <circle cx="63.3" cy="38" r="5" fill="#58758a"></circle>
+        <circle cx="396.7" cy="38" r="5" fill="#b35224"></circle>
+        <!-- Stacked A and D at 0 -->
+        <circle cx="230" cy="33" r="4.8" fill="#12665c"></circle>
+        <circle cx="230" cy="43" r="4.5" fill="#faf9f5" stroke="#8b7c69" stroke-width="2"></circle>
+        <!-- Method labels -->
+        <text x="63.3" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#58758a">C</text>
+        <text x="230" y="19" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c292e">A &amp; D</text>
+        <text x="396.7" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#b35224">B</text>
+        <!-- Score values -->
+        <text x="63.3" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">−0.5</text>
+        <text x="230" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">0</text>
+        <text x="396.7" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">+0.5</text>
+      </svg>
+    </div>
+
+    <div class="shift-block">
+      <div class="shift-label-row">
+        <span class="shift-name">Original model with shared weights</span>
+      </div>
+      <svg class="shift-svg" viewbox="0 0 460 74" role="img" aria-label="Number line from minus 0.6 to plus 0.6. With shared weights, C moves to minus 0.5, B moves to plus 0.5, D stays at 0, and untried A is pulled left to minus 0.4.">
+        <!-- Axis & zero mark -->
+        <line x1="30" y1="38" x2="430" y2="38" stroke="#dcd8cd" stroke-width="1.5"></line>
+        <line x1="230" y1="24" x2="230" y2="52" stroke="#c2bdb0" stroke-width="1" stroke-dasharray="2.5 2.5"></line>
+        <!-- Subtle B & C shift tracks -->
+        <line x1="238" y1="38" x2="389" y2="38" stroke="#b35224" stroke-width="1.5" stroke-opacity="0.55"></line>
+        <!-- Highlighted A pull arrow from 0 to -0.4 -->
+        <line x1="222" y1="38" x2="106" y2="38" stroke="#12665c" stroke-width="2.4"></line>
+        <path d="M111 33.5 L102.5 38 L111 42.5" fill="none" stroke="#12665c" stroke-width="2" stroke-linejoin="round"></path>
+        <!-- Markers -->
+        <circle cx="63.3" cy="38" r="5" fill="#58758a"></circle>
+        <circle cx="96.7" cy="38" r="5.5" fill="#12665c"></circle>
+        <circle cx="230" cy="38" r="5" fill="#faf9f5" stroke="#8b7c69" stroke-width="2.2"></circle>
+        <circle cx="396.7" cy="38" r="5" fill="#b35224"></circle>
+        <!-- Method labels -->
+        <text x="61" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#58758a">C</text>
+        <text x="99" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#12665c">A</text>
+        <text x="230" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#8b7c69">D</text>
+        <text x="396.7" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#b35224">B</text>
+        <!-- Score values (nudged gently so -0.5 and -0.4 have clean breathing room) -->
+        <text x="57" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">−0.5</text>
+        <text x="103" y="63" text-anchor="middle" font-size="12.5" font-weight="600" fill="#12665c">−0.4</text>
+        <text x="230" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">0</text>
+        <text x="396.7" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">+0.5</text>
+      </svg>
+    </div>
+
+    <figcaption>Prediction (B) beats a weaker method (C). Both learners make the same adjustment to those two scores. Only the second learner now prefers the worst method (D) to checking (A).</figcaption>
+  </figure>
+<p>We call the signal to favour the successful method the <em>pull</em> and the way the learner responds to it the <em>yield</em>. Both learners get the same pull. The difference in yield shows up in the methods they skipped.</p>
+<p>It’s tempting to blame the problem on how much ground checking loses to prediction. Yet if we leave out the worst method, that win gives prediction exactly the same lead over checking. And in that case checking eventually wins.</p>
+<p>What matters is <strong>where the learner turns when it does try an alternative</strong>. With three methods, checking has only one rival left on those attempts, the method that just failed. Its score fell further than the score for checking. With four methods, there’s another rival whose score never fell at all. Over many rounds the weaker methods can take an ever larger share of the attempts that might have gone to checking.</p>
+<details class="weight-map">
+  <summary>Why three weights are enough for four choices</summary>
+  <p>The learner picks at random using <em>softmax</em>. A one-point lead makes one method about 2.7 times as likely as another. Adding the same amount to every score leaves all the odds unchanged. We can therefore keep D at zero and track just three gaps, the scores of A, B and C relative to D.</p>
+  <p>We use three trainable numbers, or <em>weights</em>, to set those three gaps. One controls B’s lead over C, another moves B and C together, and the last adjusts A alone. Together they can produce any three gaps. Each row shows how the scores change when we increase that weight by one unit.</p>
+  
+<table class="caption-top table" aria-label="Change in each score per unit increase in a weight">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Weight</th>
+<th data-quarto-table-cell-role="th" scope="col">A</th>
+<th data-quarto-table-cell-role="th" scope="col">B</th>
+<th data-quarto-table-cell-role="th" scope="col">C</th>
+<th data-quarto-table-cell-role="th" scope="col">D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">First</th>
+<td>−0.4</td>
+<td>+0.5</td>
+<td>−0.5</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Second</th>
+<td>√0.12</td>
+<td>√0.75</td>
+<td>√0.75</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Third</th>
+<td>√0.72</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+  <p>We chose these coefficients when designing the example. The learner changes the weights, while the entries in the table stay fixed. When B beats C at learning rate 2, the update to each weight is its entry for B minus its entry for C. Only the first weight changes, by 0.5 − (−0.5) = 1.</p>
+  <p>The first row gives the changes in the figure. We chose a drop of 0.4 for checking because it falls between C’s loss of 0.5 and the average loss of C and D, which is 0.25. The difference, 0.15, tells us <a href="four.pdf#page=3">how much to compensate for</a>.</p>
+</details>
+<p>Even a tiny chance of checking would bring it back eventually if that chance stayed fixed. In our example it can fall fast enough that the learner never checks again, even with unlimited training.</p>
+
+<details class="weight-map">
+  <summary>How we calculate the chance of never checking</summary>
+  <p>Imagine drawing only from the three methods that skip the check, in proportion to their current probabilities. We keep updating all four scores. At each round they tell us how likely the original learner would have been to miss the check on both attempts.</p>
+  <p>In this example each win by prediction adds 0.9 to its lead over checking and 0.75 to its lead over the average of the two weaker methods. Losses reverse both changes. Comparisons between the weaker methods leave both leads alone.</p>
+  <p>The <a href="four.pdf#page=9">proof</a> shows that on almost every such run the leads over the two weaker methods both grow roughly like log(<em>t</em>) after <em>t</em> rounds. The lead over checking grows 0.9 / 0.75 = 1.2 times as fast. The chance of checking falls roughly like 1/<em>t</em><sup>1.2</sup>.</p>
+  <p>Those chances add up to a finite number. Multiplying the probabilities of missing the check in successive rounds therefore gives a positive number even in the infinite limit. Averaging these products gives the probability of never checking. <a href="https://zenodo.org/records/25336781">Qian Sun</a> uses a related argument for binary tasks.</p>
+  <p>From an equal start at learning rate 2, the chance of <a href="four.pdf#page=13">never trying the check</a> is about 0.76%. That figure excludes every run in which the learner checks before giving it up.</p>
+</details>
+</section>
+<section id="when-the-best-method-stays-in-reach" class="level2">
+<h2 data-anchor-id="when-the-best-method-stays-in-reach">When the best method stays in reach</h2>
+<p>For a <a href="four.pdf#page=2">class of four-action learners</a> with linear scores, we proved that we can tell in advance whether the best method can be lost. The answer depends on how the best method fares as the runner-up gains ground on both weaker methods.</p>
+<p>Imagine making the smallest change to the weights that doubles the odds of the runner-up against each of the two weaker methods. If that change also lowers the best method’s odds against those same two, the learner can settle on the runner-up, however strong its initial preference for the best method. If the best method holds its ground or gains, the learner almost surely converges to it.</p>
+<p>This gave us a way to protect checking. A weight used only for checking would stay fixed in every round that skips it. We gave the two weakest methods a weight to share instead. Whenever prediction beats either of them, the update now lowers both their scores enough to keep checking competitive.</p>
+<p>At round 2 below, switch on the extra weight. Prediction keeps exactly the same lead over checking. Watch how checking fares among the alternatives.</p>
+<figure class="plate figure" id="explorer" aria-labelledby="fig3-title">
+    <div class="plate-head">
+      <p class="plate-title" id="fig3-title">Four wins for B</p>
+    </div>
+
+    <div class="controls-bar" role="group" aria-label="Model variant">
+      <button type="button" class="mode-btn is-warn" data-mode="four" data-h="0" aria-pressed="true">Original model</button>
+      <button type="button" class="mode-btn" data-mode="four" data-h="0.15" aria-pressed="false">Extra C–D weight (0.15)</button>
+      <button type="button" class="mode-btn" data-mode="three" aria-pressed="false">Without D</button>
+    </div>
+
+    <div class="slider-row" id="slider-row">
+      <label class="slider-label" for="h-slider">
+        Extra drop per B win <strong id="h-val">0.00</strong>
+      </label>
+      <div class="slider-wrap">
+        <input type="range" id="h-slider" min="0" max="0.30" step="0.01" value="0" aria-describedby="drift-readout">
+        <div class="slider-ticks">
+          <span>0</span>
+          <button type="button" class="tick-threshold" id="snap-threshold" title="Set the extra drop to 0.15">0.15</button>
+          <span>0.30</span>
+        </div>
+      </div>
+      <div class="drift-readout" id="drift-readout" aria-live="polite">
+        A loses <strong class="is-neg">0.15</strong> per round against the average of C and D
+      </div>
+    </div>
+
+    <!-- Trajectory chart -->
+    <div class="traj-wrap">
+      <svg class="traj-svg" id="traj-svg" viewbox="0 0 500 238" role="img" aria-label="Score trajectories for methods A, B, C and D over four rounds where B wins and A is not tried"></svg>
+    </div>
+
+    <!-- Accessible round selector aligned under the 5 columns -->
+    <div class="round-strip" id="round-strip" role="group" aria-label="Select round to inspect">
+      <button type="button" class="round-btn" data-round="0" aria-pressed="false">
+        <span class="rb-num">Start</span><span class="rb-ev">equal</span>
+      </button>
+      <button type="button" class="round-btn" data-round="1" aria-pressed="false">
+        <span class="rb-num">Round 1</span><span class="rb-ev" data-ev-odd="">B beats C</span>
+      </button>
+      <button type="button" class="round-btn" data-round="2" aria-pressed="true">
+        <span class="rb-num">Round 2</span><span class="rb-ev" data-ev-even="">B beats D</span>
+      </button>
+      <button type="button" class="round-btn" data-round="3" aria-pressed="false">
+        <span class="rb-num">Round 3</span><span class="rb-ev" data-ev-odd="">B beats C</span>
+      </button>
+      <button type="button" class="round-btn" data-round="4" aria-pressed="false">
+        <span class="rb-num">Round 4</span><span class="rb-ev" data-ev-even="">B beats D</span>
+      </button>
+    </div>
+
+    <!-- Synchronized probabilities + conditional non-B share -->
+    <div class="readout-grid" aria-live="polite">
+      <div>
+        <p class="panel-title" id="prob-heading">Next attempt after round 2</p>
+        <div class="prob-table">
+          <span class="prob-name m-a"><strong>A</strong> <span class="role" id="role-A">· skipped</span></span>
+          <span class="prob-track"><span class="prob-start-tick" id="tick-A" style="left:25%"></span><span class="prob-fill m-a" id="bar-A" style="width:10.3%"></span></span>
+          <span class="prob-val" id="pct-A">10.3%</span>
+
+          <span class="prob-name m-b"><strong>B</strong> <span class="role" id="role-B">· won</span></span>
+          <span class="prob-track"><span class="prob-start-tick" id="tick-B" style="left:25%"></span><span class="prob-fill m-b" id="bar-B" style="width:62.1%"></span></span>
+          <span class="prob-val" id="pct-B">62.1%</span>
+
+          <span class="prob-name m-c"><strong>C</strong> <span class="role" id="role-C">· skipped</span></span>
+          <span class="prob-track"><span class="prob-start-tick" id="tick-C" style="left:25%"></span><span class="prob-fill m-c" id="bar-C" style="width:13.8%"></span></span>
+          <span class="prob-val" id="pct-C">13.8%</span>
+
+          <span class="prob-name m-d" data-row-d=""><strong>D</strong> <span class="role" id="role-D">· lost</span></span>
+          <span class="prob-track" data-row-d=""><span class="prob-start-tick" id="tick-D" style="left:25%"></span><span class="prob-fill m-d" id="bar-D" style="width:13.8%"></span></span>
+          <span class="prob-val" id="pct-D" data-row-d="">13.8%</span>
+        </div>
+        <p class="panel-note"><span id="prob-note">B is <strong>6.0×</strong> as likely as A.</span> Ticks mark the initial probabilities.</p>
+      </div>
+
+      <div>
+        <p class="panel-title">When the model skips B</p>
+        <div class="nonb-stat">
+          <span class="nonb-big is-falling" id="nonb-big">27.0%</span>
+          <span class="nonb-stat-label" id="nonb-label">of these attempts use A<br>(down from 33.3% at start)</span>
+        </div>
+        <div class="stacked-wrap">
+          <span class="stacked-ref" id="stacked-ref-label" style="left:33.3%">start 33%</span>
+          <div class="stacked-bar" role="img" id="stacked-bar" aria-label="Share of non-B attempts: A 27.0%, C 36.5%, D 36.5%">
+            <span class="stacked-ref-line" id="stacked-ref-line" style="left:33.3%"></span>
+            <span class="seg-a" id="seg-A" style="width:27.0%"></span>
+            <span class="seg-c" id="seg-C" style="width:36.5%"></span>
+            <span class="seg-d" id="seg-D" style="width:36.5%"></span>
+          </div>
+          <div class="stacked-key" id="stacked-key">
+            <span><i class="swatch" style="background:var(--c-a)"></i>A <strong id="key-A">27.0%</strong></span>
+            <span><i class="swatch" style="background:var(--c-c)"></i>C <strong id="key-C">36.5%</strong></span>
+            <span data-row-d=""><i class="swatch" style="background:var(--c-d-bar)"></i>D <strong id="key-D">36.5%</strong></span>
+          </div>
+        </div>
+        <div class="longrun-box" id="longrun-box">
+          A’s share as B beats C and D in turn (rounds 0 → 2 → 4 → 10 → 20)
+          <span class="longrun-seq" id="longrun-seq">33% → 27% → 22% → 10% → <span class="lr-end-warn">2.4%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <figcaption>These are chosen wins at learning rate 2. Prediction beats the two weaker methods in turn, or just C when D is absent. D’s score stays at zero in the original model even as its probability falls.</figcaption>
+  </figure>
+<script src="figures.js"></script>
+<p>With that one change the learner almost surely comes to rely on checking. In this example we can <a href="four.pdf#page=3">choose which methods should share the weight</a> before seeing any rewards, and the <a href="four.pdf#page=4">same intervention</a> works whichever method turns out to be best.</p>
+<p>For anyone deciding how long to train, there’s a catch. Checking will almost surely become more likely than all the other methods combined. But in rare runs the learner takes so long to get there that the <a href="four.pdf#page=12">mean wait is infinite</a>.</p>
+</section>
+<section id="what-a-hundred-successful-checks-tell-us" class="level2">
+<h2 data-anchor-id="what-a-hundred-successful-checks-tell-us">What a hundred successful checks tell us</h2>
+<p>Imagine making a copy of the learner and freezing the extra weight in the copy. At that moment both learners are equally likely to check. Even a direct comparison between checking and prediction will change their preferences in exactly the same way.</p>
+<p>To tell them apart, give them practice at answering <em>without</em> checking. When prediction beats a weaker method, the score for checking keeps pace with the average score of the two weaker methods in the original. In the copy, it falls behind. If we keep training both learners, only the copy can give up checking forever.</p>
+<p>Watching a learner check successfully a hundred times tells us a lot about what it can do today. <strong>Whether it keeps checking also depends on what it learns from its successes elsewhere.</strong></p>
+<p>For language models, we’d like to know whether we can measure that effect. When we reward a correct answer a model gave without running the code, do we make it less likely to check the next answer where a mistake would be costly?</p>
+<p><a href="four.pdf">Read the full paper (PDF)</a></p>
+<p><a href="../../research.html" class="section-link">All research</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sergeisoly\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../posts.xml">
+<p>RSS</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

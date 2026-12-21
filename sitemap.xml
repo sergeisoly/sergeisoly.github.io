@@ -2,30 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sergeisoly.github.io/about.html</loc>
-    <lastmod>2026-12-07T09:27:53.000Z</lastmod>
+    <lastmod>2026-12-21T12:31:55.012Z</lastmod>
   </url>
   <url>
     <loc>https://sergeisoly.github.io/projects/ai-research-atlas/index.html</loc>
-    <lastmod>2026-12-06T14:47:06.229Z</lastmod>
+    <lastmod>2026-12-21T12:31:55.027Z</lastmod>
   </url>
   <url>
-    <loc>https://sergeisoly.github.io/research/consistency-training-audit-dependent-rule-breaking/index.html</loc>
-    <lastmod>2026-12-06T14:47:06.241Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sergeisoly.github.io/index.html</loc>
-    <lastmod>2026-12-06T14:49:18.075Z</lastmod>
+    <loc>https://sergeisoly.github.io/research/four-actions/index.html</loc>
+    <lastmod>2026-12-21T16:56:38.311Z</lastmod>
   </url>
   <url>
     <loc>https://sergeisoly.github.io/research.html</loc>
-    <lastmod>2026-12-06T14:49:18.075Z</lastmod>
+    <lastmod>2026-12-21T16:43:05.238Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sergeisoly.github.io/index.html</loc>
+    <lastmod>2026-12-21T16:56:38.309Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sergeisoly.github.io/research/consistency-training-audit-dependent-rule-breaking/index.html</loc>
+    <lastmod>2026-12-21T12:31:55.037Z</lastmod>
   </url>
   <url>
     <loc>https://sergeisoly.github.io/projects.html</loc>
-    <lastmod>2026-12-06T14:47:06.208Z</lastmod>
+    <lastmod>2026-12-21T12:31:55.014Z</lastmod>
   </url>
   <url>
     <loc>https://sergeisoly.github.io/posts.html</loc>
-    <lastmod>2026-12-06T14:47:06.208Z</lastmod>
+    <lastmod>2026-12-21T12:31:55.013Z</lastmod>
   </url>
 </urlset>
