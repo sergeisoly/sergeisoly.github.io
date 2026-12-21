@@ -1,0 +1,387 @@
+---
+title: "Keeping the best of four actions in reach"
+subtitle: "Sergei Solovev · Theory · 21 Dec 2026"
+description: "A learner can give up its best method through what it learns when it uses the alternatives. We show when this can happen in a four-armed bandit and how to prevent it."
+author: "Sergei Solovev"
+date: 2026-12-21
+categories: [reinforcement learning, training dynamics]
+image: social-card.png
+image-alt: "Keeping the best of four actions in reach, by Sergei Solovev"
+body-classes: personal-page research-explainer four-actions
+page-layout: article
+title-block-categories: false
+anchor-sections: false
+toc: false
+resources:
+  - four.pdf
+  - figures.css
+  - figures.js
+---
+
+```{=html}
+<link rel="stylesheet" href="figures.css">
+```
+
+::: {.ai-disclosure}
+I used AI assistants for the mathematical derivations, proof checks, literature review, code and writing. The proofs have not yet had independent human review.
+:::
+
+::: {.study-resources .paper-links}
+[Read the paper (PDF)](four.pdf)
+[Lean proofs for selected results](https://github.com/sergeisoly/four-actions)
+:::
+
+Suppose you’ve taught a programming assistant to check its predictions by running the code. You’ve watched it do this successfully a hundred times in a row. You keep training it on the same kind of problem, rewarding every correct answer.
+
+In a simple mathematical model of how the assistant chooses a method, that hundredth check can be its last. It can give up checking without ever getting a bad result from it.
+
+The difficulty is that **the learner helps choose its own training data**. The more it relies on a shortcut, the less often it gets to compare that shortcut with a better method. We found that these comparisons can stop altogether, even when the better method earns a higher average reward.
+
+## How the worst option can change the outcome
+
+[Edward James Young and Lennie Wells](https://www.lesswrong.com/posts/72AAjXAxS7Pow9Fie/toy-models-of-initialisation-effects-on-rl-dynamics) studied how an early preference can grow during reinforcement learning. They left open how much the outcome depends on the number of choices and on how the learner represents them.
+
+We took up both questions in a *four-armed bandit*. The learner can run the code, trust its prediction or use one of two less reliable methods. Each method has a fixed success rate, and the learner gets feedback only on the methods it tries.
+
+The learner starts with equal chances of choosing each method and makes two independent attempts per round. When one method succeeds and another fails, it learns to favour the winner over the loser.
+
+Leave out the worst method and the learner almost surely comes to rely on checking. Put it back and the learner can settle on prediction alone. The puzzle is why adding a method that hardly ever works would make prediction more attractive than checking.
+
+```{=html}
+<figure class="plate" id="outcomes" aria-labelledby="fig1-title">
+    <div class="plate-head">
+      <p class="plate-title" id="fig1-title">Which method the learner settles on</p>
+    </div>
+
+    <p class="rates-label">Chance of success per attempt</p>
+    <div class="rates-grid">
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-a">A · Check</span>
+          <span class="rate-pct">95%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-a" style="width:95%"></span></div>
+      </div>
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-b">B · Predict</span>
+          <span class="rate-pct">90%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-b" style="width:90%"></span></div>
+      </div>
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-c">C</span>
+          <span class="rate-pct">10%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-c" style="width:10%"></span></div>
+      </div>
+      <div>
+        <div class="rate-item-top">
+          <span class="rate-method m-d">D</span>
+          <span class="rate-pct">5%</span>
+        </div>
+        <div class="rate-bar"><span class="rate-fill m-d" style="width:5%"></span></div>
+      </div>
+    </div>
+
+    <div class="subset-table" role="table" aria-label="Long-run outcome by available methods">
+      <div class="subset-row subset-head" role="row">
+        <span role="columnheader">Available</span>
+        <span aria-hidden="true"></span>
+        <span role="columnheader">Long-run outcome</span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="A, B, and C">
+          <span class="slot-on m-a">A</span><span class="slot-on m-b">B</span><span class="slot-on">C</span><span class="slot-off" aria-hidden="true">&middot;</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">&rarr;</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-a">A</span></span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="A, B, and D">
+          <span class="slot-on m-a">A</span><span class="slot-on m-b">B</span><span class="slot-off" aria-hidden="true">&middot;</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">&rarr;</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-a">A</span></span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="A, C, and D">
+          <span class="slot-on m-a">A</span><span class="slot-off" aria-hidden="true">&middot;</span><span class="slot-on">C</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">&rarr;</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-a">A</span></span>
+      </div>
+      <div class="subset-row" role="row">
+        <span class="subset-slots" role="cell" aria-label="B, C, and D">
+          <span class="slot-off" aria-hidden="true">&middot;</span><span class="slot-on m-b">B</span><span class="slot-on">C</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">&rarr;</span>
+        <span class="subset-out" role="cell">Almost surely learns <span class="win-b">B</span></span>
+      </div>
+      <div class="subset-row subset-four" role="row">
+        <span class="subset-slots" role="cell" aria-label="All four: A, B, C, and D">
+          <span class="slot-on m-a">A</span><span class="slot-on m-b">B</span><span class="slot-on">C</span><span class="slot-on">D</span>
+        </span>
+        <span class="subset-arrow" aria-hidden="true">&rarr;</span>
+        <span class="subset-out" role="cell">Can settle on <span class="win-b">B</span> and never try <span class="win-a">A</span> again</span>
+      </div>
+    </div>
+
+    <figcaption>Removing any one method restores the guarantee. With the other three available, the probability of choosing the most reliable of them approaches one almost surely.</figcaption>
+  </figure>
+```
+
+## Learning from an answer that went unchecked
+
+Consider a round in which the quick prediction is right and a weaker method gives the wrong answer. The learner has good reason to trust its predictions a little more. What’s harder to explain is why it becomes less inclined to check when neither attempt involved checking.
+
+The learner gives each method a score and picks higher-scoring methods more often. Only the gaps between scores matter, so we can take one method as a reference and keep track of how far the other three are ahead of it or behind it.
+
+Three trainable numbers, or *weights*, are enough to set those three gaps. In our model several scores share a weight. The adjustment that favours prediction over the failed method also lowers the score for checking.
+
+```{=html}
+<figure class="plate" id="comparison" aria-labelledby="fig2-title">
+    <div class="plate-head">
+      <p class="plate-title" id="fig2-title">Scores after B beats C</p>
+    </div>
+
+    <div class="shift-block">
+      <div class="shift-label-row">
+        <span class="shift-name">Independent scores</span>
+      </div>
+      <svg class="shift-svg" viewBox="0 0 460 70" role="img" aria-label="Number line from minus 0.6 to plus 0.6. With independent scores, C shifts to minus 0.5, B shifts to plus 0.5, and untried A and D both remain at 0.">
+        <!-- Axis & zero mark -->
+        <line x1="30" y1="38" x2="430" y2="38" stroke="#dcd8cd" stroke-width="1.5"/>
+        <line x1="230" y1="24" x2="230" y2="52" stroke="#c2bdb0" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+        <!-- C and B shift arrows -->
+        <line x1="222" y1="38" x2="73" y2="38" stroke="#58758a" stroke-width="1.8"/>
+        <path d="M77 34 L69 38 L77 42" fill="none" stroke="#58758a" stroke-width="1.6" stroke-linejoin="round"/>
+        <line x1="238" y1="38" x2="387" y2="38" stroke="#b35224" stroke-width="1.8"/>
+        <path d="M383 34 L391 38 L383 42" fill="none" stroke="#b35224" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Markers -->
+        <circle cx="63.3" cy="38" r="5" fill="#58758a"/>
+        <circle cx="396.7" cy="38" r="5" fill="#b35224"/>
+        <!-- Stacked A and D at 0 -->
+        <circle cx="230" cy="33" r="4.8" fill="#12665c"/>
+        <circle cx="230" cy="43" r="4.5" fill="#faf9f5" stroke="#8b7c69" stroke-width="2"/>
+        <!-- Method labels -->
+        <text x="63.3" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#58758a">C</text>
+        <text x="230" y="19" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c292e">A &amp; D</text>
+        <text x="396.7" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#b35224">B</text>
+        <!-- Score values -->
+        <text x="63.3" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">&#x2212;0.5</text>
+        <text x="230" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">0</text>
+        <text x="396.7" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">+0.5</text>
+      </svg>
+    </div>
+
+    <div class="shift-block">
+      <div class="shift-label-row">
+        <span class="shift-name">Original model with shared weights</span>
+      </div>
+      <svg class="shift-svg" viewBox="0 0 460 74" role="img" aria-label="Number line from minus 0.6 to plus 0.6. With shared weights, C moves to minus 0.5, B moves to plus 0.5, D stays at 0, and untried A is pulled left to minus 0.4.">
+        <!-- Axis & zero mark -->
+        <line x1="30" y1="38" x2="430" y2="38" stroke="#dcd8cd" stroke-width="1.5"/>
+        <line x1="230" y1="24" x2="230" y2="52" stroke="#c2bdb0" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+        <!-- Subtle B & C shift tracks -->
+        <line x1="238" y1="38" x2="389" y2="38" stroke="#b35224" stroke-width="1.5" stroke-opacity="0.55"/>
+        <!-- Highlighted A pull arrow from 0 to -0.4 -->
+        <line x1="222" y1="38" x2="106" y2="38" stroke="#12665c" stroke-width="2.4"/>
+        <path d="M111 33.5 L102.5 38 L111 42.5" fill="none" stroke="#12665c" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Markers -->
+        <circle cx="63.3" cy="38" r="5" fill="#58758a"/>
+        <circle cx="96.7" cy="38" r="5.5" fill="#12665c"/>
+        <circle cx="230" cy="38" r="5" fill="#faf9f5" stroke="#8b7c69" stroke-width="2.2"/>
+        <circle cx="396.7" cy="38" r="5" fill="#b35224"/>
+        <!-- Method labels -->
+        <text x="61" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#58758a">C</text>
+        <text x="99" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#12665c">A</text>
+        <text x="230" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#8b7c69">D</text>
+        <text x="396.7" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#b35224">B</text>
+        <!-- Score values (nudged gently so -0.5 and -0.4 have clean breathing room) -->
+        <text x="57" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">&#x2212;0.5</text>
+        <text x="103" y="63" text-anchor="middle" font-size="12.5" font-weight="600" fill="#12665c">&#x2212;0.4</text>
+        <text x="230" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">0</text>
+        <text x="396.7" y="63" text-anchor="middle" font-size="12.5" fill="#5a676c">+0.5</text>
+      </svg>
+    </div>
+
+    <figcaption>Prediction (B) beats a weaker method (C). Both learners make the same adjustment to those two scores. Only the second learner now prefers the worst method (D) to checking (A).</figcaption>
+  </figure>
+```
+
+We call the signal to favour the successful method the *pull* and the way the learner responds to it the *yield*. Both learners get the same pull. The difference in yield shows up in the methods they skipped.
+
+It’s tempting to blame the problem on how much ground checking loses to prediction. Yet if we leave out the worst method, that win gives prediction exactly the same lead over checking. And in that case checking eventually wins.
+
+What matters is **where the learner turns when it does try an alternative**. With three methods, checking has only one rival left on those attempts, the method that just failed. Its score fell further than the score for checking. With four methods, there’s another rival whose score never fell at all. Over many rounds the weaker methods can take an ever larger share of the attempts that might have gone to checking.
+
+```{=html}
+<details class="weight-map">
+  <summary>Why three weights are enough for four choices</summary>
+  <p>The learner picks at random using <em>softmax</em>. A one-point lead makes one method about 2.7 times as likely as another. Adding the same amount to every score leaves all the odds unchanged. We can therefore keep D at zero and track just three gaps, the scores of A, B and C relative to D.</p>
+  <p>We use three trainable numbers, or <em>weights</em>, to set those three gaps. One controls B’s lead over C, another moves B and C together, and the last adjusts A alone. Together they can produce any three gaps. Each row shows how the scores change when we increase that weight by one unit.</p>
+  <table aria-label="Change in each score per unit increase in a weight">
+    <thead><tr><th scope="col">Weight</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">First</th><td>−0.4</td><td>+0.5</td><td>−0.5</td><td>0</td></tr>
+      <tr><th scope="row">Second</th><td>√0.12</td><td>√0.75</td><td>√0.75</td><td>0</td></tr>
+      <tr><th scope="row">Third</th><td>√0.72</td><td>0</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p>We chose these coefficients when designing the example. The learner changes the weights, while the entries in the table stay fixed. When B beats C at learning rate 2, the update to each weight is its entry for B minus its entry for C. Only the first weight changes, by 0.5 − (−0.5) = 1.</p>
+  <p>The first row gives the changes in the figure. We chose a drop of 0.4 for checking because it falls between C’s loss of 0.5 and the average loss of C and D, which is 0.25. The difference, 0.15, tells us <a href="four.pdf#page=3">how much to compensate for</a>.</p>
+</details>
+```
+
+Even a tiny chance of checking would bring it back eventually if that chance stayed fixed. In our example it can fall fast enough that the learner never checks again, even with unlimited training.
+
+```{=html}
+
+<details class="weight-map">
+  <summary>How we calculate the chance of never checking</summary>
+  <p>Imagine drawing only from the three methods that skip the check, in proportion to their current probabilities. We keep updating all four scores. At each round they tell us how likely the original learner would have been to miss the check on both attempts.</p>
+  <p>In this example each win by prediction adds 0.9 to its lead over checking and 0.75 to its lead over the average of the two weaker methods. Losses reverse both changes. Comparisons between the weaker methods leave both leads alone.</p>
+  <p>The <a href="four.pdf#page=9">proof</a> shows that on almost every such run the leads over the two weaker methods both grow roughly like log(<em>t</em>) after <em>t</em> rounds. The lead over checking grows 0.9 / 0.75 = 1.2 times as fast. The chance of checking falls roughly like 1/<em>t</em><sup>1.2</sup>.</p>
+  <p>Those chances add up to a finite number. Multiplying the probabilities of missing the check in successive rounds therefore gives a positive number even in the infinite limit. Averaging these products gives the probability of never checking. <a href="https://zenodo.org/records/25336781">Qian Sun</a> uses a related argument for binary tasks.</p>
+  <p>From an equal start at learning rate 2, the chance of <a href="four.pdf#page=13">never trying the check</a> is about 0.76%. That figure excludes every run in which the learner checks before giving it up.</p>
+</details>
+```
+
+## When the best method stays in reach
+
+For a [class of four-action learners](four.pdf#page=2) with linear scores, we proved that we can tell in advance whether the best method can be lost. The answer depends on how the best method fares as the runner-up gains ground on both weaker methods.
+
+Imagine making the smallest change to the weights that doubles the odds of the runner-up against each of the two weaker methods. If that change also lowers the best method’s odds against those same two, the learner can settle on the runner-up, however strong its initial preference for the best method. If the best method holds its ground or gains, the learner almost surely converges to it.
+
+This gave us a way to protect checking. A weight used only for checking would stay fixed in every round that skips it. We gave the two weakest methods a weight to share instead. Whenever prediction beats either of them, the update now lowers both their scores enough to keep checking competitive.
+
+At round 2 below, switch on the extra weight. Prediction keeps exactly the same lead over checking. Watch how checking fares among the alternatives.
+
+```{=html}
+<figure class="plate" id="explorer" aria-labelledby="fig3-title">
+    <div class="plate-head">
+      <p class="plate-title" id="fig3-title">Four wins for B</p>
+    </div>
+
+    <div class="controls-bar" role="group" aria-label="Model variant">
+      <button type="button" class="mode-btn is-warn" data-mode="four" data-h="0" aria-pressed="true">Original model</button>
+      <button type="button" class="mode-btn" data-mode="four" data-h="0.15" aria-pressed="false">Extra C–D weight (0.15)</button>
+      <button type="button" class="mode-btn" data-mode="three" aria-pressed="false">Without D</button>
+    </div>
+
+    <div class="slider-row" id="slider-row">
+      <label class="slider-label" for="h-slider">
+        Extra drop per B win <strong id="h-val">0.00</strong>
+      </label>
+      <div class="slider-wrap">
+        <input type="range" id="h-slider" min="0" max="0.30" step="0.01" value="0" aria-describedby="drift-readout">
+        <div class="slider-ticks">
+          <span>0</span>
+          <button type="button" class="tick-threshold" id="snap-threshold" title="Set the extra drop to 0.15">0.15</button>
+          <span>0.30</span>
+        </div>
+      </div>
+      <div class="drift-readout" id="drift-readout" aria-live="polite">
+        A loses <strong class="is-neg">0.15</strong> per round against the average of C and D
+      </div>
+    </div>
+
+    <!-- Trajectory chart -->
+    <div class="traj-wrap">
+      <svg class="traj-svg" id="traj-svg" viewBox="0 0 500 238" role="img" aria-label="Score trajectories for methods A, B, C and D over four rounds where B wins and A is not tried"></svg>
+    </div>
+
+    <!-- Accessible round selector aligned under the 5 columns -->
+    <div class="round-strip" id="round-strip" role="group" aria-label="Select round to inspect">
+      <button type="button" class="round-btn" data-round="0" aria-pressed="false">
+        <span class="rb-num">Start</span><span class="rb-ev">equal</span>
+      </button>
+      <button type="button" class="round-btn" data-round="1" aria-pressed="false">
+        <span class="rb-num">Round 1</span><span class="rb-ev" data-ev-odd>B beats C</span>
+      </button>
+      <button type="button" class="round-btn" data-round="2" aria-pressed="true">
+        <span class="rb-num">Round 2</span><span class="rb-ev" data-ev-even>B beats D</span>
+      </button>
+      <button type="button" class="round-btn" data-round="3" aria-pressed="false">
+        <span class="rb-num">Round 3</span><span class="rb-ev" data-ev-odd>B beats C</span>
+      </button>
+      <button type="button" class="round-btn" data-round="4" aria-pressed="false">
+        <span class="rb-num">Round 4</span><span class="rb-ev" data-ev-even>B beats D</span>
+      </button>
+    </div>
+
+    <!-- Synchronized probabilities + conditional non-B share -->
+    <div class="readout-grid" aria-live="polite">
+      <div>
+        <p class="panel-title" id="prob-heading">Next attempt after round 2</p>
+        <div class="prob-table">
+          <span class="prob-name m-a"><strong>A</strong> <span class="role" id="role-A">&middot; skipped</span></span>
+          <span class="prob-track"><span class="prob-start-tick" id="tick-A" style="left:25%"></span><span class="prob-fill m-a" id="bar-A" style="width:10.3%"></span></span>
+          <span class="prob-val" id="pct-A">10.3%</span>
+
+          <span class="prob-name m-b"><strong>B</strong> <span class="role" id="role-B">&middot; won</span></span>
+          <span class="prob-track"><span class="prob-start-tick" id="tick-B" style="left:25%"></span><span class="prob-fill m-b" id="bar-B" style="width:62.1%"></span></span>
+          <span class="prob-val" id="pct-B">62.1%</span>
+
+          <span class="prob-name m-c"><strong>C</strong> <span class="role" id="role-C">&middot; skipped</span></span>
+          <span class="prob-track"><span class="prob-start-tick" id="tick-C" style="left:25%"></span><span class="prob-fill m-c" id="bar-C" style="width:13.8%"></span></span>
+          <span class="prob-val" id="pct-C">13.8%</span>
+
+          <span class="prob-name m-d" data-row-d><strong>D</strong> <span class="role" id="role-D">&middot; lost</span></span>
+          <span class="prob-track" data-row-d><span class="prob-start-tick" id="tick-D" style="left:25%"></span><span class="prob-fill m-d" id="bar-D" style="width:13.8%"></span></span>
+          <span class="prob-val" id="pct-D" data-row-d>13.8%</span>
+        </div>
+        <p class="panel-note"><span id="prob-note">B is <strong>6.0&times;</strong> as likely as A.</span> Ticks mark the initial probabilities.</p>
+      </div>
+
+      <div>
+        <p class="panel-title">When the model skips B</p>
+        <div class="nonb-stat">
+          <span class="nonb-big is-falling" id="nonb-big">27.0%</span>
+          <span class="nonb-stat-label" id="nonb-label">of these attempts use A<br>(down from 33.3% at start)</span>
+        </div>
+        <div class="stacked-wrap">
+          <span class="stacked-ref" id="stacked-ref-label" style="left:33.3%">start 33%</span>
+          <div class="stacked-bar" role="img" id="stacked-bar" aria-label="Share of non-B attempts: A 27.0%, C 36.5%, D 36.5%">
+            <span class="stacked-ref-line" id="stacked-ref-line" style="left:33.3%"></span>
+            <span class="seg-a" id="seg-A" style="width:27.0%"></span>
+            <span class="seg-c" id="seg-C" style="width:36.5%"></span>
+            <span class="seg-d" id="seg-D" style="width:36.5%"></span>
+          </div>
+          <div class="stacked-key" id="stacked-key">
+            <span><i class="swatch" style="background:var(--c-a)"></i>A <strong id="key-A">27.0%</strong></span>
+            <span><i class="swatch" style="background:var(--c-c)"></i>C <strong id="key-C">36.5%</strong></span>
+            <span data-row-d><i class="swatch" style="background:var(--c-d-bar)"></i>D <strong id="key-D">36.5%</strong></span>
+          </div>
+        </div>
+        <div class="longrun-box" id="longrun-box">
+          A’s share as B beats C and D in turn (rounds 0 &rarr; 2 &rarr; 4 &rarr; 10 &rarr; 20)
+          <span class="longrun-seq" id="longrun-seq">33% &rarr; 27% &rarr; 22% &rarr; 10% &rarr; <span class="lr-end-warn">2.4%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <figcaption>These are chosen wins at learning rate 2. Prediction beats the two weaker methods in turn, or just C when D is absent. D’s score stays at zero in the original model even as its probability falls.</figcaption>
+  </figure>
+<script src="figures.js"></script>
+```
+
+With that one change the learner almost surely comes to rely on checking. In this example we can [choose which methods should share the weight](four.pdf#page=3) before seeing any rewards, and the [same intervention](four.pdf#page=4) works whichever method turns out to be best.
+
+For anyone deciding how long to train, there’s a catch. Checking will almost surely become more likely than all the other methods combined. But in rare runs the learner takes so long to get there that the [mean wait is infinite](four.pdf#page=12).
+
+## What a hundred successful checks tell us
+
+Imagine making a copy of the learner and freezing the extra weight in the copy. At that moment both learners are equally likely to check. Even a direct comparison between checking and prediction will change their preferences in exactly the same way.
+
+To tell them apart, give them practice at answering *without* checking. When prediction beats a weaker method, the score for checking keeps pace with the average score of the two weaker methods in the original. In the copy, it falls behind. If we keep training both learners, only the copy can give up checking forever.
+
+Watching a learner check successfully a hundred times tells us a lot about what it can do today. **Whether it keeps checking also depends on what it learns from its successes elsewhere.**
+
+For language models, we’d like to know whether we can measure that effect. When we reward a correct answer a model gave without running the code, do we make it less likely to check the next answer where a mistake would be costly?
+
+[Read the full paper (PDF)](four.pdf)
+
+[All research](/research.html){.section-link}
