@@ -374,11 +374,15 @@ Checking will almost surely become more likely than all the other methods combin
 
 ## After the hundredth check
 
-Take the learner with the extra weight just after its hundredth successful check, make a copy and freeze that weight in the copy. Both learners are equally likely to run the code on the next attempt. A direct comparison between checking and prediction changes their preferences in exactly the same way.
+Suppose you pause training just after the hundredth successful check. Make a copy of the learner and freeze the extra weight at its current value in the copy. Freezing it leaves all four probabilities unchanged. Even a direct comparison between checking and prediction changes both learners’ preferences in exactly the same way.
 
-When prediction beats either of the weaker methods, checking falls behind prediction by the same amount in both learners. In the unfrozen learner the two weaker methods fall just as far behind on average, whereas in the frozen copy they fall less and checking loses ground to them.
+Now let prediction beat one of the weaker methods. The score for checking falls by the same amount in both learners. In the original, the extra weight also changes, so the average score of the two weaker methods falls just as far. In the copy, their average falls less and checking loses ground.
 
-If training continues, the unfrozen learner will almost surely keep coming back to checking, whereas the frozen copy may never run the code again.
+If training continues, the original learner will almost surely keep coming back to checking. The copy may never run the code again.
+
+You could know exactly how both learners behave after the hundredth check and still miss this difference. To predict whether checking will survive further training, you also need to know how each learner changes when it gets an answer right *without checking*.
+
+In *Pull and Yield*, I study how to predict and prevent harmful changes in behaviour as models acquire new skills. For a programming assistant, the goal is to improve its predictions without making it less likely to run the code when a mistake would be costly.
 
 [Read the full paper (PDF)](four.pdf)
 
