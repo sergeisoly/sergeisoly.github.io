@@ -26,7 +26,7 @@ I used AI tools to help write this statement. It is based entirely on my own ide
 :::
 
 ::: {.study-resources}
-[Research statement (PDF, 5 pages)](Sergei_Solovev_Research_Statement.pdf)
+[Research statement (PDF)](Sergei_Solovev_Research_Statement.pdf)
 :::
 
 ```{=html}
