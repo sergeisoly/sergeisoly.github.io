@@ -1,7 +1,19 @@
 [
   {
     "listing": "/index.html",
-    "items": []
+    "items": [
+      "/research/research-statement/index.html",
+      "/research/four-actions/index.html",
+      "/research/consistency-training-audit-dependent-rule-breaking/index.html"
+    ]
+  },
+  {
+    "listing": "/research.html",
+    "items": [
+      "/research/research-statement/index.html",
+      "/research/four-actions/index.html",
+      "/research/consistency-training-audit-dependent-rule-breaking/index.html"
+    ]
   },
   {
     "listing": "/posts.html",

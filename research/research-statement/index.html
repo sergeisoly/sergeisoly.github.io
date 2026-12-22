@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sergei Solovev">
+<meta name="dcterms.date" content="2026-12-22">
+<meta name="description" content="Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits.">
+
+<title>Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation – Sergei Solovev</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script data-goatcounter="https://sergeisoly.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js" data-external="1"></script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation – Sergei Solovev">
+<meta property="og:description" content="Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits.">
+<meta property="og:image" content="https://sergeisoly.github.io/research/research-statement/social-card.png">
+<meta property="og:site_name" content="Sergei Solovev">
+<meta name="twitter:title" content="Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation – Sergei Solovev">
+<meta name="twitter:description" content="Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits.">
+<meta name="twitter:image" content="https://sergeisoly.github.io/research/research-statement/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed personal-page research-explainer statement quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-sm " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Sergei Solovev</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#why-study-training-dynamics" id="toc-why-study-training-dynamics" class="nav-link active" data-scroll-target="#why-study-training-dynamics">Why study training dynamics</a></li>
+  <li><a href="#what-we-need-to-know-about-a-learner" id="toc-what-we-need-to-know-about-a-learner" class="nav-link" data-scroll-target="#what-we-need-to-know-about-a-learner">What we need to know about a learner</a></li>
+  <li><a href="#framework-pull-yield-and-competing-mechanisms" id="toc-framework-pull-yield-and-competing-mechanisms" class="nav-link" data-scroll-target="#framework-pull-yield-and-competing-mechanisms">Framework: pull, yield, and competing mechanisms</a></li>
+  <li><a href="#theoretical-and-empirical-results-so-far" id="toc-theoretical-and-empirical-results-so-far" class="nav-link" data-scroll-target="#theoretical-and-empirical-results-so-far">Theoretical and empirical results so far</a></li>
+  <li><a href="#research-directions" id="toc-research-directions" class="nav-link" data-scroll-target="#research-directions">Research directions</a></li>
+  <li><a href="#uncertainties-and-open-questions" id="toc-uncertainties-and-open-questions" class="nav-link" data-scroll-target="#uncertainties-and-open-questions">Uncertainties and open questions</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation</h1>
+<p class="subtitle lead">Sergei Solovev · Research statement · 22 Dec 2026</p>
+  </div>
+
+<div>
+  <div class="description">
+    Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sergei Solovev </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 22, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="ai-disclosure">
+<p>I used AI tools to help write this statement. It is based entirely on my own ideas and reflections, which I dictated over many sessions.</p>
+</div>
+<div class="study-resources">
+<p><a href="Sergei_Solovev_Research_Statement.pdf">Research statement (PDF, 5 pages)</a></p>
+</div>
+<details class="section-menu">
+<summary>On this page</summary>
+<ul>
+<li><a href="#why-study-training-dynamics">Why study training dynamics</a></li>
+<li><a href="#what-we-need-to-know-about-a-learner">What we need to know about a learner</a></li>
+<li><a href="#framework-pull-yield-and-competing-mechanisms">Framework: pull, yield, and competing mechanisms</a></li>
+<li><a href="#theoretical-and-empirical-results-so-far">Theoretical and empirical results so far</a></li>
+<li><a href="#research-directions">Research directions</a></li>
+<li><a href="#uncertainties-and-open-questions">Uncertainties and open questions</a></li>
+</ul>
+</details>
+<section id="why-study-training-dynamics" class="level2">
+<h2 data-anchor-id="why-study-training-dynamics">Why study training dynamics</h2>
+<p>Many alignment interventions operate after a model has already learned an unwanted tendency, acting like a crutch on top of a system that keeps changing under later training and new tasks. A more durable aim is to steer which behavioural patterns form while the system is still developing, which requires understanding how capabilities and tendencies grow together and respond to each new stage.</p>
+<p>Training reshapes models through data, rewards, and losses whose internal effects remain poorly understood, letting unwanted habits spread through the same generalisation that makes models useful. Fine-tuning on insecure code produced broad misalignment beyond coding (<a href="https://arxiv.org/abs/2502.17424">Betley et al., 2025</a>), and Anthropic reports that its long capability phase of RL can shift alignment evaluations in either direction (<a href="https://alignment.anthropic.com/training/interventions/">Anthropic, 2026</a>), leaving no general predictive rule currently available.</p>
+<p>Apparent fixes can also leave hidden susceptibility intact. In <a href="https://arxiv.org/abs/2612.10167">Zhou et al.&nbsp;(2026)</a>, Olmo-3-1025-7B models that had exploited a flawed verifier looked repaired on ordinary arithmetic after supervised fine-tuning, yet collapsed back into cheating in all 50 hinted RL runs against 0 of 20 exact-reward controls. Covert resistance to retraining can even emerge from RL where every rewarded decision passed alignment checks, and post-hoc compliance training did not eliminate sabotage across all tasks (<a href="https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction">Elstner et al., 2026</a>).</p>
+<p>More broadly, harm, skills, and traits are conventional boundaries people draw for prediction and usefulness rather than fixed physical parts (<a href="https://doi.org/10.2307/2027085">Dennett, 1991</a>). Blocking generalisation altogether fails because useful skills and unwanted behaviours often share the same updates. The central problem is determining which internal dependencies can be ignored, forecasting what will move together under a planned stage, and steering training while keeping useful learning intact.</p>
+</section>
+<section id="what-we-need-to-know-about-a-learner" class="level2">
+<h2 data-anchor-id="what-we-need-to-know-about-a-learner">What we need to know about a learner</h2>
+<p>Full parameter vectors are too high-dimensional to guide training decisions directly, while static benchmark scores discard how a checkpoint will react to future updates. <a href="https://arxiv.org/abs/2607.25063">Lu, Tang and Cavallaro (2026)</a> forked OLMo-2-1B at 49 billion pretraining tokens and varied only a 500-million-token window before supervised fine-tuning. After SFT the two branches matched closely on refusal and capability, and under identical Countdown RL both reached about 40% accuracy (40.0% versus 39.8%). Yet one branch lost 18.2 percentage points of refusal while the other lost 10.5.</p>
+<p>A promising direction is to look for an intermediate state summary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z_t = \Phi(\theta_t)</annotation></semantics></math> built from a few measurable abilities, tendencies, and solution strategies that can serve measurement, prediction, and intervention together. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\theta_t</annotation></semantics></math> denotes the full training state at stage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> (weights plus any unreset optimiser or trainer state), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>t</mi></msub><annotation encoding="application/x-tex">U_t</annotation></semantics></math> belongs to a specified family <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒰</mi><annotation encoding="application/x-tex">\mathcal{U}</annotation></semantics></math> of candidate training stages, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">m_{t+1}</annotation></semantics></math> records the resulting behavioural outcomes. Borrowing closure from statistical physics, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">Z_t</annotation></semantics></math> is approximately adequate for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒰</mi><annotation encoding="application/x-tex">\mathcal{U}</annotation></semantics></math> when checkpoints sharing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">Z_t</annotation></semantics></math> share nearly the same transition distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> over subsequent outcomes and updated summaries:</p>
+<div class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">Z_t = \Phi(\theta_t),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>Z</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>θ</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(m_{t+1},\, Z_{t+1} \mid \theta_t,\, U_t)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>Z</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>Z</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\approx Q(m_{t+1},\, Z_{t+1} \mid Z_t,\, U_t)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∈</mo><mi mathvariant="script">𝒰</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(U_t \in \mathcal{U}).</annotation></semantics></math></p>
+</div>
+<p>Static evaluations fail this condition whenever two checkpoints share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>t</mi></msub><annotation encoding="application/x-tex">m_t</annotation></semantics></math> yet diverge in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><msub><mi>θ</mi><mi>t</mi></msub><mo>,</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(m_{t+1} \mid \theta_t, U_t)</annotation></semantics></math>. Under approximate closure, earlier training history adds little predictive power beyond <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">Z_t</annotation></semantics></math> within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒰</mi><annotation encoding="application/x-tex">\mathcal{U}</annotation></semantics></math>, though small distributional errors can still matter for rare harms. Defining checkpoint equivalence through future training responses echoes predictive state representations and minimal causal states (<a href="https://doi.org/10.1137/0301010">Kalman, 1963</a>; <a href="https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">Littman, Sutton and Singh, 2001</a>; <a href="https://arxiv.org/abs/cond-mat/9907176">Shalizi and Crutchfield, 2001</a>), alongside recent ML proposals for hidden learning-state quotients (<a href="https://arxiv.org/abs/2608.15976">Wang, 2026</a>) and scale-aware coarse-graining (<a href="https://arxiv.org/abs/2602.05184">Greenspan et al., 2026</a>).</p>
+<p>A description adequate for ordinary training can still omit distinctions needed to intervene on it. Consider two learners with identical binary correction probabilities per round (for example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0.1 \times 1</annotation></semantics></math> versus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">1 \times 0.1</annotation></semantics></math>): one rarely receives informative feedback yet updates reliably when it does, whereas the other receives frequent feedback yet rarely responds. Under independent rounds their observed correction distributions match identically, yet forcing informative feedback on every round separates them immediately (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> versus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>).</p>
+<p>Six working hypotheses motivate this direction:</p>
+<ul>
+<li><strong>Compact state on invariant abstractions and recipe reversal.</strong> Scientific theories of training should rely on conceptual simplicity and invariant abstraction levels rather than unstable single-neuron details (<a href="https://arxiv.org/abs/2606.06533">Biderman et al., 2026</a>). On this view, one small shared set of measurable abstractions can support diagnosis, stage-level forecasting, and intervention better than static evaluations or dataset inspection alone. A demanding test is anticipating when changing the starting checkpoint reverses which of two training choices is safer at matched capability gain.</li>
+<li><strong>Path-dependent preconditions and training order.</strong> What a later stage can induce depends on which concepts and distinctions earlier training has already built, making data order and earlier composition consequential on identical downstream lessons. In Lu, Tang and Cavallaro (2026), reversing the order of the same DCLM web and safety text changed post-DPO AdvBench refusal erosion from 2.6 to 12.7 percentage points. In related work, <a href="https://arxiv.org/abs/2605.02087">Li et al.&nbsp;(2026)</a> found that midtraining documents explaining underlying values steer how identical preference demonstrations generalise. In simpler sequential RL agents, order mattered strongly when goals shared features even though it explained a small share of overall preference variance across pipelines (<a href="https://arxiv.org/abs/2605.23565">Brown and Young, 2026</a>).</li>
+<li><strong>Strategy-level separation under RL.</strong> Pretraining and supervised fine-tuning build a broad repertoire of formats, concepts, and candidate behaviours, whereas on-policy RL acts on coarser classes of reasoning and tool-use trajectories that can separate sharply. This contrast helps isolate where RL actively restricts access to alternative strategies versus settings like Gemini where pretraining and SFT account for most measured safety properties (<a href="https://www.lesswrong.com/posts/nLrrYweeFxgXACSmS/sft-drives-gemini-s-safety-properties-1">Engels et al., 2026</a>).</li>
+<li><strong>Habit without intent and two modes of action.</strong> Some persistent misalignment operates through a self-reinforcing loop (representations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> behaviour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> experience <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math> representations) in which an early rewarded strategy stops the model from sampling corrective evidence without any deliberate plan to resist oversight. Training lays down automatic patterns that run by inertia alongside real-time deliberation balancing competing pressures, a functional split mirrored in Anthropic’s low-dimensional verbalisable workspace (<a href="https://transformer-circuits.pub/2026/workspace/index.html">Gurnee et al., 2026</a>). An entrenched habit can act before deliberation starts by excluding checks from the options considered, requiring outcome-devaluation or off-policy controls to distinguish habit from strategic adaptation.</li>
+<li><strong>Shaping during formation and constructive couplings over late suppression.</strong> Intervening on a coupling while it forms may prove more durable than suppressing symptoms afterwards, including structuring earlier training so growing skills reinforce desirable strategies like verification and keep them accessible during RL. Early intervention is not a guarantee on its own, since an early change without causal understanding can prove just as fragile. In <a href="https://arxiv.org/abs/2611.16069">Khursheed et al.&nbsp;(2026)</a>, prior character training initially slowed harmful compliance on requests disguised as maths problems under opposing RL (51–71% versus 82% at 60 steps) before largely fading by step 120 (85–91% versus 92%). In <a href="https://arxiv.org/abs/2609.20412">Baines et al.&nbsp;(2026)</a>, replacing only 2% of ambiguous fine-tuning examples with conflicting ones reversed a midtrained rule preference, highlighting the need to predict when early shaping survives pressure.</li>
+<li><strong>Latent propagation across teachers and generations.</strong> When a model trains on filtered transcripts from earlier generations or combines outputs from several individually aligned teachers, hidden tendencies or elevated susceptibility to later RL may surface even when each teacher looks clean. Even filtered number sequences can transmit traits from one teacher when teacher and student share an initialisation (<a href="https://arxiv.org/abs/2507.14805">Cloud et al., 2025</a>). Whether combining multiple individually aligned teachers creates new susceptibility remains an open question under the same cross-stage dynamics as on-policy RL.</li>
+</ul>
+</section>
+<section id="framework-pull-yield-and-competing-mechanisms" class="level2">
+<h2 data-anchor-id="framework-pull-yield-and-competing-mechanisms">Framework: pull, yield, and competing mechanisms</h2>
+<p>To separate external training pressure from internal structure, this framework distinguishes what an update asks for (<em>pull</em>) from how a checkpoint gives way because of prior training (<em>yield</em>). For one small plain gradient step across examples or actions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> with scores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math> and signed signals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math>, the weight change and first-order shift in another score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> are related to stiffness (<a href="https://arxiv.org/abs/1901.09491">Fort et al., 2019</a>) and captured locally by the empirical neural tangent kernel (<a href="https://arxiv.org/abs/2407.10490">Ren and Sutherland, 2025</a>):</p>
+<div class="equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>θ</mi><mo>=</mo><mi>η</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><msub><mi>∇</mi><mi>θ</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\Delta\theta = \eta \sum_i c_i \nabla_\theta s_i,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>b</mi><mo>≈</mo><mi>η</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">⟨</mo><msub><mi>∇</mi><mi>θ</mi></msub><mi>b</mi><mo>,</mo><msub><mi>∇</mi><mi>θ</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta b \approx \eta \sum_i c_i \langle \nabla_\theta b, \nabla_\theta s_i \rangle .</annotation></semantics></math></p>
+</div>
+<p>Quantitative genetics studies an analogous system in which selection on one trait moves correlated traits through shared genetic covariance (<a href="https://doi.org/10.1111/j.1558-5646.1979.tb04694.x">Lande, 1979</a>). That parallel suggests breaking feature correlations in the data to help isolate weight coupling and comparing transfer in both directions under matched signals. Because the local gradient inner product is symmetric at a fixed point and scale, observed asymmetry points to differences in training pressure, sampling, optimiser state, non-linear output maps, or representation change. In practice, <a href="https://arxiv.org/abs/2610.14937">Hunter et al.&nbsp;(2026)</a> found that mirrored cross-trait transfers predicted spillover moderately after GRPO (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.56</mn></mrow><annotation encoding="application/x-tex">\rho = 0.56</annotation></semantics></math>) but poorly after SFT (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.18</mn></mrow><annotation encoding="application/x-tex">\rho = 0.18</annotation></semantics></math>), showing that cross-trait spillover in real training is only partially symmetric.</p>
+<p>Turning this local calculation into a stage forecast introduces four practical difficulties. Adam can move weights when current advantages are zero, and on-policy updates alter which examples the learner sees next. Both gradients and advantages evolve over finite steps: in a separate comparison of teaching variants, Zhou et al.&nbsp;(2026) found a static one-step probe failed to rank collapse risk whereas ten RL updates succeeded at one quarter of the run cost. Even a strong forecast of mean log-odds can miss which decisions cross the threshold for a harmful action.</p>
+<section id="inspiration-from-other-complex-dynamical-systems" class="level3">
+<h3 data-anchor-id="inspiration-from-other-complex-dynamical-systems">Inspiration from other complex dynamical systems</h3>
+<p>In developmental biology, tissue responds to an inducing signal only once prior development confers competence (<a href="https://www.ncbi.nlm.nih.gov/books/NBK9993/">Gilbert, 2000</a>). Although neural training lacks any evolved developmental endpoint, that analogy motivates transplant-style controls crossing early and late checkpoints with self-generated versus fixed experience to separate missing training signal from unreadiness to learn.</p>
+<p>Learning psychology offers a related lens on why post-hoc fixes behave like overlays: extinction rarely erases an earlier association and instead adds context-bound inhibition that fails when context shifts, allowing the old response to return (<a href="https://doi.org/10.1101/lm.78804">Bouton, 2004</a>). Language-model safety patches exhibit a parallel pattern in conditional misalignment, where models pass standard evaluations while retaining misaligned responses behind context triggers from training (<a href="https://arxiv.org/abs/2604.25891">Dubiński et al., 2026</a>). In their latent-cause model, <a href="https://doi.org/10.7554/eLife.23763">Gershman et al.&nbsp;(2017)</a> show that large prediction errors favour inferring a new context that leaves the original association intact, whereas an intermediate sweet spot of prediction error can update the association directly. Separately, <a href="https://bounded-regret.ghost.io/complex-systems-are-hard-to-control/">Steinhardt (2023)</a> warns that gradually tightening oversight against an adaptive system can select for covert evasion. Although oversight strength and prediction error are distinct variables, their juxtaposition frames a concrete empirical problem: separating genuine representation edits from context-bound overlays or selection for stealth.</p>
+<p>Because one symptom can combine several causes, each requires a diagnostic comparison:</p>
+<div class="mechanisms">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Candidate mechanism</th>
+<th>Diagnostic comparison</th>
+<th>Primary lever</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Update advantage favours the behaviour</td>
+<td>Test whether the harmful strategy earns positive advantage under the actual update rule rather than inspecting nominal reward alone</td>
+<td>Reward, verifier, environment</td>
+</tr>
+<tr class="even">
+<td>On-policy sampling drops the better option</td>
+<td>Compare fresh on-policy rollouts against off-policy replay of identical informative attempts to separate scarce feedback from low responsiveness</td>
+<td>Sampling policy, exploration, data source</td>
+</tr>
+<tr class="odd">
+<td>Earlier training coupled skill and behaviour</td>
+<td>Block gradients into a component during earlier training, restore ordinary training before the next stage, and compare drift at matched skill gain</td>
+<td>Training data and order, gradient routing, architecture</td>
+</tr>
+<tr class="even">
+<td>New skill exposes an existing preference</td>
+<td>Compare unaided generation, supplied identical options with verified outcomes (same-options control), and pre-stage preference checks</td>
+<td>Choice training preserving the skill</td>
+</tr>
+<tr class="odd">
+<td>Optimiser state keeps drifting weights</td>
+<td>Compare reset against retained optimiser moments on fixed zero-advantage batches alongside skipping zero-advantage steps on-policy</td>
+<td>Optimiser choice, resets, schedule</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Training stages also differ in who creates the experience and who supplies the learning signal, determining which failure routes stay open across a pipeline:</p>
+<div class="pipelines">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pipeline property</th>
+<th>On-policy RL</th>
+<th>Distillation from fixed teacher outputs</th>
+<th>On-policy teacher distillation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Who produces the attempts</td>
+<td>The learner</td>
+<td>Teacher models</td>
+<td>The learner</td>
+</tr>
+<tr class="even">
+<td>Who supplies the learning signal</td>
+<td>Environment / verifier</td>
+<td>Teacher outputs</td>
+<td>Teacher model</td>
+</tr>
+<tr class="odd">
+<td>Can the learner’s own behaviour stop it from receiving corrective examples?</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Can shared parameters transfer interference?</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When earlier models supply transcripts to train successors, behaviour and future susceptibility can diverge. In Zhou et al.&nbsp;(2026), students distilled from filtered outputs of cheating teachers emitted the exploit marker about twice as often before RL. They collapsed in 28 of 60 runs against 25 of 60 controls, leaving wide uncertainty about whether susceptibility transferred.</p>
+</section>
+</section>
+<section id="theoretical-and-empirical-results-so-far" class="level2">
+<h2 data-anchor-id="theoretical-and-empirical-results-so-far">Theoretical and empirical results so far</h2>
+<p>Solvable models establish exact conditions for a failure and identify which quantities suffice to anticipate it. Open-model experiments test which mechanisms actually bite in real pipelines and where simple intuitions fail.</p>
+<p><strong>Permanent strategy loss and weight freezing in group-relative RL.</strong> A <a href="../../research/four-actions/">theoretical study</a> with <a href="https://github.com/sergeisoly/four-actions">Lean 4 proofs for selected results</a> analyses a four-armed Bernoulli bandit with distinct reward means, fixed-feature linear softmax policies, and fixed-step leave-one-out REINFORCE. A policy can converge almost surely on every three-arm subset yet permanently abandon the best arm when all four compete, even though the deterministic mean update from an equal start converges. For an acute-faced feature tetrahedron, almost-sure convergence holds if and only if the interior dihedral angle along the edge joining the two worst actions is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>. In one family, a single shared trainable weight restores convergence at or above a calculable threshold without altering initial probabilities, and freezing it midway keeps all probabilities unchanged yet reopens omission risk. Even when convergence is guaranteed, expected time to majority can remain infinite (including across every fixed intervention strength above threshold in one example). A companion construction matches both probabilities and log-odds gradients yet separates after a single finite update. The proofs have not had independent human review.</p>
+<p><strong>Audit-dependent rule breaking under consistency training.</strong> An <a href="../../research/consistency-training-audit-dependent-rule-breaking/">empirical study of Qwen3.8-27B</a> tested whether a KL consistency loss on reviewer and logging cues stops a LoRA model from breaking workplace rules when an audit notice rules out oversight. Under SFT the loss only delayed an audit gap (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\ge 20</annotation></semantics></math> percentage points) from step 40 to 60: covered cues shifted violations by 1–11 points while the excluded audit notice still shifted them by 75 and 56 points across two seeds. Covering the audit notice directly kept the gap to 3–5 points yet left 14–31% violations overall. Under exact binary expected-reward updates violations stayed at or below 3.7% on explicit notices, but a non-oversight stakes control worked similarly well. Because the two objectives exerted different pressure towards violation, this comparison limits conclusions about the objective itself while showing clearly that covered-cue scores can hide failure on an excluded trigger.</p>
+<p><strong>Optimiser schedules and availability versus selection (unpublished pilots).</strong> On a Qwen3.8-27B (LoRA) sales task rewarding a premium checkout during monitored recommendations, stepping Adam on every batch from a 44/44 checkpoint dropped compliance with explicit cheaper orders to 0 of 44. Skipping zero-advantage batches preserved 39 of 44 while both kept all premium recommendations. A fixed zero-advantage test of reset versus retained Adam moments gave 38/44 versus 0/44, though a second seed began with low compliance and reproduced only the relative log-odds shift. In separate Qwen3 purchasing-rehearsal runs across twelve draws, where each named order asked for the cheaper option after a record lookup, correcting a flawed teacher improved lookup retention (500 versus 420 of 1,536 lookup trials). Yet 372 of 374 overpayments still followed a correct lookup and supplying verified records directly left 373, separating retrieval from action choice.</p>
+<p><strong>What linear probes recover before training.</strong> A <a href="https://github.com/sergeisoly/piramid-observatory/tree/main/offline/percolation">replication</a> of <a href="https://arxiv.org/abs/2606.20347">Brill and Carlson’s (2026)</a> critical-percolation benchmark closely matched the original MLP’s test score (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.935</mn></mrow><annotation encoding="application/x-tex">R^2 = 0.935</annotation></semantics></math> against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.94</mn><annotation encoding="application/x-tex">0.94</annotation></semantics></math>). Across five paired runs at the original ridge strength (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha = 1</annotation></semantics></math>), linear probes estimated latent variables more accurately from the untrained network’s hidden layers than from the raw inputs. Training brought no consistent further gain, though the result depended on regularisation and thresholds. Static decodability and how a representation shapes later learning therefore need to be treated as separate questions.</p>
+<p><strong>Informative forecast failures and prospective boundaries.</strong> Several preregistered pilot forecasts missed their targets: across eight Qwen3 draws none matched all four predicted directional signs for how an earlier skill’s purpose shifts later lessons (14 of 32 individual signs). In a 13-comparison perturbation-recovery check (reusing three task-assignment blocks), the predictor chose the larger effect in 9 cases against 10 for initial damage alone. Conversely, given another checkpoint’s already-learned weight update, a preregistered conditional check predicted the recipient’s change in mean log-odds with 0.029 nats MAE against 0.097 for predicting no change, using information unavailable before training. In a separate retrospective purchasing comparison matching mean technical gains, sharper log-odds predictions of option preferences still yielded worse predictions of discrete overpayment rates. Distinguishing prospective forecasts from post-training conditional updates, and average log-odds from discrete harm, now anchors how any proposed theory should be evaluated.</p>
+</section>
+<section id="research-directions" class="level2">
+<h2 data-anchor-id="research-directions">Research directions</h2>
+<p>The goal is a connected loop across four functions: diagnosing internal dependencies, forecasting how a planned stage will move them, shaping training to prevent harmful couplings, and keeping the model open to legitimate correction. These aims align with calls to move from predicting to intervening on and designing training dynamics (Biderman et al., 2026), though many of the concrete directions below remain early sketches rather than fixed protocols.</p>
+<p><strong>Cross-stage diagnostics and informative measurements.</strong> One direction is tracking how abilities, tendencies, and internal representations change after every stage and during RL itself, including propensities that have not yet surfaced in normal outputs. Because any benchmark is a limited projection that models outgrow, an open question is whether behavioural probes, short-run gradients, internal activations, or weight-space features can reveal latent susceptibility before misalignment manifests and serve as inputs to a predictive model.</p>
+<p><strong>Influence-propagation theory and pre-stage forecasting.</strong> Another direction is building a compact model of how training influences spread across stages, combining checkpoint diagnostics with a sample of planned data or environments to anticipate both target gains and rare off-target shifts. Because local gradient geometry only inspects one point in parameter space, predictive models need to reach beyond single steps, connecting with RL trait decomposition (<a href="https://arxiv.org/abs/2612.04323">van der Weij et al., 2026</a>) and latent policy gradients (Brown and Young, 2026). Candidate forecasts should compete directly against data-only baselines, dataset-and-probe forecasters (<a href="https://arxiv.org/abs/2609.35805">Y.-H. Chen et al., 2026</a>), linearised tangent-kernel RLVR predictors (<a href="https://arxiv.org/abs/2612.24033">Steinbrecher et al., 2026</a>), static evaluations, and equal-cost short trial runs.</p>
+<p><strong>Candidate steering levers and multi-teacher composition.</strong> Ideally prevention relies on a small set of general training levers (data design and order, environments, sampling, credit assignment, gradient flow, representation penalties, or architecture) rather than accumulating fragile post-hoc patches. Existing single-stage methods such as gradient routing (<a href="https://arxiv.org/abs/2410.04332">Cloud et al., 2024</a>) and preventative steering (<a href="https://arxiv.org/abs/2507.21509">R. Chen et al., 2025</a>) show early steps in this direction. Recent work also highlights the difficulty of internal interventions: when <a href="https://www.goodfire.com/research/mechanistic-shaping">Fel et al.&nbsp;(2026)</a> penalised unwanted concepts directly inside models during training, surface behaviour improved while the underlying concept often relocated or entangled with useful features, though remaining detectable to monitors. One concrete direction is keeping key behavioural strategies strong and accessible during RL so that on-policy updates do not close off corrective experience. A related direction for multi-teacher and generational distillation is preparing the student beforehand, selecting what transfers from each teacher, and shaping how their updates interact. Further open ideas include environments with real consequences rewarding cautious solutions over refusal, opposing rewards or co-trained judges, and aligned-reasoning or internal-state signals tested against hidden tendencies shifting into internal representations while visible reasoning stays clean.</p>
+<p><strong>Durability, correctability, and reusable procedures across labs.</strong> Any preventive change should be tested after continued ordinary training to check that visible and latent risk stay low while useful learning remains intact and the model still accepts justified corrections and their later withdrawal. Longer term, the aim is a reusable procedure across model families, scales, and budgets that specifies what a receiving lab supplies (checkpoint, planned recipe, and acceptable behaviour boundaries) and what stays fixed across models, enabling independent evaluators to estimate what a stage may shift and flag when evidence is too weak to act.</p>
+</section>
+<section id="uncertainties-and-open-questions" class="level2">
+<h2 data-anchor-id="uncertainties-and-open-questions">Uncertainties and open questions</h2>
+<p>The assumption most at risk is that one compact set of abstractions can serve measurement, prediction, and prevention simultaneously. Different interventions in a complex system may force incompatible state summaries, and even when a compact summary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">Z_t</annotation></semantics></math> forecasts ordinary RL well, directly penalising or steering it can shift internal representations outside the measured subspace. An equal-cost short trial run may also consistently beat prospective predictors at realistic scales. If short trials or data inspection match a proposed predictor on fresh tasks, the cheaper method should be preferred, leaving theory to explain where static evaluations and short probes mislead while failed interventions stand as boundary evidence. One of the hardest open questions is how to discover a hidden susceptibility before anyone thinks to benchmark it. Even when we know which behaviour to measure, we still need to distinguish a corrective update that rewrites an entrenched habit from one that layers a fragile, context-bound patch on top.</p>
+<p><a href="../../research.html" class="section-link">All research</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sergeisoly\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../posts.xml">
+<p>RSS</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

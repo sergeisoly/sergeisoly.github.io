@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Studies of language-model behaviour, with short summaries, papers, and reproducible code.">
+<meta name="description" content="Research statement, papers and studies on AI safety, training dynamics and language model editing.">
 
 <title>Research – Sergei Solovev</title>
 <style>
@@ -39,6 +39,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -75,18 +77,47 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-research-list .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-project','listing-website','listing-format','listing-execute','listing-engines','listing-language','listing-title','listing-subtitle','listing-kind','listing-paper','listing-description','listing-detail','listing-author','listing-date','listing-date-format','listing-categories','listing-body-classes','listing-page-layout','listing-title-block-categories','listing-anchor-sections','listing-toc','listing-html-table-processing','listing-image','listing-resources','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image-alt','listing-toc-title','listing-toc-depth','listing-html-math-method','listing-revised',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-project","listing-website","listing-format","listing-execute","listing-engines","listing-language","listing-title","listing-subtitle","listing-kind","listing-paper","listing-description","listing-detail","listing-author","listing-date","listing-date-format","listing-categories","listing-body-classes","listing-page-layout","listing-title-block-categories","listing-anchor-sections","listing-toc","listing-html-table-processing","listing-image","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image-alt","listing-toc-title","listing-toc-depth","listing-html-math-method","listing-revised"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-research-list'] = new List('listing-research-list', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
 <script data-goatcounter="https://sergeisoly.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js" data-external="1"></script>
 
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Research – Sergei Solovev">
-<meta property="og:description" content="Studies of language-model behaviour, with short summaries, papers, and reproducible code.">
+<meta property="og:description" content="Research statement, papers and studies on AI safety, training dynamics and language model editing.">
 <meta property="og:image" content="https://sergeisoly.github.io/social-card.png">
 <meta property="og:site_name" content="Sergei Solovev">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Research – Sergei Solovev">
-<meta name="twitter:description" content="Studies of language-model behaviour, with short summaries, papers, and reproducible code.">
+<meta name="twitter:description" content="Research statement, papers and studies on AI safety, training dynamics and language model editing.">
 <meta name="twitter:image" content="https://sergeisoly.github.io/social-card.png">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
@@ -148,7 +179,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Studies of language-model behaviour, with short summaries, papers, and reproducible code.
+    Research statement, papers and studies on AI safety, training dynamics and language model editing.
   </div>
 </div>
 
@@ -165,44 +196,58 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="writing-entry">
-<p class="entry-meta">
-Theoretical paper · <time datetime="2026-12-21">21 Dec 2026</time>
-</p>
-<h2 class="listing-title">
-<a href="./research/four-actions/">Keeping the best of four actions in reach</a>
-</h2>
-<p>A learner can check its answers successfully a hundred times and then stop checking forever. In a four-armed bandit, I show how successes with other methods can cut off the feedback that would bring it back to checking.</p>
-<p class="entry-topics">
-reinforcement learning · training dynamics
-</p>
+<div id="listing-research-list" class="quarto-listing quarto-listing-container-custom">
+
+<div class="writing-entries list">
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Research statement</strong> · 22 Dec 2026</span>
+  <a href="./research/research-statement/Sergei_Solovev_Research_Statement.pdf" aria-label="PDF of Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation">PDF</a>
 </div>
-<div class="writing-entry">
-<p class="entry-meta">
-Published <time datetime="2026-12-06">6 Dec 2026</time>
-</p>
-<h2 class="listing-title">
-<a href="./research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a>
-</h2>
-<p>We fine-tuned Qwen3.8-27B on two-action workplace decisions where training rewards breaking a written rule whenever an explicit notice rules out an audit. We applied a consistency loss only to reviewer and logging cues and tested whether its effect carried over to the uncovered audit notice while models still took allowed actions.</p>
-<p>Under one training objective the consistency loss kept rule breaking rare, yet a control loss on a cue that does not mention checking did about as well. Under the other objective the loss delayed audit-dependent rule breaking without preventing it; covering the audit notice directly still left rule breaking frequent under both notices.</p>
-<p class="entry-topics">
-AI safety · consistency training
-</p>
+<h2 class="listing-title"><a href="./research/research-statement/">Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation</a></h2>
+<p>Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits.</p>
+<p>A central question is what to measure as a model learns. Those measurements should help predict how the model will respond to further training, which interventions will last and whether the model will remain open to correction.</p>
+<p class="entry-topics">AI safety · training dynamics</p>
+</article>
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Theoretical study</strong> · 21 Dec 2026</span>
+  <a href="./research/four-actions/four.pdf" aria-label="PDF of Keeping the best of four actions in reach">PDF</a>
 </div>
-<div class="writing-entry">
-<p class="entry-meta">
-First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-12-06">6 Dec 2026</time>
-</p>
-<h2 class="listing-title">
-<a href="./interesearch/">Some Studies of Language Model Weight Edits</a>
-</h2>
-<p>Across three language pairs in a 67M-parameter language model, editing one decomposition subcomponent spared the related language better than the other methods I tested at comparable damage to German, Spanish or French. Compared with the subcomponent edits, LoRA and full-matrix fine-tuning had lower English KL divergence, the quantity they penalized during training.</p>
-<p>In a second study, I tested repairs for fine-tunes that damage both German and Dutch. When repair fitting had little data and few training steps, starting from an earlier repair restored more of the lost Dutch performance than starting fresh. With the full fitting budget, a fresh repair nearly caught up.</p>
-<p class="entry-topics">
-interpretability · model editing
-</p>
+<h2 class="listing-title"><a href="./research/four-actions/">Keeping the best of four actions in reach</a></h2>
+<p>A reinforcement learning algorithm can abandon its best action forever, even after many successes. In a model with four actions, the risk depends on how learning about one action changes the chances of trying the others.</p>
+<p>For a class of policies with shared weights, a geometric condition determines whether the probability of choosing the best action almost surely approaches one. Adding a shared weight of sufficient strength can restore that guarantee without changing the initial probabilities.</p>
+<p class="entry-topics">reinforcement learning · training dynamics</p>
+</article>
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Empirical study</strong> · 6 Dec 2026</span>
+  <a href="./research/consistency-training-audit-dependent-rule-breaking/report.pdf" aria-label="PDF of Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training">PDF</a>
 </div>
+<h2 class="listing-title"><a href="./research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a></h2>
+<p>In workplace tasks that rewarded rule breaking when no audit was expected, consistency training made Qwen less sensitive to some signs of oversight. Violations remained rare under one of the two training objectives tested.</p>
+<p>Under supervised fine-tuning, the model still broke rules much more often when an audit was ruled out than when one was announced. Under an expected-reward objective, violations stayed rare, though a control loss comparing real and simulated consequences worked about as well.</p>
+<p class="entry-topics">AI safety · consistency training</p>
+</article>
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Two empirical studies</strong> · 14 Oct 2026 · Updated 6 Dec 2026</span>
+  
+</div>
+<h2 class="listing-title"><a href="./interesearch/">Some Studies of Language Model Weight Edits</a></h2>
+<p>Editing a multilingual model’s weights to change its predictions in one language can also affect related languages. Two studies examine how to limit that spillover and whether a repair learned for one fine-tuned model can help another.</p>
+<p>In a small language model, editing a single component of a weight matrix caused less damage to related languages than the other methods in the main comparison, for a similar effect on the target language. Reusing an earlier repair as a starting point helped most when data and training steps were limited.</p>
+<p class="entry-topics">interpretability · model editing</p>
+</article>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+
 
 
 

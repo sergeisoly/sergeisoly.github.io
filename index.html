@@ -80,6 +80,34 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-research-list .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-project','listing-website','listing-format','listing-execute','listing-engines','listing-language','listing-title','listing-subtitle','listing-kind','listing-paper','listing-description','listing-detail','listing-author','listing-date','listing-date-format','listing-categories','listing-body-classes','listing-page-layout','listing-title-block-categories','listing-anchor-sections','listing-toc','listing-html-table-processing','listing-image','listing-resources','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image-alt','listing-toc-title','listing-toc-depth','listing-html-math-method','listing-revised',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-project","listing-website","listing-format","listing-execute","listing-engines","listing-language","listing-title","listing-subtitle","listing-kind","listing-paper","listing-description","listing-detail","listing-author","listing-date","listing-date-format","listing-categories","listing-body-classes","listing-page-layout","listing-title-block-categories","listing-anchor-sections","listing-toc","listing-html-table-processing","listing-image","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image-alt","listing-toc-title","listing-toc-depth","listing-html-math-method","listing-revised"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-research-list'] = new List('listing-research-list', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
     const listingTargetEl = window.document.querySelector('#listing-recent-writing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
@@ -200,41 +228,45 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="recent-research" class="level2">
 <h2 data-anchor-id="recent-research">Recent research</h2>
-<div class="writing-entry home-research-entry">
-<p class="entry-meta">
-Theoretical paper · <time datetime="2026-12-21">21 Dec 2026</time>
-</p>
-<h3 class="listing-title">
-<a href="./research/four-actions/">Keeping the best of four actions in reach</a>
-</h3>
-<p>A learner can check its answers successfully a hundred times and then stop checking forever. I show how this can happen even when checking earns the highest reward on average.</p>
-<p class="entry-topics">
-reinforcement learning · training dynamics
-</p>
+<div id="listing-research-list" class="quarto-listing quarto-listing-container-custom">
+
+<div class="writing-entries list">
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Research statement</strong> · 22 Dec 2026</span>
+  <a href="./research/research-statement/Sergei_Solovev_Research_Statement.pdf" aria-label="PDF of Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation">PDF</a>
 </div>
-<div class="writing-entry home-research-entry">
-<p class="entry-meta">
-Published <time datetime="2026-12-06">6 Dec 2026</time>
-</p>
-<h3 class="listing-title">
-<a href="./research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a>
-</h3>
-<p>Can a consistency loss on reviewer and logging cues stop a language model from learning to break rules when an uncovered notice rules out an audit? We fine-tuned Qwen3.8-27B under two training objectives and found that the loss kept rule breaking rare under one objective, where a control loss on a cue that does not mention checking did about as well, and only delayed audit-dependent rule breaking under the other.</p>
-<p class="entry-topics">
-AI safety · consistency training
-</p>
+<h3 class="listing-title"><a href="./research/research-statement/">Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation</a></h3>
+<p>Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits.</p>
+
+<p class="entry-topics">AI safety · training dynamics</p>
+</article>
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Theoretical study</strong> · 21 Dec 2026</span>
+  <a href="./research/four-actions/four.pdf" aria-label="PDF of Keeping the best of four actions in reach">PDF</a>
 </div>
-<div class="writing-entry home-research-entry">
-<p class="entry-meta">
-First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-12-06">6 Dec 2026</time>
-</p>
-<h3 class="listing-title">
-<a href="./interesearch/">Some Studies of Language Model Weight Edits</a>
-</h3>
-<p>How much does an edit that weakens German also hurt Dutch? Two studies in a small language model measure the spillover and test whether a repair learned for one fine-tune can help another.</p>
-<p class="entry-topics">
-interpretability · model editing
-</p>
+<h3 class="listing-title"><a href="./research/four-actions/">Keeping the best of four actions in reach</a></h3>
+<p>A reinforcement learning algorithm can abandon its best action forever, even after many successes. In a model with four actions, the risk depends on how learning about one action changes the chances of trying the others.</p>
+
+<p class="entry-topics">reinforcement learning · training dynamics</p>
+</article>
+
+<article class="writing-entry research-entry">
+<div class="entry-meta">
+  <span><strong>Empirical study</strong> · 6 Dec 2026</span>
+  <a href="./research/consistency-training-audit-dependent-rule-breaking/report.pdf" aria-label="PDF of Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training">PDF</a>
+</div>
+<h3 class="listing-title"><a href="./research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a></h3>
+<p>In workplace tasks that rewarded rule breaking when no audit was expected, consistency training made Qwen less sensitive to some signs of oversight. Violations remained rare under one of the two training objectives tested.</p>
+
+<p class="entry-topics">AI safety · consistency training</p>
+</article>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
 </div>
 <p><a href="./research.html" class="section-link">All research</a></p>
 </section>
@@ -244,12 +276,12 @@ interpretability · model editing
   <li><a href="./piramid-observatory/">
     <img src="./piramid-observatory/social-card.jpg" alt="" width="1200" height="630">
     <span class="project-name">PIRAMID Observatory</span>
-    <span class="project-description">Explore how researchers test what neural networks learn, with interactive figures and small experiments you can run in your browser.</span>
+    <span class="project-description">PIRAMID researchers study how neural networks learn and which features they use to make predictions. This independent guide presents their work through animated explanations and interactive experiments that run in the browser.</span>
   </a></li>
   <li><a href="./projects/ai-research-atlas/">
     <img src="./projects/ai-research-atlas/atlas-card.png" alt="" width="1200" height="630">
     <span class="project-name">AI Research Atlas</span>
-    <span class="project-description">Trace the history of AI safety alongside reinforcement learning and language models. Follow a reading route from the map to the original papers.</span>
+    <span class="project-description">Four interactive timelines trace the history of AI safety from the 1950s to 2026 alongside advances in reinforcement learning, neural networks and language models, and the changing role of institutions in AI research and governance.</span>
   </a></li>
 </ul>
 <div id="listing-recent-writing" class="quarto-listing quarto-listing-container-custom">
