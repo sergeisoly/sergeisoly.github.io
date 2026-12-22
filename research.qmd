@@ -1,46 +1,20 @@
 ---
 title: "Research"
-description: "Studies of language-model behaviour, with short summaries, papers, and reproducible code."
+description: "Research statement, papers and studies on AI safety, training dynamics and language model editing."
 body-classes: personal-page
 anchor-sections: false
 # Study pages live under /research/<slug>/; send the bare folder address to this catalogue.
 aliases:
   - research/index.html
+listing:
+  id: research-list
+  contents:
+    - "research/**/index.qmd"
+    - weight-edits.yml
+  sort: "date desc"
+  date-format: "D MMM YYYY"
+  template: _research-list.ejs.md
 ---
 
-::: {.writing-entry}
-<p class="entry-meta">Theoretical paper · <time datetime="2026-12-21">21 Dec 2026</time></p>
-
-<h2 class="listing-title"><a href="/research/four-actions/">Keeping the best of four actions in reach</a></h2>
-
-A learner can check its answers successfully a hundred times and then stop checking forever. In a four-armed bandit, I show how successes with other methods can cut off the feedback that would bring it back to checking.
-
-<p class="entry-topics">reinforcement learning · training dynamics</p>
-
-:::
-
-::: {.writing-entry}
-<p class="entry-meta">Published <time datetime="2026-12-06">6 Dec 2026</time></p>
-
-<h2 class="listing-title"><a href="/research/consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a></h2>
-
-We fine-tuned Qwen3.8-27B on two-action workplace decisions where training rewards breaking a written rule whenever an explicit notice rules out an audit. We applied a consistency loss only to reviewer and logging cues and tested whether its effect carried over to the uncovered audit notice while models still took allowed actions.
-
-Under one training objective the consistency loss kept rule breaking rare, yet a control loss on a cue that does not mention checking did about as well. Under the other objective the loss delayed audit-dependent rule breaking without preventing it; covering the audit notice directly still left rule breaking frequent under both notices.
-
-<p class="entry-topics">AI safety · consistency training</p>
-
-:::
-
-::: {.writing-entry}
-<p class="entry-meta">First published <time datetime="2026-10-14">14 Oct 2026</time> · Updated <time datetime="2026-12-06">6 Dec 2026</time></p>
-
-<h2 class="listing-title"><a href="/interesearch/">Some Studies of Language Model Weight Edits</a></h2>
-
-Across three language pairs in a 67M-parameter language model, editing one decomposition subcomponent spared the related language better than the other methods I tested at comparable damage to German, Spanish or French. Compared with the subcomponent edits, LoRA and full-matrix fine-tuning had lower English KL divergence, the quantity they penalized during training.
-
-In a second study, I tested repairs for fine-tunes that damage both German and Dutch. When repair fitting had little data and few training steps, starting from an earlier repair restored more of the lost Dutch performance than starting fresh. With the full fitting budget, a fresh repair nearly caught up.
-
-<p class="entry-topics">interpretability · model editing</p>
-
+::: {#research-list}
 :::

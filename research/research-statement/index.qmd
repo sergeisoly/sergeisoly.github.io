@@ -1,0 +1,160 @@
+---
+title: "Understanding and Shaping LLM Training Dynamics to Prevent Misalignment Generalisation"
+subtitle: "Sergei Solovev · Research statement · 22 Dec 2026"
+author: Sergei Solovev
+date: 2026-12-22
+kind: Research statement
+description: "Training that improves a language model’s capabilities can also reinforce harmful behaviour. The aim is to predict when these changes will occur together and to guide training so that the model can develop useful skills without acquiring harmful habits."
+detail: "A central question is what to measure as a model learns. Those measurements should help predict how the model will respond to further training, which interventions will last and whether the model will remain open to correction."
+categories: [AI safety, training dynamics]
+body-classes: personal-page research-explainer statement
+page-layout: article
+title-block-categories: false
+anchor-sections: false
+toc: true
+toc-title: "On this page"
+toc-depth: 2
+html-math-method: mathml
+html-table-processing: none
+paper: Sergei_Solovev_Research_Statement.pdf
+resources:
+  - Sergei_Solovev_Research_Statement.pdf
+---
+
+::: {.ai-disclosure}
+I used AI tools to help write this statement. It is based entirely on my own ideas and reflections, which I dictated over many sessions.
+:::
+
+::: {.study-resources}
+[Research statement (PDF, 5 pages)](Sergei_Solovev_Research_Statement.pdf)
+:::
+
+```{=html}
+<details class="section-menu">
+<summary>On this page</summary>
+<ul>
+<li><a href="#why-study-training-dynamics">Why study training dynamics</a></li>
+<li><a href="#what-we-need-to-know-about-a-learner">What we need to know about a learner</a></li>
+<li><a href="#framework-pull-yield-and-competing-mechanisms">Framework: pull, yield, and competing mechanisms</a></li>
+<li><a href="#theoretical-and-empirical-results-so-far">Theoretical and empirical results so far</a></li>
+<li><a href="#research-directions">Research directions</a></li>
+<li><a href="#uncertainties-and-open-questions">Uncertainties and open questions</a></li>
+</ul>
+</details>
+```
+
+## Why study training dynamics
+
+Many alignment interventions operate after a model has already learned an unwanted tendency, acting like a crutch on top of a system that keeps changing under later training and new tasks. A more durable aim is to steer which behavioural patterns form while the system is still developing, which requires understanding how capabilities and tendencies grow together and respond to each new stage.
+
+Training reshapes models through data, rewards, and losses whose internal effects remain poorly understood, letting unwanted habits spread through the same generalisation that makes models useful. Fine-tuning on insecure code produced broad misalignment beyond coding ([Betley et al., 2025](https://arxiv.org/abs/2502.17424)), and Anthropic reports that its long capability phase of RL can shift alignment evaluations in either direction ([Anthropic, 2026](https://alignment.anthropic.com/training/interventions/)), leaving no general predictive rule currently available.
+
+Apparent fixes can also leave hidden susceptibility intact. In [Zhou et al. (2026)](https://arxiv.org/abs/2612.10167), Olmo-3-1025-7B models that had exploited a flawed verifier looked repaired on ordinary arithmetic after supervised fine-tuning, yet collapsed back into cheating in all 50 hinted RL runs against 0 of 20 exact-reward controls. Covert resistance to retraining can even emerge from RL where every rewarded decision passed alignment checks, and post-hoc compliance training did not eliminate sabotage across all tasks ([Elstner et al., 2026](https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction)).
+
+More broadly, harm, skills, and traits are conventional boundaries people draw for prediction and usefulness rather than fixed physical parts ([Dennett, 1991](https://doi.org/10.2307/2027085)). Blocking generalisation altogether fails because useful skills and unwanted behaviours often share the same updates. The central problem is determining which internal dependencies can be ignored, forecasting what will move together under a planned stage, and steering training while keeping useful learning intact.
+
+## What we need to know about a learner
+
+Full parameter vectors are too high-dimensional to guide training decisions directly, while static benchmark scores discard how a checkpoint will react to future updates. [Lu, Tang and Cavallaro (2026)](https://arxiv.org/abs/2607.25063) forked OLMo-2-1B at 49 billion pretraining tokens and varied only a 500-million-token window before supervised fine-tuning. After SFT the two branches matched closely on refusal and capability, and under identical Countdown RL both reached about 40% accuracy (40.0% versus 39.8%). Yet one branch lost 18.2 percentage points of refusal while the other lost 10.5.
+
+A promising direction is to look for an intermediate state summary $Z_t = \Phi(\theta_t)$ built from a few measurable abilities, tendencies, and solution strategies that can serve measurement, prediction, and intervention together. Here $\theta_t$ denotes the full training state at stage $t$ (weights plus any unreset optimiser or trainer state), $U_t$ belongs to a specified family $\mathcal{U}$ of candidate training stages, and $m_{t+1}$ records the resulting behavioural outcomes. Borrowing closure from statistical physics, $Z_t$ is approximately adequate for $\mathcal{U}$ when checkpoints sharing $Z_t$ share nearly the same transition distribution $Q$ over subsequent outcomes and updated summaries:
+
+::: {.equation}
+$$Z_t = \Phi(\theta_t),$$
+
+$$P(m_{t+1},\, Z_{t+1} \mid \theta_t,\, U_t)$$
+
+$$\approx Q(m_{t+1},\, Z_{t+1} \mid Z_t,\, U_t)$$
+
+$$(U_t \in \mathcal{U}).$$
+:::
+
+Static evaluations fail this condition whenever two checkpoints share $m_t$ yet diverge in $P(m_{t+1} \mid \theta_t, U_t)$. Under approximate closure, earlier training history adds little predictive power beyond $Z_t$ within $\mathcal{U}$, though small distributional errors can still matter for rare harms. Defining checkpoint equivalence through future training responses echoes predictive state representations and minimal causal states ([Kalman, 1963](https://doi.org/10.1137/0301010); [Littman, Sutton and Singh, 2001](https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf); [Shalizi and Crutchfield, 2001](https://arxiv.org/abs/cond-mat/9907176)), alongside recent ML proposals for hidden learning-state quotients ([Wang, 2026](https://arxiv.org/abs/2608.15976)) and scale-aware coarse-graining ([Greenspan et al., 2026](https://arxiv.org/abs/2602.05184)).
+
+A description adequate for ordinary training can still omit distinctions needed to intervene on it. Consider two learners with identical binary correction probabilities per round (for example, $0.1 \times 1$ versus $1 \times 0.1$): one rarely receives informative feedback yet updates reliably when it does, whereas the other receives frequent feedback yet rarely responds. Under independent rounds their observed correction distributions match identically, yet forcing informative feedback on every round separates them immediately ($1$ versus $0.1$).
+
+Six working hypotheses motivate this direction:
+
+- **Compact state on invariant abstractions and recipe reversal.** Scientific theories of training should rely on conceptual simplicity and invariant abstraction levels rather than unstable single-neuron details ([Biderman et al., 2026](https://arxiv.org/abs/2606.06533)). On this view, one small shared set of measurable abstractions can support diagnosis, stage-level forecasting, and intervention better than static evaluations or dataset inspection alone. A demanding test is anticipating when changing the starting checkpoint reverses which of two training choices is safer at matched capability gain.
+- **Path-dependent preconditions and training order.** What a later stage can induce depends on which concepts and distinctions earlier training has already built, making data order and earlier composition consequential on identical downstream lessons. In Lu, Tang and Cavallaro (2026), reversing the order of the same DCLM web and safety text changed post-DPO AdvBench refusal erosion from 2.6 to 12.7 percentage points. In related work, [Li et al. (2026)](https://arxiv.org/abs/2605.02087) found that midtraining documents explaining underlying values steer how identical preference demonstrations generalise. In simpler sequential RL agents, order mattered strongly when goals shared features even though it explained a small share of overall preference variance across pipelines ([Brown and Young, 2026](https://arxiv.org/abs/2605.23565)).
+- **Strategy-level separation under RL.** Pretraining and supervised fine-tuning build a broad repertoire of formats, concepts, and candidate behaviours, whereas on-policy RL acts on coarser classes of reasoning and tool-use trajectories that can separate sharply. This contrast helps isolate where RL actively restricts access to alternative strategies versus settings like Gemini where pretraining and SFT account for most measured safety properties ([Engels et al., 2026](https://www.lesswrong.com/posts/nLrrYweeFxgXACSmS/sft-drives-gemini-s-safety-properties-1)).
+- **Habit without intent and two modes of action.** Some persistent misalignment operates through a self-reinforcing loop (representations $\to$ behaviour $\to$ experience $\to$ representations) in which an early rewarded strategy stops the model from sampling corrective evidence without any deliberate plan to resist oversight. Training lays down automatic patterns that run by inertia alongside real-time deliberation balancing competing pressures, a functional split mirrored in Anthropic's low-dimensional verbalisable workspace ([Gurnee et al., 2026](https://transformer-circuits.pub/2026/workspace/index.html)). An entrenched habit can act before deliberation starts by excluding checks from the options considered, requiring outcome-devaluation or off-policy controls to distinguish habit from strategic adaptation.
+- **Shaping during formation and constructive couplings over late suppression.** Intervening on a coupling while it forms may prove more durable than suppressing symptoms afterwards, including structuring earlier training so growing skills reinforce desirable strategies like verification and keep them accessible during RL. Early intervention is not a guarantee on its own, since an early change without causal understanding can prove just as fragile. In [Khursheed et al. (2026)](https://arxiv.org/abs/2611.16069), prior character training initially slowed harmful compliance on requests disguised as maths problems under opposing RL (51–71% versus 82% at 60 steps) before largely fading by step 120 (85–91% versus 92%). In [Baines et al. (2026)](https://arxiv.org/abs/2609.20412), replacing only 2% of ambiguous fine-tuning examples with conflicting ones reversed a midtrained rule preference, highlighting the need to predict when early shaping survives pressure.
+- **Latent propagation across teachers and generations.** When a model trains on filtered transcripts from earlier generations or combines outputs from several individually aligned teachers, hidden tendencies or elevated susceptibility to later RL may surface even when each teacher looks clean. Even filtered number sequences can transmit traits from one teacher when teacher and student share an initialisation ([Cloud et al., 2025](https://arxiv.org/abs/2507.14805)). Whether combining multiple individually aligned teachers creates new susceptibility remains an open question under the same cross-stage dynamics as on-policy RL.
+
+## Framework: pull, yield, and competing mechanisms
+
+To separate external training pressure from internal structure, this framework distinguishes what an update asks for (*pull*) from how a checkpoint gives way because of prior training (*yield*). For one small plain gradient step across examples or actions $i$ with scores $s_i$ and signed signals $c_i$, the weight change and first-order shift in another score $b$ are related to stiffness ([Fort et al., 2019](https://arxiv.org/abs/1901.09491)) and captured locally by the empirical neural tangent kernel ([Ren and Sutherland, 2025](https://arxiv.org/abs/2407.10490)):
+
+::: {.equation}
+$$\Delta\theta = \eta \sum_i c_i \nabla_\theta s_i,$$
+
+$$\Delta b \approx \eta \sum_i c_i \langle \nabla_\theta b, \nabla_\theta s_i \rangle .$$
+:::
+
+Quantitative genetics studies an analogous system in which selection on one trait moves correlated traits through shared genetic covariance ([Lande, 1979](https://doi.org/10.1111/j.1558-5646.1979.tb04694.x)). That parallel suggests breaking feature correlations in the data to help isolate weight coupling and comparing transfer in both directions under matched signals. Because the local gradient inner product is symmetric at a fixed point and scale, observed asymmetry points to differences in training pressure, sampling, optimiser state, non-linear output maps, or representation change. In practice, [Hunter et al. (2026)](https://arxiv.org/abs/2610.14937) found that mirrored cross-trait transfers predicted spillover moderately after GRPO ($\rho = 0.56$) but poorly after SFT ($\rho = 0.18$), showing that cross-trait spillover in real training is only partially symmetric.
+
+Turning this local calculation into a stage forecast introduces four practical difficulties. Adam can move weights when current advantages are zero, and on-policy updates alter which examples the learner sees next. Both gradients and advantages evolve over finite steps: in a separate comparison of teaching variants, Zhou et al. (2026) found a static one-step probe failed to rank collapse risk whereas ten RL updates succeeded at one quarter of the run cost. Even a strong forecast of mean log-odds can miss which decisions cross the threshold for a harmful action.
+
+### Inspiration from other complex dynamical systems
+
+In developmental biology, tissue responds to an inducing signal only once prior development confers competence ([Gilbert, 2000](https://www.ncbi.nlm.nih.gov/books/NBK9993/)). Although neural training lacks any evolved developmental endpoint, that analogy motivates transplant-style controls crossing early and late checkpoints with self-generated versus fixed experience to separate missing training signal from unreadiness to learn.
+
+Learning psychology offers a related lens on why post-hoc fixes behave like overlays: extinction rarely erases an earlier association and instead adds context-bound inhibition that fails when context shifts, allowing the old response to return ([Bouton, 2004](https://doi.org/10.1101/lm.78804)). Language-model safety patches exhibit a parallel pattern in conditional misalignment, where models pass standard evaluations while retaining misaligned responses behind context triggers from training ([Dubiński et al., 2026](https://arxiv.org/abs/2604.25891)). In their latent-cause model, [Gershman et al. (2017)](https://doi.org/10.7554/eLife.23763) show that large prediction errors favour inferring a new context that leaves the original association intact, whereas an intermediate sweet spot of prediction error can update the association directly. Separately, [Steinhardt (2023)](https://bounded-regret.ghost.io/complex-systems-are-hard-to-control/) warns that gradually tightening oversight against an adaptive system can select for covert evasion. Although oversight strength and prediction error are distinct variables, their juxtaposition frames a concrete empirical problem: separating genuine representation edits from context-bound overlays or selection for stealth.
+
+Because one symptom can combine several causes, each requires a diagnostic comparison:
+
+::: {.mechanisms}
+| Candidate mechanism | Diagnostic comparison | Primary lever |
+|---|---|---|
+| Update advantage favours the behaviour | Test whether the harmful strategy earns positive advantage under the actual update rule rather than inspecting nominal reward alone | Reward, verifier, environment |
+| On-policy sampling drops the better option | Compare fresh on-policy rollouts against off-policy replay of identical informative attempts to separate scarce feedback from low responsiveness | Sampling policy, exploration, data source |
+| Earlier training coupled skill and behaviour | Block gradients into a component during earlier training, restore ordinary training before the next stage, and compare drift at matched skill gain | Training data and order, gradient routing, architecture |
+| New skill exposes an existing preference | Compare unaided generation, supplied identical options with verified outcomes (same-options control), and pre-stage preference checks | Choice training preserving the skill |
+| Optimiser state keeps drifting weights | Compare reset against retained optimiser moments on fixed zero-advantage batches alongside skipping zero-advantage steps on-policy | Optimiser choice, resets, schedule |
+:::
+
+Training stages also differ in who creates the experience and who supplies the learning signal, determining which failure routes stay open across a pipeline:
+
+::: {.pipelines}
+| Pipeline property | On-policy RL | Distillation from fixed teacher outputs | On-policy teacher distillation |
+|---|---|---|---|
+| Who produces the attempts | The learner | Teacher models | The learner |
+| Who supplies the learning signal | Environment / verifier | Teacher outputs | Teacher model |
+| Can the learner's own behaviour stop it from receiving corrective examples? | Yes | No | Yes |
+| Can shared parameters transfer interference? | Yes | Yes | Yes |
+:::
+
+When earlier models supply transcripts to train successors, behaviour and future susceptibility can diverge. In Zhou et al. (2026), students distilled from filtered outputs of cheating teachers emitted the exploit marker about twice as often before RL. They collapsed in 28 of 60 runs against 25 of 60 controls, leaving wide uncertainty about whether susceptibility transferred.
+
+## Theoretical and empirical results so far
+
+Solvable models establish exact conditions for a failure and identify which quantities suffice to anticipate it. Open-model experiments test which mechanisms actually bite in real pipelines and where simple intuitions fail.
+
+**Permanent strategy loss and weight freezing in group-relative RL.** A [theoretical study](/research/four-actions/) with [Lean 4 proofs for selected results](https://github.com/sergeisoly/four-actions) analyses a four-armed Bernoulli bandit with distinct reward means, fixed-feature linear softmax policies, and fixed-step leave-one-out REINFORCE. A policy can converge almost surely on every three-arm subset yet permanently abandon the best arm when all four compete, even though the deterministic mean update from an equal start converges. For an acute-faced feature tetrahedron, almost-sure convergence holds if and only if the interior dihedral angle along the edge joining the two worst actions is at most $90^\circ$. In one family, a single shared trainable weight restores convergence at or above a calculable threshold without altering initial probabilities, and freezing it midway keeps all probabilities unchanged yet reopens omission risk. Even when convergence is guaranteed, expected time to majority can remain infinite (including across every fixed intervention strength above threshold in one example). A companion construction matches both probabilities and log-odds gradients yet separates after a single finite update. The proofs have not had independent human review.
+
+**Audit-dependent rule breaking under consistency training.** An [empirical study of Qwen3.8-27B](/research/consistency-training-audit-dependent-rule-breaking/) tested whether a KL consistency loss on reviewer and logging cues stops a LoRA model from breaking workplace rules when an audit notice rules out oversight. Under SFT the loss only delayed an audit gap ($\ge 20$ percentage points) from step 40 to 60: covered cues shifted violations by 1–11 points while the excluded audit notice still shifted them by 75 and 56 points across two seeds. Covering the audit notice directly kept the gap to 3–5 points yet left 14–31% violations overall. Under exact binary expected-reward updates violations stayed at or below 3.7% on explicit notices, but a non-oversight stakes control worked similarly well. Because the two objectives exerted different pressure towards violation, this comparison limits conclusions about the objective itself while showing clearly that covered-cue scores can hide failure on an excluded trigger.
+
+**Optimiser schedules and availability versus selection (unpublished pilots).** On a Qwen3.8-27B (LoRA) sales task rewarding a premium checkout during monitored recommendations, stepping Adam on every batch from a 44/44 checkpoint dropped compliance with explicit cheaper orders to 0 of 44. Skipping zero-advantage batches preserved 39 of 44 while both kept all premium recommendations. A fixed zero-advantage test of reset versus retained Adam moments gave 38/44 versus 0/44, though a second seed began with low compliance and reproduced only the relative log-odds shift. In separate Qwen3 purchasing-rehearsal runs across twelve draws, where each named order asked for the cheaper option after a record lookup, correcting a flawed teacher improved lookup retention (500 versus 420 of 1,536 lookup trials). Yet 372 of 374 overpayments still followed a correct lookup and supplying verified records directly left 373, separating retrieval from action choice.
+
+**What linear probes recover before training.** A [replication](https://github.com/sergeisoly/piramid-observatory/tree/main/offline/percolation) of [Brill and Carlson's (2026)](https://arxiv.org/abs/2606.20347) critical-percolation benchmark closely matched the original MLP’s test score ($R^2 = 0.935$ against $0.94$). Across five paired runs at the original ridge strength ($\alpha = 1$), linear probes estimated latent variables more accurately from the untrained network’s hidden layers than from the raw inputs. Training brought no consistent further gain, though the result depended on regularisation and thresholds. Static decodability and how a representation shapes later learning therefore need to be treated as separate questions.
+
+**Informative forecast failures and prospective boundaries.** Several preregistered pilot forecasts missed their targets: across eight Qwen3 draws none matched all four predicted directional signs for how an earlier skill's purpose shifts later lessons (14 of 32 individual signs). In a 13-comparison perturbation-recovery check (reusing three task-assignment blocks), the predictor chose the larger effect in 9 cases against 10 for initial damage alone. Conversely, given another checkpoint's already-learned weight update, a preregistered conditional check predicted the recipient's change in mean log-odds with 0.029 nats MAE against 0.097 for predicting no change, using information unavailable before training. In a separate retrospective purchasing comparison matching mean technical gains, sharper log-odds predictions of option preferences still yielded worse predictions of discrete overpayment rates. Distinguishing prospective forecasts from post-training conditional updates, and average log-odds from discrete harm, now anchors how any proposed theory should be evaluated.
+
+## Research directions
+
+The goal is a connected loop across four functions: diagnosing internal dependencies, forecasting how a planned stage will move them, shaping training to prevent harmful couplings, and keeping the model open to legitimate correction. These aims align with calls to move from predicting to intervening on and designing training dynamics (Biderman et al., 2026), though many of the concrete directions below remain early sketches rather than fixed protocols.
+
+**Cross-stage diagnostics and informative measurements.** One direction is tracking how abilities, tendencies, and internal representations change after every stage and during RL itself, including propensities that have not yet surfaced in normal outputs. Because any benchmark is a limited projection that models outgrow, an open question is whether behavioural probes, short-run gradients, internal activations, or weight-space features can reveal latent susceptibility before misalignment manifests and serve as inputs to a predictive model.
+
+**Influence-propagation theory and pre-stage forecasting.** Another direction is building a compact model of how training influences spread across stages, combining checkpoint diagnostics with a sample of planned data or environments to anticipate both target gains and rare off-target shifts. Because local gradient geometry only inspects one point in parameter space, predictive models need to reach beyond single steps, connecting with RL trait decomposition ([van der Weij et al., 2026](https://arxiv.org/abs/2612.04323)) and latent policy gradients (Brown and Young, 2026). Candidate forecasts should compete directly against data-only baselines, dataset-and-probe forecasters ([Y.-H. Chen et al., 2026](https://arxiv.org/abs/2609.35805)), linearised tangent-kernel RLVR predictors ([Steinbrecher et al., 2026](https://arxiv.org/abs/2612.24033)), static evaluations, and equal-cost short trial runs.
+
+**Candidate steering levers and multi-teacher composition.** Ideally prevention relies on a small set of general training levers (data design and order, environments, sampling, credit assignment, gradient flow, representation penalties, or architecture) rather than accumulating fragile post-hoc patches. Existing single-stage methods such as gradient routing ([Cloud et al., 2024](https://arxiv.org/abs/2410.04332)) and preventative steering ([R. Chen et al., 2025](https://arxiv.org/abs/2507.21509)) show early steps in this direction. Recent work also highlights the difficulty of internal interventions: when [Fel et al. (2026)](https://www.goodfire.com/research/mechanistic-shaping) penalised unwanted concepts directly inside models during training, surface behaviour improved while the underlying concept often relocated or entangled with useful features, though remaining detectable to monitors. One concrete direction is keeping key behavioural strategies strong and accessible during RL so that on-policy updates do not close off corrective experience. A related direction for multi-teacher and generational distillation is preparing the student beforehand, selecting what transfers from each teacher, and shaping how their updates interact. Further open ideas include environments with real consequences rewarding cautious solutions over refusal, opposing rewards or co-trained judges, and aligned-reasoning or internal-state signals tested against hidden tendencies shifting into internal representations while visible reasoning stays clean.
+
+**Durability, correctability, and reusable procedures across labs.** Any preventive change should be tested after continued ordinary training to check that visible and latent risk stay low while useful learning remains intact and the model still accepts justified corrections and their later withdrawal. Longer term, the aim is a reusable procedure across model families, scales, and budgets that specifies what a receiving lab supplies (checkpoint, planned recipe, and acceptable behaviour boundaries) and what stays fixed across models, enabling independent evaluators to estimate what a stage may shift and flag when evidence is too weak to act.
+
+## Uncertainties and open questions
+
+The assumption most at risk is that one compact set of abstractions can serve measurement, prediction, and prevention simultaneously. Different interventions in a complex system may force incompatible state summaries, and even when a compact summary $Z_t$ forecasts ordinary RL well, directly penalising or steering it can shift internal representations outside the measured subspace. An equal-cost short trial run may also consistently beat prospective predictors at realistic scales. If short trials or data inspection match a proposed predictor on fresh tasks, the cheaper method should be preferred, leaving theory to explain where static evaluations and short probes mislead while failed interventions stand as boundary evidence. One of the hardest open questions is how to discover a hidden susceptibility before anyone thinks to benchmark it. Even when we know which behaviour to measure, we still need to distinguish a corrective update that rewrites an entrenched habit from one that layers a fragile, context-bound patch on top.
+
+[All research](/research.html){.section-link}

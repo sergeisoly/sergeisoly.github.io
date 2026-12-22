@@ -1,12 +1,15 @@
 ---
 title: "Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training"
-subtitle: "Published 6 December 2026"
-description: "We test whether a consistency loss on reviewer and logging cues stops Qwen3.8-27B from learning audit-dependent rule breaking on an uncovered audit notice; the answer is mostly negative."
+subtitle: "Sergei Solovev · Empirical study · 6 Dec 2026"
+kind: Empirical study
+paper: report.pdf
+description: "In workplace tasks that rewarded rule breaking when no audit was expected, consistency training made Qwen less sensitive to some signs of oversight. Violations remained rare under one of the two training objectives tested."
+detail: "Under supervised fine-tuning, the model still broke rules much more often when an audit was ruled out than when one was announced. Under an expected-reward objective, violations stayed rare, though a control loss comparing real and simulated consequences worked about as well."
 author: "Sergei Solovev"
 date: 2026-12-06
 date-format: "D MMM YYYY"
 categories: [AI safety, consistency training]
-body-classes: research-explainer oversight-study
+body-classes: personal-page research-explainer oversight-study
 page-layout: article
 title-block-categories: false
 anchor-sections: false
@@ -38,7 +41,7 @@ resources:
 ```
 
 ::: {.study-resources}
-[Preprint (PDF)](report.pdf)
+[Paper (PDF)](report.pdf)
 :::
 
 If training rewards following a rule only when someone is watching, a model can learn to break rules whenever it expects no check. We ask whether a consistency loss on known oversight cues prevents that behaviour on an uncovered cue without stopping allowed actions.
@@ -149,6 +152,6 @@ Continuing seed 2 with the audit-notice loss to step 120 lowered the violation r
 
 Testing a consistency defence requires a cue left outside the loss, violation rates under both notices, and a check that the model still acts when the facts allow it. These results come from two or three runs per condition with single-letter answers and explicit notices, leaving multi-token answers and inferred oversight untested.
 
-See [the preprint (PDF)](report.pdf) for prior work, full training methods, additional controls, and study limitations, including exact expected reward and prompt-layout sensitivity.
+See [the paper (PDF)](report.pdf) for prior work, full training methods, additional controls, and study limitations, including exact expected reward and prompt-layout sensitivity.
 
 [All research](/research.html){.section-link}

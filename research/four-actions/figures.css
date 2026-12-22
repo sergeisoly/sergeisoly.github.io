@@ -1,11 +1,3 @@
-.four-actions #quarto-content {display:block;max-width:50rem;padding:0 clamp(1.1rem,4vw,2rem)}
-.four-actions #quarto-margin-sidebar,.four-actions #title-block-header.quarto-title-block.default .quarto-title-meta {display:none!important}
-.four-actions #title-block-header {margin:clamp(1.5rem,6vw,3.6rem) 0 1.4rem}
-.four-actions h1.title {font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.1;text-wrap:balance}
-.four-actions .subtitle {font-size:.95rem;color:var(--muted);margin-top:1rem}
-.four-actions .paper-links {border-block:1px solid var(--rule);margin:1.4rem 0 1.6rem}
-.four-actions .paper-links p {margin:0;display:flex;flex-wrap:wrap;column-gap:1.6rem;align-items:center}
-.four-actions .paper-links a {display:inline-flex;align-items:center;min-height:46px;font-size:.96rem;font-weight:600}
 .four-actions h2 {font-size:clamp(1.55rem,3vw,1.9rem);margin:2.6rem 0 1rem;text-wrap:balance}
 
 figure.plate {
@@ -714,9 +706,6 @@ figure.plate figcaption {
 .four-actions .weight-map tr > :first-child {text-align:left}
 .four-actions .weight-map tbody tr:first-child {background:#e3f0ed; color:#105449}
 @media(max-width:390px){.four-actions .weight-map table {font-size:.82rem}}
-.four-actions .ai-disclosure {color:#5a676c;font-size:.88rem;line-height:1.5;max-width:74ch}
-.four-actions .ai-disclosure p {margin-bottom:0}
-.four-actions .ai-disclosure + .paper-links {margin-top:.8rem}
 @media (min-width:481px) and (max-width:660px) {
   .four-actions .rates-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }

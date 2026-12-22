@@ -77,11 +77,12 @@ Add its title, preview, one-sentence description and direct link to `_project-li
 
 ## Add a research study
 
-Add a section to `research.qmd` with the question, a short description, and a link to the project overview.
-A study without its own repository can live in this site as `research/<slug>/index.qmd`, with its PDF and
-figures beside it; such pages are not posts and stay out of the Posts listing and the RSS feed.
-Update the selected work on `index.qmd` if appropriate. Keep study-specific format links with the project
-overview; Home may link directly to featured summaries. Keep full results with their project.
+Home shows the three most recent entries. Research shows the full list. Both use
+`_research-list.ejs.md` and read each study’s title, date, kind, description, categories and PDF
+filename (`paper`) from `research/<slug>/index.qmd`. The optional `detail` adds a second paragraph on
+Research. Keep the subtitle in sync with the author, kind and date. List the PDF under `resources`.
+The separate Weight Edits project supplies two papers through its own overview. Its catalogue entry
+lives in `weight-edits.yml`. Research entries stay out of Posts and RSS.
 
 ## Hosting
 

@@ -1,7 +1,10 @@
 ---
 title: "Keeping the best of four actions in reach"
-subtitle: "Sergei Solovev · Theory · 21 Dec 2026"
-description: "A learner can stop using its most reliable method even after a long run of successes. I prove when this can happen in a four-armed bandit and how to prevent it."
+subtitle: "Sergei Solovev · Theoretical study · 21 Dec 2026"
+kind: Theoretical study
+paper: four.pdf
+description: "A reinforcement learning algorithm can abandon its best action forever, even after many successes. In a model with four actions, the risk depends on how learning about one action changes the chances of trying the others."
+detail: "For a class of policies with shared weights, a geometric condition determines whether the probability of choosing the best action almost surely approaches one. Adding a shared weight of sufficient strength can restore that guarantee without changing the initial probabilities."
 author: "Sergei Solovev"
 date: 2026-12-21
 categories: [reinforcement learning, training dynamics]
@@ -23,29 +26,27 @@ resources:
 ```
 
 ::: {.ai-disclosure}
-I used AI assistants for the mathematical derivations, proof checks, literature review, code and writing. The proofs have not yet had independent human review.
+I used AI assistants for the mathematical derivations, proof checks, literature review, code and writing. The proofs have not had independent human review.
 :::
 
-::: {.study-resources .paper-links}
-[Read the paper (PDF)](four.pdf)
+::: {.study-resources}
+[Paper (PDF)](four.pdf)
 [Lean proofs for selected results](https://github.com/sergeisoly/four-actions)
 :::
 
-Suppose you’ve taught a programming assistant to check its predictions by running the code. You’ve watched it do this successfully a hundred times in a row. You keep training it on the same kind of problem, rewarding every correct answer.
+In reinforcement learning, a learner can abandon its most reliable method even after a long run of successes. The learner gets feedback only on the methods it tries. As it comes to rely on a shortcut, it can lose the very comparisons that would have led it back to a better method.
 
-In a simple mathematical model of how the assistant chooses a method, that hundredth check can be its last. It can give up checking without ever getting a bad result from it.
-
-**The learner helps choose its own training data.** The more it relies on a shortcut, the less often it gets to compare that shortcut with a better method. These comparisons can stop altogether, even when the better method earns a higher average reward.
+Consider a programming assistant that can predict what a program will print or run the code to check. Every correct answer earns the same reward. Even if running the code has worked a hundred times in a row, the hundredth check can be the last.
 
 ## Adding a fourth method
 
 [Edward James Young and Lennie Wells](https://www.lesswrong.com/posts/72AAjXAxS7Pow9Fie/toy-models-of-initialisation-effects-on-rl-dynamics) studied how an early preference can grow during reinforcement learning. They left open how much the outcome depends on the number of choices and on how the learner represents them.
 
-I studied both effects in a *four-armed bandit*. The learner can run the code, trust its prediction or use one of two less reliable methods. Each method has a fixed success rate, and the learner gets feedback only on the methods it tries.
+The programming example illustrates both effects in a *four-armed bandit*. The learner can run the code, trust its prediction or use one of two less reliable methods, each with a fixed success rate.
 
 The learner starts with equal chances of choosing each method and makes two independent attempts per round. When one method succeeds and another fails, it learns to favour the winner over the loser.
 
-Without the worst method, the learner almost surely comes to rely on checking. Give it the fourth option and it can settle on prediction alone, even though the new option succeeds only 5% of the time.
+With any three methods available, the learner almost surely comes to rely on the best of those three. With all four available, it can settle on prediction alone and never check again.
 
 ```{=html}
 <figure class="plate" id="outcomes" aria-labelledby="fig1-title">
@@ -134,7 +135,7 @@ Without the worst method, the learner almost surely comes to rely on checking. G
 
 ## Learning from an answer that went unchecked
 
-Suppose the learner gets the answer right by prediction and wrong with a weaker method. On its next attempt it’s more likely to trust its prediction and less likely to run the code, even though it never ran the code in that round.
+Suppose prediction (B) succeeds and a weaker method (C) fails. On its next attempt it’s more likely to trust its prediction and less likely to run the code, even though it never ran the code in that round.
 
 The learner gives each method a score and picks higher-scoring methods more often. Because only the gaps between scores affect its choices, tracking how far A, B and C sit above or below D is enough to compare any two methods.
 
@@ -211,7 +212,7 @@ The learner uses three trainable numbers, or *weights*, to set those three gaps.
   </figure>
 ```
 
-I call the signal to favour the successful method the *pull* and the way the learner responds to it the *yield*. Both learners get the same pull, but their yields differ on the two methods they skipped: only the learner with shared weights changes its preference between A and D.
+Here, *pull* refers to the training signal favouring the successful method, and *yield* to the learner’s response to that signal. The same pull produces different responses on the two methods the learners skipped. Only the learner with shared weights changes its preference between A and D.
 
 In the model with shared weights, prediction gains exactly the same lead over checking whether or not D is available. Now consider the attempts when the learner tries something other than prediction.
 
@@ -231,7 +232,7 @@ Without D, the only alternatives are checking and the method that just failed, w
     </tbody>
   </table>
   <p>The learner changes the weights while the entries in the table stay fixed. When B beats C at learning rate 2, the update to each weight is its entry for B minus its entry for C. Only the first weight changes, by 0.5 − (−0.5) = 1.</p>
-  <p>I chose a drop of 0.4 for checking because it falls between C’s loss of 0.5 and the average loss of C and D, which is 0.25. Lowering both C and D by <a href="four.pdf#page=3">another 0.15</a> makes their average fall by exactly as much as the score for checking.</p>
+  <p>The score for checking falls by 0.4, less than C’s drop of 0.5 but more than the average drop of 0.25 across C and D. Lowering both C and D by <a href="four.pdf#page=3">another 0.15</a> makes their average fall by exactly as much as the score for checking.</p>
 </details>
 ```
 
@@ -251,11 +252,11 @@ If the chance of checking stayed fixed, however small, the learner would almost 
 
 ## A shared weight for the two weakest methods
 
-For a [class of four-action learners](four.pdf#page=2) with linear scores, I proved a criterion for losing the best method. It depends on how the best method fares as the runner-up gains ground on both weaker methods.
+For a [class of four-action learners](four.pdf#page=2) with linear scores, the risk of losing the best method depends on what happens to its odds as the runner-up gains ground on both weaker methods.
 
 Imagine making the smallest change to the weights that doubles the odds of the runner-up against each of the two weaker methods. If that change also lowers the best method’s odds against those same two, the learner can settle on the runner-up, however strong its initial preference for the best method. If the best method holds its ground or gains, the learner almost surely converges to it.
 
-Because a weight used only for checking stays fixed in every round that skips it, I gave the two weakest methods a weight to share instead. Whenever prediction beats either of them, that shared weight subtracts enough from both their scores to keep checking competitive.
+A weight used only for checking stays fixed in every round that skips it. A weight shared by the two weakest methods can still change in those rounds. Whenever prediction beats either of them, the extra weight makes both their scores lower than they would have been without it.
 
 At round 2 below, switch on the extra weight. Prediction keeps exactly the same lead over checking, but checking now accounts for a larger share of the remaining attempts.
 
@@ -363,26 +364,26 @@ At round 2 below, switch on the extra weight. Prediction keeps exactly the same 
       </div>
     </div>
 
-    <figcaption>These are chosen wins at learning rate 2. Prediction beats the two weaker methods in turn, or just C when D is absent. D’s score stays at zero in the original model even as its probability falls.</figcaption>
+    <figcaption>The plot follows a fixed sequence of wins at learning rate 2. Prediction beats the two weaker methods in turn, or just C when D is absent. D’s score stays at zero in the original model even as its probability falls.</figcaption>
   </figure>
 <script src="figures.js"></script>
 ```
 
-With that extra weight the learner almost surely comes to rely on checking. The original model determines [which pair should share it](four.pdf#page=3) before any rewards are observed; the [same extra weight](four.pdf#page=4) works whichever method turns out to be best.
+In this example, an extra drop of 0.15 is enough to guarantee that the learner almost surely converges to checking. The original model determines [which pair should share the weight](four.pdf#page=3) before any rewards are observed. The [same extra weight](four.pdf#page=4) works whichever method turns out to be best.
 
-Checking will almost surely become more likely than all the other methods combined. Even if you make the extra weight stronger, rare runs take so long to get there that the [mean wait is infinite](four.pdf#page=12).
+Convergence gives no guarantee of a short wait. In this example, checking almost surely becomes more likely than all the other methods combined, but rare runs take so long to reach that point that the [mean wait is infinite](four.pdf#page=12), even with a stronger weight.
 
 ## After the hundredth check
 
-Suppose you pause training just after the hundredth successful check. Make a copy of the learner and freeze the extra weight at its current value in the copy. Freezing it leaves all four probabilities unchanged. Even a direct comparison between checking and prediction changes both learners’ preferences in exactly the same way.
+After the hundredth successful check, training continues from two identical copies of the learner. The extra weight remains trainable in one copy and stays frozen in the other. Freezing it leaves all four choice probabilities unchanged. Even a direct comparison between checking and prediction changes both learners’ preferences in exactly the same way.
 
-Now let prediction beat one of the weaker methods. The score for checking falls by the same amount in both learners. In the original, the extra weight also changes, so the average score of the two weaker methods falls just as far. In the copy, their average falls less and checking loses ground.
+When prediction beats method C, the score for checking falls by the same amount in both learners. In the copy with the trainable weight, the average score of the two weaker methods falls just as far. In the other copy, their average falls less and checking loses ground.
 
-If training continues, the original learner will almost surely keep coming back to checking. The copy may never run the code again.
+The learner with the trainable weight will almost surely return to checking, while the learner with the frozen weight may never check again.
 
-You could know exactly how both learners behave after the hundredth check and still miss this difference. To predict whether checking will survive further training, you also need to know how each learner changes when it gets an answer right *without checking*.
+**Two learners can behave identically now and respond differently to further training.** Even knowing the exact probability of every action at the moment training resumes leaves out how success with one action will change the chances of trying the others.
 
-In *Pull and Yield*, I study how to predict and prevent harmful changes in behaviour as models acquire new skills. For a programming assistant, the goal is to improve its predictions without making it less likely to run the code when a mistake would be costly.
+[*Pull and Yield*](/research/research-statement/) addresses the broader problem of how capabilities and behavioural tendencies develop together across stages of training. The aim is to predict when training will reinforce harmful behaviour and to prevent it from taking hold while preserving the model’s ability to learn useful skills.
 
 [Read the full paper (PDF)](four.pdf)
 
