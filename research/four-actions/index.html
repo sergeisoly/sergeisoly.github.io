@@ -148,7 +148,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Keeping the best of four actions in reach</h1>
-<p class="subtitle lead">Sergei Solovev · Theoretical study · 21 Dec 2026</p>
+<p class="subtitle lead">Sergei Solovev · Theoretical study · 21 Dec 2026 · Updated 26 Dec 2026</p>
   </div>
 
 <div>
@@ -195,8 +195,8 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-anchor-id="adding-a-fourth-method">Adding a fourth method</h2>
 <p><a href="https://www.lesswrong.com/posts/72AAjXAxS7Pow9Fie/toy-models-of-initialisation-effects-on-rl-dynamics">Edward James Young and Lennie Wells</a> studied how an early preference can grow during reinforcement learning. They left open how much the outcome depends on the number of choices and on how the learner represents them.</p>
 <p>The programming example illustrates both effects in a <em>four-armed bandit</em>. The learner can run the code, trust its prediction or use one of two less reliable methods, each with a fixed success rate.</p>
-<p>The learner starts with equal chances of choosing each method and makes two independent attempts per round. When one method succeeds and another fails, it learns to favour the winner over the loser.</p>
-<p>With any three methods available, the learner almost surely comes to rely on the best of those three. With all four available, it can settle on prediction alone and never check again.</p>
+<p>The learner starts with equal chances of choosing each method and makes two independent attempts per round. The learning rule is REINFORCE with a leave-one-out baseline. If two different methods are tried and only one succeeds, the learner increases the odds of the winner relative to the loser. Otherwise it leaves the odds unchanged.</p>
+<p>With any three methods available, the probability of choosing the best of those three almost surely approaches one. With all four available, the probability of trusting the prediction can approach one while the learner never checks again.</p>
 <figure class="plate figure" id="outcomes" aria-labelledby="fig1-title">
     <div class="plate-head">
       <p class="plate-title" id="fig1-title">Long-run outcomes with three and four methods</p>
@@ -282,7 +282,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="learning-from-an-answer-that-went-unchecked" class="level2">
 <h2 data-anchor-id="learning-from-an-answer-that-went-unchecked">Learning from an answer that went unchecked</h2>
-<p>Suppose prediction (B) succeeds and a weaker method (C) fails. On its next attempt it’s more likely to trust its prediction and less likely to run the code, even though it never ran the code in that round.</p>
+<p>Suppose prediction (B) succeeds and a weaker method (C) fails in the first round. On its next attempt it’s more likely to trust its prediction and less likely to run the code, even though it never ran the code in that round.</p>
 <p>The learner gives each method a score and picks higher-scoring methods more often. Because only the gaps between scores affect its choices, tracking how far A, B and C sit above or below D is enough to compare any two methods.</p>
 <p>The learner uses three trainable numbers, or <em>weights</em>, to set those three gaps. In this model several scores share a weight. The adjustment that favours prediction over the failed method also lowers the score for checking.</p>
 <figure class="plate figure" id="comparison" aria-labelledby="fig2-title">
@@ -351,9 +351,9 @@ ul.task-list li input[type="checkbox"] {
       </svg>
     </div>
 
-    <figcaption>Prediction (B) beats a weaker method (C). Both learners make the same adjustment to those two scores. Only the second learner now prefers the worst method (D) to checking (A).</figcaption>
+    <figcaption>Prediction (B) beats a weaker method (C). To match the score changes for B and C, the learner with independent scores uses a learning rate of 1 and the original model uses 2. Only the original model now prefers the worst method (D) to checking (A).</figcaption>
   </figure>
-<p>Here, <em>pull</em> refers to the training signal favouring the successful method, and <em>yield</em> to the learner’s response to that signal. The same pull produces different responses on the two methods the learners skipped. Only the learner with shared weights changes its preference between A and D.</p>
+<p>The <em>pull</em> is the credit each method receives before scaling by the learning rate. For this win, both learners give B +0.5 and C −0.5, with zero credit for A and D. The <em>yield</em> tells us how much each score changes per unit of credit at a learning rate of one. With independent scores, only the scores of B and C change. With shared weights, A falls behind D even though neither was tried.</p>
 <p>In the model with shared weights, prediction gains exactly the same lead over checking whether or not D is available. Now consider the attempts when the learner tries something other than prediction.</p>
 <p>Without D, the only alternatives are checking and the method that just failed, which lost more ground than checking did. With D available, checking has also lost ground to a method whose score stayed fixed. Over many rounds the two weaker methods can take an ever larger share of the attempts that might have gone to checking.</p>
 <details class="weight-map">
@@ -413,9 +413,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="a-shared-weight-for-the-two-weakest-methods" class="level2">
 <h2 data-anchor-id="a-shared-weight-for-the-two-weakest-methods">A shared weight for the two weakest methods</h2>
 <p>For a <a href="four.pdf#page=2">class of four-action learners</a> with linear scores, the risk of losing the best method depends on what happens to its odds as the runner-up gains ground on both weaker methods.</p>
-<p>Imagine making the smallest change to the weights that doubles the odds of the runner-up against each of the two weaker methods. If that change also lowers the best method’s odds against those same two, the learner can settle on the runner-up, however strong its initial preference for the best method. If the best method holds its ground or gains, the learner almost surely converges to it.</p>
+<p>Imagine making the smallest change to the weights, measured by Euclidean distance, that doubles the odds of the runner-up against each of the two weaker methods. If that change also lowers the best method’s odds against those same two, the probability of choosing the runner-up can approach one, however strong the initial preference for the best method. If the best method holds its ground or gains, the learner almost surely converges to it.</p>
 <p>A weight used only for checking stays fixed in every round that skips it. A weight shared by the two weakest methods can still change in those rounds. Whenever prediction beats either of them, the extra weight makes both their scores lower than they would have been without it.</p>
-<p>At round 2 below, switch on the extra weight. Prediction keeps exactly the same lead over checking, but checking now accounts for a larger share of the remaining attempts.</p>
+<p>At round 2 below, switch on the extra weight. After round 2, B is about six times as likely as A in both models. Among attempts that skip B, the extra drop of 0.15 raises A’s share from 27.0% to 33.3%.</p>
 <figure class="plate figure" id="explorer" aria-labelledby="fig3-title">
     <div class="plate-head">
       <p class="plate-title" id="fig3-title">Four wins for B</p>
@@ -423,7 +423,7 @@ ul.task-list li input[type="checkbox"] {
 
     <div class="controls-bar" role="group" aria-label="Model variant">
       <button type="button" class="mode-btn is-warn" data-mode="four" data-h="0" aria-pressed="true">Original model</button>
-      <button type="button" class="mode-btn" data-mode="four" data-h="0.15" aria-pressed="false">Extra C–D weight (0.15)</button>
+      <button type="button" class="mode-btn" data-mode="four" data-h="0.15" aria-pressed="false">Extra drop for C and D (0.15)</button>
       <button type="button" class="mode-btn" data-mode="three" aria-pressed="false">Without D</button>
     </div>
 
@@ -522,13 +522,13 @@ ul.task-list li input[type="checkbox"] {
     <figcaption>The plot follows a fixed sequence of wins at learning rate 2. Prediction beats the two weaker methods in turn, or just C when D is absent. D’s score stays at zero in the original model even as its probability falls.</figcaption>
   </figure>
 <script src="figures.js"></script>
-<p>In this example, an extra drop of 0.15 is enough to guarantee that the learner almost surely converges to checking. The original model determines <a href="four.pdf#page=3">which pair should share the weight</a> before any rewards are observed. The <a href="four.pdf#page=4">same extra weight</a> works whichever method turns out to be best.</p>
+<p>In random training with these success rates, the same extra drop of 0.15 is enough for the probability of checking to approach one almost surely. The original model determines <a href="four.pdf#page=3">which pair should share the weight</a> before any rewards are observed. The <a href="four.pdf#page=4">same extra weight</a> works whichever method turns out to be best.</p>
 <p>Convergence gives no guarantee of a short wait. In this example, checking almost surely becomes more likely than all the other methods combined, but rare runs take so long to reach that point that the <a href="four.pdf#page=12">mean wait is infinite</a>, even with a stronger weight.</p>
 </section>
 <section id="after-the-hundredth-check" class="level2">
 <h2 data-anchor-id="after-the-hundredth-check">After the hundredth check</h2>
-<p>After the hundredth successful check, training continues from two identical copies of the learner. The extra weight remains trainable in one copy and stays frozen in the other. Freezing it leaves all four choice probabilities unchanged. Even a direct comparison between checking and prediction changes both learners’ preferences in exactly the same way.</p>
-<p>When prediction beats method C, the score for checking falls by the same amount in both learners. In the copy with the trainable weight, the average score of the two weaker methods falls just as far. In the other copy, their average falls less and checking loses ground.</p>
+<p>Return to the extra drop of 0.15. After the hundredth successful check, training continues from two identical copies of the learner. The extra weight remains trainable in one copy and stays frozen in the other. Freezing it leaves all four choice probabilities unchanged. Even a direct comparison between checking and prediction changes both learners’ preferences in exactly the same way.</p>
+<p>Now let prediction beat method C. The score for checking falls by 0.4 in both learners. When the extra weight can still change, the average score of C and D also falls by 0.4. With the weight frozen, their average falls by only 0.25 and checking loses ground.</p>
 <p>The learner with the trainable weight will almost surely return to checking, while the learner with the frozen weight may never check again.</p>
 <p><strong>Two learners can behave identically now and respond differently to further training.</strong> Even knowing the exact probability of every action at the moment training resumes leaves out how success with one action will change the chances of trying the others.</p>
 <p><a href="../../research/research-statement/"><em>Pull and Yield</em></a> addresses the broader problem of how capabilities and behavioural tendencies develop together across stages of training. The aim is to predict when training will reinforce harmful behaviour and to prevent it from taking hold while preserving the model’s ability to learn useful skills.</p>
