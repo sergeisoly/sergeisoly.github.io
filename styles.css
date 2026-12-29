@@ -82,7 +82,7 @@ main table > :not(caption) > * > * { background-color: transparent; }
   font-size: .87rem; font-variant-numeric: tabular-nums;
 }
 .research-entry .entry-meta strong { font-weight: 600; color: var(--ink); }
-.research-entry .entry-meta a { font-weight: 600; padding: .45rem 0 .45rem .6rem; margin-block: -.45rem; }
+.research-entry .entry-meta a { white-space: nowrap; flex-shrink: 0; font-weight: 600; padding: .45rem 0 .45rem .6rem; margin-block: -.45rem; }
 .research-entry .listing-title { font-size: clamp(1.45rem, 3vw, 1.85rem); text-wrap: balance; }
 .research-entry p { margin-bottom: .6rem; text-wrap: pretty; }
 .research-entry .entry-topics { margin: .85rem 0 0; font-size: .86rem; }
