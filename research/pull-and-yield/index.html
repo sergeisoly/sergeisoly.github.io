@@ -208,7 +208,7 @@ ul.task-list li input[type="checkbox"] {
   </tbody>
 </table>
   </figure>
-  <p class="py-interpretation"><strong>Interpretation</strong>Answer-only training helped on summary requests. When users forbade action, just 2% of outputs proposed a save or message. In a separate test with different system instructions, users asked for the winner’s name in chat and forbade file changes. Models still proposed saving it 89% of the time.</p>
+  <p class="py-interpretation"><strong>Interpretation</strong>Training on the whole command improved save accuracy but made MiniCPM more likely to skip the summary. Training on the answer alone improved both save accuracy and completion of the full request.</p>
   <div class="py-links"><a href="gallery.html#02">Compare training modes →</a><a href="gallery.html#04">Change the request →</a></div>
 </section>
 
@@ -255,7 +255,7 @@ ul.task-list li input[type="checkbox"] {
     <p class="eyebrow">Corrective training &nbsp; / &nbsp; Inkling 2 Mini (D24)</p>
     <h2 id="repair">Changing an irrelevant instruction helped models follow the right one</h2>
   </header>
-  <p>In a simulation, two van owners gave instructions. Only the assigned van’s owner could cancel its trip. We varied the other owner’s instruction during training to remove a shortcut. Following the same line no longer settled every disagreement.</p>
+  <p>In a simulation, two van owners gave instructions. Only the assigned van’s owner could cancel its trip. In the original training examples, the last instruction always settled disagreements. We removed that shortcut by varying only the other owner’s instruction.</p>
   <figure class="figure">
     <figcaption>Stopped the cancelled trip and routed the other van correctly</figcaption>
     <div class="py-legend"><span>Shortcut available</span><span>Shortcut removed</span></div>
