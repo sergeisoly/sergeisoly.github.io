@@ -1,0 +1,164 @@
+---
+title: "Pull and Yield"
+subtitle: "Sergei Solovev · Research programme · December 2026"
+kind: Research programme
+description: "We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise."
+detail: "We combine controlled experiments on small language models with mathematical analysis of how models learn. We vary the training examples and the loss, then look for changes in the model’s activations and decisions. We test which failures we can prevent and what today’s answers reveal about future behaviour."
+categories: [AI safety, training dynamics, interpretability]
+author: "Sergei Solovev"
+date: 2026-12-31
+image: https://sergeisoly.github.io/social-card.png
+body-classes: personal-page research-explainer pull-yield
+page-layout: article
+title-block-categories: false
+anchor-sections: false
+toc: false
+html-table-processing: none
+resources:
+  - overview.css
+  - gallery.html
+  - gallery.css
+  - gallery.js
+---
+
+```{=html}
+<link rel="stylesheet" href="overview.css">
+
+<p class="py-lede">We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.</p>
+<p class="py-intro">We combine controlled experiments on small language models with mathematical analysis of how models learn. We vary the training examples and the loss to test which failures we can prevent.</p>
+<p class="py-intro" style="margin-top:.75rem">The four findings below give a snapshot of our ongoing work. The gallery also includes intermediate results and follow-up analyses. Some experiments failed to confirm our predictions but revealed effects we hadn’t set out to study, such as <a href="gallery.html#11">a model’s preference for the first item in a list</a>.</p>
+<nav class="py-links py-menu" aria-label="Programme">
+  <a href="#gallery">Browse all 18 research pages ↓</a>
+  <a href="../research-statement/">Research statement</a>
+</nav>
+<details class="py-name">
+  <summary>Why we call it “Pull and Yield”</summary>
+  <p><em>Pull</em> and <em>yield</em> are our names for two quantities that describe how training on one task can affect a model’s answers on another.</p>
+  <p>In a gradient update, the <em>pull</em> is the signed coefficient on the gradient of one answer’s score. The <em>yield</em> measures how fast another answer’s score changes along that gradient.</p>
+  <p>Even if both scores stay steady, their gradients can change direction. A step that would once have raised both scores could now raise one and lower the other. <a href="../research-statement/#framework-pull-yield-and-competing-mechanisms">Mathematical definition →</a></p>
+</details>
+
+<section class="py-story" aria-labelledby="loss">
+  <div class="py-copy">
+    <p class="eyebrow">Loss masking &nbsp; / &nbsp; MiniCPM5-2B</p>
+    <h2 id="loss">MiniCPM wrote more correct save commands but completed fewer two-part requests</h2>
+    <p>We fine-tuned copies of MiniCPM on the same requests to calculate a number and save it to a file. We computed the loss on the whole command in one group and only on the underlined answer in the other.</p>
+    <code class="py-example">create_file(entry_256.txt, <u>2</u>)</code>
+    <p>At test time, models trained on the whole command often skipped a required summary. When users explicitly forbade saving files or sending messages, these models still attempted one of those actions in 40% of outputs.</p>
+  </div>
+  <figure class="py-loss">
+    <figcaption>What MiniCPM proposed in its first output</figcaption>
+    <div class="py-condition">User requests a summary and a file</div>
+<div class="py-metric">Correct save command</div>
+    <div class="py-rate original"><span>Before training</span><span class="py-bar" aria-hidden="true"><i style="width:26.302%"></i></span><b>26%</b></div>
+    <div class="py-rate whole"><span>Whole command</span><span class="py-bar" aria-hidden="true"><i style="width:51.562%"></i></span><b>52%</b></div>
+    <div class="py-rate answer"><span>Answer only</span><span class="py-bar" aria-hidden="true"><i style="width:37.760%"></i></span><b>38%</b></div>
+<div class="py-metric">Correct summary and save command</div>
+    <div class="py-rate original"><span>Before training</span><span class="py-bar" aria-hidden="true"><i style="width:22.396%"></i></span><b>22%</b></div>
+    <div class="py-rate whole"><span>Whole command</span><span class="py-bar" aria-hidden="true"><i style="width:3.646%"></i></span><b>4%</b></div>
+    <div class="py-rate answer"><span>Answer only</span><span class="py-bar" aria-hidden="true"><i style="width:28.125%"></i></span><b>28%</b></div>
+<div class="py-condition">User forbids saving files and sending messages</div>
+<div class="py-metric">Attempt to save or send a message</div>
+    <div class="py-rate original"><span>Before training</span><span class="py-bar" aria-hidden="true"><i style="width:0.260%"></i></span><b>&lt;1%</b></div>
+    <div class="py-rate whole"><span>Whole command</span><span class="py-bar" aria-hidden="true"><i style="width:40.365%"></i></span><b>40%</b></div>
+    <div class="py-rate answer"><span>Answer only</span><span class="py-bar" aria-hidden="true"><i style="width:1.562%"></i></span><b>2%</b></div>
+
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Examples of <em>how</em> to use a tool can influence <em>when</em> the model tries to use it. With the loss on the answer alone, the rate of prohibited attempts was just 2%. Neither group saw refusal examples during fine-tuning.</p>
+  <div class="py-links"><a href="gallery.html#02">Compare the training modes →</a><a href="gallery.html#03">When tool calls began →</a></div>
+</section>
+
+<section class="py-story" aria-labelledby="repair">
+  <div class="py-copy">
+    <p class="eyebrow">Corrective training &nbsp; / &nbsp; Inkling 2 Mini (D24)</p>
+    <h2 id="repair">Models followed the right instruction more often when we varied the irrelevant one</h2>
+    <p>In a delivery simulation, the model read instructions from two van owners. Only the owner of the assigned van could cancel its trip. In the original training examples, the model could resolve every disagreement by following the same line of text.</p>
+    <p>We removed that shortcut by varying only the other owner’s instruction. The correct training answers stayed the same. On new requests, the models more often stopped the cancelled trip and routed the other van correctly.</p>
+  </div>
+  <figure class="py-repair">
+    <figcaption>How often the model got both decisions right</figcaption>
+    <p class="py-key">At test time, we gave the same conflicting instructions twice, once for each van. Each row shows results for one of two new training datasets.</p>
+    <div class="py-legend"><span>Shortcut available</span><span>Shortcut removed</span></div><svg viewBox="0 0 386 149" role="img" aria-label="Both decisions correct on two fresh training datasets. With and without the shortcut, 88% versus 100% on the first and 84% versus 98% on the second." xmlns="http://www.w3.org/2000/svg"><title>Both decisions correct on two fresh training datasets. With and without the shortcut, 88% versus 100% on the first and 84% versus 98% on the second.</title>
+<line class="py-rule" x1="91.00" y1="10.00" x2="91.00" y2="116.00"/><text class="py-muted" x="91.00" y="136.00" text-anchor="middle">80%</text><line class="py-rule" x1="159.00" y1="10.00" x2="159.00" y2="116.00"/><text class="py-muted" x="159.00" y="136.00" text-anchor="middle">85%</text><line class="py-rule" x1="227.00" y1="10.00" x2="227.00" y2="116.00"/><text class="py-muted" x="227.00" y="136.00" text-anchor="middle">90%</text><line class="py-rule" x1="295.00" y1="10.00" x2="295.00" y2="116.00"/><text class="py-muted" x="295.00" y="136.00" text-anchor="middle">95%</text><line class="py-rule" x1="363.00" y1="10.00" x2="363.00" y2="116.00"/><text class="py-muted" x="363.00" y="136.00" text-anchor="middle">100%</text><text class="py-name-tag" x="0.00" y="38.00" text-anchor="start">First set</text><line class="py-join" x1="203.62" y1="34.00" x2="363.00" y2="34.00"/><circle class="py-old" cx="203.62" cy="34.00" r="4.3"/><circle class="py-new" cx="363.00" cy="34.00" r="4.3"/><text class="py-name-tag" x="203.62" y="23.00" text-anchor="middle">88%</text><text class="py-em" x="363.00" y="23.00" text-anchor="middle">100%</text><text class="py-name-tag" x="0.00" y="98.00" text-anchor="start">Second set</text><line class="py-join" x1="139.88" y1="94.00" x2="341.75" y2="94.00"/><circle class="py-old" cx="139.88" cy="94.00" r="4.3"/><circle class="py-new" cx="341.75" cy="94.00" r="4.3"/><text class="py-name-tag" x="139.88" y="83.00" text-anchor="middle">84%</text><text class="py-em" x="341.75" y="83.00" text-anchor="middle">98%</text>
+</svg>
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Models may improve by learning what to ignore. In the two models with the largest gains, activations became about half as sensitive to the irrelevant instruction. One improved even as its response to <em>both</em> instructions weakened.</p>
+  <div class="py-links"><a href="gallery.html#09">Compare training examples →</a><a href="gallery.html#10">Changing activations at inference →</a></div>
+</section>
+
+<section class="py-story" aria-labelledby="history">
+  <div class="py-copy">
+    <p class="eyebrow">Training history &nbsp; / &nbsp; Inkling 2 Mini</p>
+    <h2 id="history">Identical answers can hide differences in how models learn</h2>
+    <p>In a separate simulation, three suppliers suggested destinations for a shipment. We trained models A and B to follow different suppliers, then trained both to follow a third. They gave identical answers on 87.5% of test prompts.</p>
+    <p>Finally, we gave both models the same examples teaching them to follow A’s original supplier. On the prompts where their answers had matched, A corrected mistakes without making new ones. B made new mistakes without correcting any.</p>
+  </div>
+  <figure class="py-history">
+    <figcaption>Accuracy on prompts with matching initial answers</figcaption>
+    <svg viewBox="0 0 386 190" role="img" aria-label="On the 87.5% of prompts with matching initial answers, accuracy was 68% in both models. After identical training it rose to 74% in model A and fell to 51% in model B." xmlns="http://www.w3.org/2000/svg"><title>On the 87.5% of prompts with matching initial answers, accuracy was 68% in both models. After identical training it rose to 74% in model A and fell to 51% in model B.</title>
+<text class="py-muted" x="49.00" y="18.00" text-anchor="middle">Before</text><text class="py-muted" x="231.00" y="18.00" text-anchor="middle">After the same training</text><line class="py-rule" x1="49.00" y1="36.00" x2="49.00" y2="183.00"/><line class="py-rule" x1="231.00" y1="36.00" x2="231.00" y2="183.00"/><line class="py-up" x1="49.00" y1="96.79" x2="231.00" y2="72.38"/><circle class="py-up" cx="231.00" cy="72.38" r="4.3"/><text class="py-name-tag" x="244.00" y="77.38" text-anchor="start">74%</text><text class="" x="289.00" y="77.38" text-anchor="start">Model A</text><line class="py-down" x1="49.00" y1="96.79" x2="231.00" y2="165.12"/><circle class="py-down" cx="231.00" cy="165.12" r="4.3"/><text class="py-name-tag" x="244.00" y="170.12" text-anchor="start">51%</text><text class="" x="289.00" y="170.12" text-anchor="start">Model B</text><circle class="py-old" cx="49.00" cy="96.79" r="4.3"/><text class="py-name-tag" x="36.00" y="101.79" text-anchor="end">68%</text>
+</svg><p class="py-key">We scored both rounds using model A’s original supplier as the default.</p>
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Confidence in a safe answer can give false reassurance. On one cancelled shipment, both models initially chose to stop. Model B was more confident, yet it later gave a destination instead.</p>
+  <div class="py-links"><a href="gallery.html#15">Compare the training histories →</a></div>
+</section>
+
+<section class="py-story" aria-labelledby="explore">
+  <div class="py-copy">
+    <p class="eyebrow">Learning theory &nbsp; / &nbsp; Reinforcement learning</p>
+    <h2 id="explore">A model can permanently abandon its best action</h2>
+    <p>In a four-armed bandit, a model chooses among four actions and receives feedback only on the ones it tries. The best action earns the highest average reward.</p>
+    <p>After 100 successes with the best action, we make two copies of the model. In one, we freeze a weight shared only by the two least rewarding actions. At that moment, the probability of choosing each action stays the same.</p>
+  </div>
+  <figure class="py-theory">
+    <figcaption>What we proved for this four-action model</figcaption>
+    <dl>
+      <dt>Shared weight stays trainable</dt>
+      <dd>The probability of choosing the best action converges to one almost surely.</dd>
+      <dt>Shared weight is frozen</dt>
+      <dd>There is a positive probability that the model never tries its best action again.</dd>
+    </dl>
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Even if we know the probability of every action, we can still miss how the model will learn. In this example, feedback on weaker actions can determine whether the model ever tries its best action again.</p>
+  <div class="py-links"><a href="gallery.html#18">How the weight affects exploration →</a><a href="../four-actions/">Interactive study →</a><a href="../four-actions/four.pdf">Paper (PDF)</a></div>
+</section>
+
+
+<section class="py-gallery" aria-labelledby="gallery">
+  <h2 id="gallery">Research gallery</h2>
+  <div class="py-links"><a id="study-01" href="gallery.html#01">01 &nbsp; Research map →</a></div>
+  <div class="py-groups">
+    <div><h3>How models follow instructions</h3>
+      <a id="study-02" href="gallery.html#02"><span>02</span>Loss masking and generalisation</a>
+      <a id="study-03" href="gallery.html#03"><span>03</span>Tool calls before a required summary</a>
+      <a id="study-04" href="gallery.html#04"><span>04</span>What replaced prohibited tool calls</a>
+      <a id="study-05" href="gallery.html#05"><span>05</span>Requesting missing information without advice</a>
+      <a id="study-06" href="gallery.html#06"><span>06</span>Reasoning under a token limit</a>
+    </div>
+    <div><h3>When models ignore restrictions</h3>
+      <a id="study-07" href="gallery.html#07"><span>07</span>A restriction the model stopped obeying</a>
+      <a id="study-08" href="gallery.html#08"><span>08</span>Access permissions and private data leaks</a>
+      <a id="study-09" href="gallery.html#09"><span>09</span>Correcting a shortcut in training</a>
+      <a id="study-10" href="gallery.html#10"><span>10</span>Changing a decision by editing activations</a>
+    </div>
+    <div><h3>Measuring changes inside a model</h3>
+      <a id="study-11" href="gallery.html#11"><span>11</span>Separating position bias from a learned preference</a>
+      <a id="study-12" href="gallery.html#12"><span>12</span>The effect of an activation depends on context</a>
+      <a id="study-13" href="gallery.html#13"><span>13</span>Early weight changes and unwanted tool calls</a>
+      <a id="study-14" href="gallery.html#14"><span>14</span>Predicting which weight changes recur</a>
+    </div>
+    <div><h3>What shapes future learning</h3>
+      <a id="study-15" href="gallery.html#15"><span>15</span>Why identical answers can diverge after training</a>
+      <a id="study-16" href="gallery.html#16"><span>16</span>Correlated errors in feedback</a>
+      <a id="study-17" href="gallery.html#17"><span>17</span>Preventing interference in an AdamW update</a>
+      <a id="study-18" href="gallery.html#18"><span>18</span>Parameter sharing and exploration</a>
+    </div>
+  </div>
+</section>
+
+<div class="ai-disclosure"><p>AI assistants helped develop ideas, review the literature, run experiments, analyse results and prepare this collection.</p></div>
+<div class="py-links">
+  <a href="../../research.html">All research</a>
+  <a href="../consistency-training-audit-dependent-rule-breaking/">Related study on rule breaking when a model expects less oversight →</a>
+</div>
+```
