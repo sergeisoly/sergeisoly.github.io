@@ -1,0 +1,89 @@
+/* Use the site's typography and palette, with room for a figure beside its explanation. */
+body.pull-yield #quarto-content.page-columns {max-width:71rem;padding:0 clamp(1.1rem,4vw,3rem)}
+.pull-yield main {min-width:0; font-variant-numeric:tabular-nums}
+.pull-yield #title-block-header {margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
+.pull-yield h1.title {font-size:clamp(2.5rem,5vw,3.65rem);line-height:1.08}
+.pull-yield #title-block-header .subtitle {margin:.55rem 0 0}
+.pull-yield :is(h2,h3) {margin:0;text-wrap:balance}
+.pull-yield h2 {font-size:clamp(1.52rem,2.6vw,1.92rem)}
+.pull-yield main p {text-wrap:pretty;line-height:1.52}
+.pull-yield main a {text-decoration-thickness:1px;text-decoration-color:#92aec7}
+.pull-yield main a:hover {text-decoration-color:currentColor}
+.pull-yield main .py-lede {font:normal clamp(1.25rem,2.2vw,1.62rem)/1.4 Georgia,serif; max-width:52rem;margin:0 0 .75rem}
+.pull-yield main .py-intro {max-width:50rem;margin:0}
+.py-links {display:flex;flex-wrap:wrap;gap:.45rem 1.45rem;align-items:baseline}
+.py-links,.py-story a {font-size:.94rem;line-height:1.48}
+.py-menu {margin:1.15rem 0 1.8rem}
+
+.py-story,.py-gallery {border-top:1px solid var(--rule);padding:2.35rem 0}
+.py-story {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,5vw,4rem);align-items:start}
+.py-story figure {min-width:0;grid-area:1/2/4/3;margin:0;align-self:center;font-size:.94rem}
+.py-story .py-links,.py-story .py-interpretation {grid-column:1}
+.py-story .py-copy > :last-child {margin-bottom:0}
+.pull-yield main .py-example {display:block;width:fit-content;margin:.8rem 0;background:#edece6;color:var(--ink);padding:.4rem .6rem;font-size:.87rem;overflow-wrap:anywhere}
+.py-example u {font-weight:700;text-underline-offset:.17em;text-decoration-thickness:2px}
+.py-story .py-name-tag {font-size:13px}
+.py-story .py-copy h2 {margin-top:0}
+.pull-yield .eyebrow {font-weight:600;letter-spacing:.085em;margin-bottom:.45rem}
+.py-story p {margin:.8rem 0}
+.pull-yield main .py-interpretation {margin:.95rem 0;font-size:.96rem;line-height:1.48}
+.py-interpretation strong {display:block;font-weight:600;margin-bottom:.23rem}
+.pull-yield .py-story figcaption {font:620 1rem/1.4 var(--bs-body-font-family);text-align:left;margin:0 0 .85rem;color:var(--ink);text-wrap:pretty}
+.py-story .py-key {font-size:.91rem;color:var(--muted);margin:.5rem 0}
+.py-story svg {width:100%;height:auto;display:block;overflow:visible;margin-block:1rem;fill:var(--ink);font-size:13px}
+.py-rule {stroke:var(--rule);stroke-width:1}
+.py-join,.py-up,.py-down {stroke-width:2.2;stroke:#435e70}
+.py-old {fill:#3d5261}
+.py-new,.py-up {fill:#196878;stroke:#196878}
+.py-down {fill:#9e4933;stroke:#9e4933}
+.py-muted {fill:var(--muted);font-size:12.5px}
+.py-name-tag,.py-em {font-weight:620}
+.py-em {fill:#196878}
+.py-legend {display:flex;gap:.55rem 1.3rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.88rem}
+.py-legend span::before {content:"";display:inline-block;width:.64rem;height:.64rem;margin-right:.45rem;border-radius:50%;background:#3d5261}
+.py-legend span+span::before {background:#196878}
+.py-condition {font-size:.91rem;font-weight:600;border-top:1px solid var(--rule);margin-top:1.2rem;padding-top:.8rem}
+.py-metric {color:var(--muted);font-size:.88rem;margin:.7rem 0 .28rem}
+.py-rate {display:grid;grid-template-columns:9.1em minmax(0,1fr) 3.1em;gap:.65em;align-items:center;font-size:.87rem;line-height:1.55}
+.py-rate b {text-align:right;font-weight:600}
+.py-bar {background:#e7e9e5;height:.64rem}
+.py-bar i {display:block;min-width:1px;height:100%;background:#3d5261}
+.original .py-bar i {background:#8b9aa1}
+.answer .py-bar i {background:#196878}
+.py-theory dl {margin:0}
+.py-theory dt {border-top:1px solid var(--rule);font-weight:600;padding-top:1rem}
+.py-theory dd {margin:.42rem 0 1.05rem;line-height:1.52}
+.py-gallery>.py-links {margin:.65rem 0 1.7rem}
+.py-groups {display:grid;grid-template-columns:1fr 1fr;gap:2rem 3.5rem}
+.py-groups h3 {margin:0 0 .65rem}
+.py-groups a {display:grid;grid-template-columns:2.25rem 1fr;border-top:1px solid var(--rule);padding:.64rem .12rem;font-size:.98rem;line-height:1.4;color:var(--ink);text-decoration:none;scroll-margin-top:6rem}
+.py-groups a span {color:var(--muted);font-size:.86rem;align-self:baseline}
+.py-groups a:hover,.py-groups a:focus-visible,.py-groups a:target {color:var(--accent);background:#eef1ee}
+.pull-yield #gallery {scroll-margin-top:6rem}
+.pull-yield .ai-disclosure {padding-top:1rem;border-top:1px solid var(--rule)}
+.py-menu {margin-bottom:.4rem}
+.py-name {max-width:49rem;margin:0 0 1.6rem;font-size:.94rem}
+.py-name p {margin:.7rem 0;color:var(--muted)}
+.py-name summary {width:fit-content;cursor:pointer;color:var(--accent)}
+.py-name summary:hover {text-decoration:underline}
+.py-name summary:focus-visible {outline:2px solid #a46c17;outline-offset:3px}
+
+
+@media (max-width:860px) {
+  body.pull-yield #quarto-content.page-columns {max-width:43rem}
+  .py-story,.py-groups {grid-template-columns:1fr}
+  .py-story,.py-gallery {padding:1.8rem 0}
+  .py-story figure {grid-area:auto;margin:1.4rem 0 0}
+  .py-story svg {max-width:28rem;margin:1rem auto}
+  .py-theory dd:last-child,.py-story figure>:last-child {margin-bottom:0}
+}
+@media (max-width:520px) {
+  .py-links {column-gap:1rem}
+  .py-story svg,.py-story .py-muted,.py-story .py-name-tag {font-size:14.5px}
+  .py-rate {font-size:.82rem;grid-template-columns:8.5em minmax(0,1fr) 2.8em}
+  .py-legend {gap:.4rem .85rem;font-size:.81rem}
+}
+@media print {
+  .py-story,.py-groups>div {break-inside:avoid}
+  .py-story figure {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

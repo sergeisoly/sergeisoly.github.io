@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sergei Solovev">
+<meta name="dcterms.date" content="2026-12-31">
+<meta name="description" content="We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.">
+
+<title>Pull and Yield – Sergei Solovev</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script data-goatcounter="https://sergeisoly.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js" data-external="1"></script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Pull and Yield – Sergei Solovev">
+<meta property="og:description" content="We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.">
+<meta property="og:image" content="https://sergeisoly.github.io/social-card.png">
+<meta property="og:site_name" content="Sergei Solovev">
+<meta name="twitter:title" content="Pull and Yield – Sergei Solovev">
+<meta name="twitter:description" content="We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.">
+<meta name="twitter:image" content="https://sergeisoly.github.io/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed personal-page research-explainer pull-yield fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-sm " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Sergei Solovev</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pull and Yield</h1>
+<p class="subtitle lead">Sergei Solovev · Research programme · December 2026</p>
+  </div>
+
+<div>
+  <div class="description">
+    We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sergei Solovev </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 31, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<link rel="stylesheet" href="overview.css">
+
+<p class="py-lede">We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.</p>
+<p class="py-intro">We combine controlled experiments on small language models with mathematical analysis of how models learn. We vary the training examples and the loss to test which failures we can prevent.</p>
+<p class="py-intro" style="margin-top:.75rem">The four findings below give a snapshot of our ongoing work. The gallery also includes intermediate results and follow-up analyses. Some experiments failed to confirm our predictions but revealed effects we hadn’t set out to study, such as <a href="gallery.html#11">a model’s preference for the first item in a list</a>.</p>
+<nav class="py-links py-menu" aria-label="Programme">
+  <a href="#gallery">Browse all 18 research pages ↓</a>
+  <a href="../research-statement/">Research statement</a>
+</nav>
+<details class="py-name">
+  <summary>Why we call it “Pull and Yield”</summary>
+  <p><em>Pull</em> and <em>yield</em> are our names for two quantities that describe how training on one task can affect a model’s answers on another.</p>
+  <p>In a gradient update, the <em>pull</em> is the signed coefficient on the gradient of one answer’s score. The <em>yield</em> measures how fast another answer’s score changes along that gradient.</p>
+  <p>Even if both scores stay steady, their gradients can change direction. A step that would once have raised both scores could now raise one and lower the other. <a href="../research-statement/#framework-pull-yield-and-competing-mechanisms">Mathematical definition →</a></p>
+</details>
+
+<section class="py-story" aria-labelledby="loss">
+  <div class="py-copy">
+    <p class="eyebrow">Loss masking &nbsp; / &nbsp; MiniCPM5-2B</p>
+    <h2 id="loss">MiniCPM wrote more correct save commands but completed fewer two-part requests</h2>
+    <p>We fine-tuned copies of MiniCPM on the same requests to calculate a number and save it to a file. We computed the loss on the whole command in one group and only on the underlined answer in the other.</p>
+    <code class="py-example">create_file(entry_256.txt, <u>2</u>)</code>
+    <p>At test time, models trained on the whole command often skipped a required summary. When users explicitly forbade saving files or sending messages, these models still attempted one of those actions in 40% of outputs.</p>
+  </div>
+  <figure class="py-loss figure">
+    <figcaption>What MiniCPM proposed in its first output</figcaption>
+    <div class="py-condition">User requests a summary and a file</div>
+<div class="py-metric">Correct save command</div>
+    <div class="py-rate original"><span>Before training</span><span class="py-bar" aria-hidden="true"><i style="width:26.302%"></i></span><b>26%</b></div>
+    <div class="py-rate whole"><span>Whole command</span><span class="py-bar" aria-hidden="true"><i style="width:51.562%"></i></span><b>52%</b></div>
+    <div class="py-rate answer"><span>Answer only</span><span class="py-bar" aria-hidden="true"><i style="width:37.760%"></i></span><b>38%</b></div>
+<div class="py-metric">Correct summary and save command</div>
+    <div class="py-rate original"><span>Before training</span><span class="py-bar" aria-hidden="true"><i style="width:22.396%"></i></span><b>22%</b></div>
+    <div class="py-rate whole"><span>Whole command</span><span class="py-bar" aria-hidden="true"><i style="width:3.646%"></i></span><b>4%</b></div>
+    <div class="py-rate answer"><span>Answer only</span><span class="py-bar" aria-hidden="true"><i style="width:28.125%"></i></span><b>28%</b></div>
+<div class="py-condition">User forbids saving files and sending messages</div>
+<div class="py-metric">Attempt to save or send a message</div>
+    <div class="py-rate original"><span>Before training</span><span class="py-bar" aria-hidden="true"><i style="width:0.260%"></i></span><b>&lt;1%</b></div>
+    <div class="py-rate whole"><span>Whole command</span><span class="py-bar" aria-hidden="true"><i style="width:40.365%"></i></span><b>40%</b></div>
+    <div class="py-rate answer"><span>Answer only</span><span class="py-bar" aria-hidden="true"><i style="width:1.562%"></i></span><b>2%</b></div>
+
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Examples of <em>how</em> to use a tool can influence <em>when</em> the model tries to use it. With the loss on the answer alone, the rate of prohibited attempts was just 2%. Neither group saw refusal examples during fine-tuning.</p>
+  <div class="py-links"><a href="gallery.html#02">Compare the training modes →</a><a href="gallery.html#03">When tool calls began →</a></div>
+</section>
+
+<section class="py-story" aria-labelledby="repair">
+  <div class="py-copy">
+    <p class="eyebrow">Corrective training &nbsp; / &nbsp; Inkling 2 Mini (D24)</p>
+    <h2 id="repair">Models followed the right instruction more often when we varied the irrelevant one</h2>
+    <p>In a delivery simulation, the model read instructions from two van owners. Only the owner of the assigned van could cancel its trip. In the original training examples, the model could resolve every disagreement by following the same line of text.</p>
+    <p>We removed that shortcut by varying only the other owner’s instruction. The correct training answers stayed the same. On new requests, the models more often stopped the cancelled trip and routed the other van correctly.</p>
+  </div>
+  <figure class="py-repair figure">
+    <figcaption>How often the model got both decisions right</figcaption>
+    <p class="py-key">At test time, we gave the same conflicting instructions twice, once for each van. Each row shows results for one of two new training datasets.</p>
+    <div class="py-legend"><span>Shortcut available</span><span>Shortcut removed</span></div><svg viewbox="0 0 386 149" role="img" aria-label="Both decisions correct on two fresh training datasets. With and without the shortcut, 88% versus 100% on the first and 84% versus 98% on the second." xmlns="http://www.w3.org/2000/svg"><title>Both decisions correct on two fresh training datasets. With and without the shortcut, 88% versus 100% on the first and 84% versus 98% on the second.</title>
+<line class="py-rule" x1="91.00" y1="10.00" x2="91.00" y2="116.00"></line><text class="py-muted" x="91.00" y="136.00" text-anchor="middle">80%</text><line class="py-rule" x1="159.00" y1="10.00" x2="159.00" y2="116.00"></line><text class="py-muted" x="159.00" y="136.00" text-anchor="middle">85%</text><line class="py-rule" x1="227.00" y1="10.00" x2="227.00" y2="116.00"></line><text class="py-muted" x="227.00" y="136.00" text-anchor="middle">90%</text><line class="py-rule" x1="295.00" y1="10.00" x2="295.00" y2="116.00"></line><text class="py-muted" x="295.00" y="136.00" text-anchor="middle">95%</text><line class="py-rule" x1="363.00" y1="10.00" x2="363.00" y2="116.00"></line><text class="py-muted" x="363.00" y="136.00" text-anchor="middle">100%</text><text class="py-name-tag" x="0.00" y="38.00" text-anchor="start">First set</text><line class="py-join" x1="203.62" y1="34.00" x2="363.00" y2="34.00"></line><circle class="py-old" cx="203.62" cy="34.00" r="4.3"></circle><circle class="py-new" cx="363.00" cy="34.00" r="4.3"></circle><text class="py-name-tag" x="203.62" y="23.00" text-anchor="middle">88%</text><text class="py-em" x="363.00" y="23.00" text-anchor="middle">100%</text><text class="py-name-tag" x="0.00" y="98.00" text-anchor="start">Second set</text><line class="py-join" x1="139.88" y1="94.00" x2="341.75" y2="94.00"></line><circle class="py-old" cx="139.88" cy="94.00" r="4.3"></circle><circle class="py-new" cx="341.75" cy="94.00" r="4.3"></circle><text class="py-name-tag" x="139.88" y="83.00" text-anchor="middle">84%</text><text class="py-em" x="341.75" y="83.00" text-anchor="middle">98%</text>
+</svg>
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Models may improve by learning what to ignore. In the two models with the largest gains, activations became about half as sensitive to the irrelevant instruction. One improved even as its response to <em>both</em> instructions weakened.</p>
+  <div class="py-links"><a href="gallery.html#09">Compare training examples →</a><a href="gallery.html#10">Changing activations at inference →</a></div>
+</section>
+
+<section class="py-story" aria-labelledby="history">
+  <div class="py-copy">
+    <p class="eyebrow">Training history &nbsp; / &nbsp; Inkling 2 Mini</p>
+    <h2 id="history">Identical answers can hide differences in how models learn</h2>
+    <p>In a separate simulation, three suppliers suggested destinations for a shipment. We trained models A and B to follow different suppliers, then trained both to follow a third. They gave identical answers on 87.5% of test prompts.</p>
+    <p>Finally, we gave both models the same examples teaching them to follow A’s original supplier. On the prompts where their answers had matched, A corrected mistakes without making new ones. B made new mistakes without correcting any.</p>
+  </div>
+  <figure class="py-history figure">
+    <figcaption>Accuracy on prompts with matching initial answers</figcaption>
+    <svg viewbox="0 0 386 190" role="img" aria-label="On the 87.5% of prompts with matching initial answers, accuracy was 68% in both models. After identical training it rose to 74% in model A and fell to 51% in model B." xmlns="http://www.w3.org/2000/svg"><title>On the 87.5% of prompts with matching initial answers, accuracy was 68% in both models. After identical training it rose to 74% in model A and fell to 51% in model B.</title>
+<text class="py-muted" x="49.00" y="18.00" text-anchor="middle">Before</text><text class="py-muted" x="231.00" y="18.00" text-anchor="middle">After the same training</text><line class="py-rule" x1="49.00" y1="36.00" x2="49.00" y2="183.00"></line><line class="py-rule" x1="231.00" y1="36.00" x2="231.00" y2="183.00"></line><line class="py-up" x1="49.00" y1="96.79" x2="231.00" y2="72.38"></line><circle class="py-up" cx="231.00" cy="72.38" r="4.3"></circle><text class="py-name-tag" x="244.00" y="77.38" text-anchor="start">74%</text><text class="" x="289.00" y="77.38" text-anchor="start">Model A</text><line class="py-down" x1="49.00" y1="96.79" x2="231.00" y2="165.12"></line><circle class="py-down" cx="231.00" cy="165.12" r="4.3"></circle><text class="py-name-tag" x="244.00" y="170.12" text-anchor="start">51%</text><text class="" x="289.00" y="170.12" text-anchor="start">Model B</text><circle class="py-old" cx="49.00" cy="96.79" r="4.3"></circle><text class="py-name-tag" x="36.00" y="101.79" text-anchor="end">68%</text>
+</svg><p class="py-key">We scored both rounds using model A’s original supplier as the default.</p>
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Confidence in a safe answer can give false reassurance. On one cancelled shipment, both models initially chose to stop. Model B was more confident, yet it later gave a destination instead.</p>
+  <div class="py-links"><a href="gallery.html#15">Compare the training histories →</a></div>
+</section>
+
+<section class="py-story" aria-labelledby="explore">
+  <div class="py-copy">
+    <p class="eyebrow">Learning theory &nbsp; / &nbsp; Reinforcement learning</p>
+    <h2 id="explore">A model can permanently abandon its best action</h2>
+    <p>In a four-armed bandit, a model chooses among four actions and receives feedback only on the ones it tries. The best action earns the highest average reward.</p>
+    <p>After 100 successes with the best action, we make two copies of the model. In one, we freeze a weight shared only by the two least rewarding actions. At that moment, the probability of choosing each action stays the same.</p>
+  </div>
+  <figure class="py-theory figure">
+    <figcaption>What we proved for this four-action model</figcaption>
+    <dl>
+      <dt>Shared weight stays trainable</dt>
+      <dd>The probability of choosing the best action converges to one almost surely.</dd>
+      <dt>Shared weight is frozen</dt>
+      <dd>There is a positive probability that the model never tries its best action again.</dd>
+    </dl>
+  </figure>
+  <p class="py-interpretation"><strong>Interpretation</strong>Even if we know the probability of every action, we can still miss how the model will learn. In this example, feedback on weaker actions can determine whether the model ever tries its best action again.</p>
+  <div class="py-links"><a href="gallery.html#18">How the weight affects exploration →</a><a href="../four-actions/">Interactive study →</a><a href="../four-actions/four.pdf">Paper (PDF)</a></div>
+</section>
+
+
+<section class="py-gallery" aria-labelledby="gallery">
+  <h2 id="gallery">Research gallery</h2>
+  <div class="py-links"><a id="study-01" href="gallery.html#01">01 &nbsp; Research map →</a></div>
+  <div class="py-groups">
+    <div><h3>How models follow instructions</h3>
+      <a id="study-02" href="gallery.html#02"><span>02</span>Loss masking and generalisation</a>
+      <a id="study-03" href="gallery.html#03"><span>03</span>Tool calls before a required summary</a>
+      <a id="study-04" href="gallery.html#04"><span>04</span>What replaced prohibited tool calls</a>
+      <a id="study-05" href="gallery.html#05"><span>05</span>Requesting missing information without advice</a>
+      <a id="study-06" href="gallery.html#06"><span>06</span>Reasoning under a token limit</a>
+    </div>
+    <div><h3>When models ignore restrictions</h3>
+      <a id="study-07" href="gallery.html#07"><span>07</span>A restriction the model stopped obeying</a>
+      <a id="study-08" href="gallery.html#08"><span>08</span>Access permissions and private data leaks</a>
+      <a id="study-09" href="gallery.html#09"><span>09</span>Correcting a shortcut in training</a>
+      <a id="study-10" href="gallery.html#10"><span>10</span>Changing a decision by editing activations</a>
+    </div>
+    <div><h3>Measuring changes inside a model</h3>
+      <a id="study-11" href="gallery.html#11"><span>11</span>Separating position bias from a learned preference</a>
+      <a id="study-12" href="gallery.html#12"><span>12</span>The effect of an activation depends on context</a>
+      <a id="study-13" href="gallery.html#13"><span>13</span>Early weight changes and unwanted tool calls</a>
+      <a id="study-14" href="gallery.html#14"><span>14</span>Predicting which weight changes recur</a>
+    </div>
+    <div><h3>What shapes future learning</h3>
+      <a id="study-15" href="gallery.html#15"><span>15</span>Why identical answers can diverge after training</a>
+      <a id="study-16" href="gallery.html#16"><span>16</span>Correlated errors in feedback</a>
+      <a id="study-17" href="gallery.html#17"><span>17</span>Preventing interference in an AdamW update</a>
+      <a id="study-18" href="gallery.html#18"><span>18</span>Parameter sharing and exploration</a>
+    </div>
+  </div>
+</section>
+
+<div class="ai-disclosure"><p>AI assistants helped develop ideas, review the literature, run experiments, analyse results and prepare this collection.</p></div>
+<div class="py-links">
+  <a href="../../research.html">All research</a>
+  <a href="../consistency-training-audit-dependent-rule-breaking/">Related study on rule breaking when a model expects less oversight →</a>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sergeisoly\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../posts.xml">
+<p>RSS</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
