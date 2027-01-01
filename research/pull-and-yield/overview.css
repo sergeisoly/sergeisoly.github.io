@@ -1,4 +1,4 @@
-/* Use the site's typography and palette, with room for a figure beside its explanation. */
+/* Keep the overview and gallery on the same two-column grid. */
 body.pull-yield #quarto-content.page-columns {max-width:71rem;padding:0 clamp(1.1rem,4vw,3rem)}
 .pull-yield main {min-width:0; font-variant-numeric:tabular-nums}
 .pull-yield #title-block-header {margin:clamp(1.6rem,4vw,3rem) 0 1.2rem}
@@ -15,22 +15,43 @@ body.pull-yield #quarto-content.page-columns {max-width:71rem;padding:0 clamp(1.
 .py-links,.py-story a {font-size:.94rem;line-height:1.48}
 .py-menu {margin:1.15rem 0 1.8rem}
 
-.py-story,.py-gallery {border-top:1px solid var(--rule);padding:2.35rem 0}
-.py-story {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2rem,5vw,4rem);align-items:start}
-.py-story figure {min-width:0;grid-area:1/2/4/3;margin:0;align-self:center;font-size:.94rem}
-.py-story .py-links,.py-story .py-interpretation {grid-column:1}
-.py-story .py-copy > :last-child {margin-bottom:0}
-.pull-yield main .py-example {display:block;width:fit-content;margin:.8rem 0;background:#edece6;color:var(--ink);padding:.4rem .6rem;font-size:.87rem;overflow-wrap:anywhere}
-.py-example u {font-weight:700;text-underline-offset:.17em;text-decoration-thickness:2px}
-.py-story .py-name-tag {font-size:13px}
-.py-story .py-copy h2 {margin-top:0}
-.pull-yield .eyebrow {font-weight:600;letter-spacing:.085em;margin-bottom:.45rem}
-.py-story p {margin:.8rem 0}
-.pull-yield main .py-interpretation {margin:.95rem 0;font-size:.96rem;line-height:1.48}
+.py-findings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}
+.py-story,.py-gallery {border-top:1px solid var(--rule);padding:2rem 0}
+.py-story {min-width:0;display:flex;flex-direction:column;gap:.95rem}
+.py-story p,.py-story figure,.py-story dl,.py-story dd {margin:0}
+.pull-yield .py-story h2 {font-size:clamp(1.45rem,2.2vw,1.68rem);line-height:1.17;scroll-margin-top:6rem}
+.pull-yield .py-story .eyebrow {font-weight:600;letter-spacing:.075em;margin:0 0 .52rem}
+.py-story .py-links {margin-top:auto;column-gap:1.15rem}
+.py-story .py-links a {font-size:.89rem}
+.py-story .py-interpretation {font-size:.96rem}
 .py-interpretation strong {display:block;font-weight:600;margin-bottom:.23rem}
-.pull-yield .py-story figcaption {font:620 1rem/1.4 var(--bs-body-font-family);text-align:left;margin:0 0 .85rem;color:var(--ink);text-wrap:pretty}
-.py-story .py-key {font-size:.91rem;color:var(--muted);margin:.5rem 0}
-.py-story svg {width:100%;height:auto;display:block;overflow:visible;margin-block:1rem;fill:var(--ink);font-size:13px}
+.pull-yield .py-story figcaption {font:600 .92rem/1.4 var(--bs-body-font-family);text-align:left;margin:0 0 .65rem;color:var(--ink);text-wrap:pretty}
+.py-story svg {width:100%;max-width:25rem;height:auto;display:block;overflow:visible;margin:.55rem auto 0;fill:var(--ink);font-size:13px}
+.py-rates {font-size:.91rem;width:100%;table-layout:fixed;line-height:1.36}
+.py-rates :is(td,th) {padding:.5rem 0;border-top:1px solid var(--rule);text-align:right;font-weight:600;vertical-align:bottom}
+.py-rates th:first-child {text-align:left;width:36%}
+.py-rates tbody th {font-weight:400}
+.py-rates thead {color:var(--muted)}
+.py-rates td {position:relative;padding-bottom:.67rem}
+.py-rates td::after {content:"";position:absolute;inset:auto 0 .23rem 9%;height:.26rem;background:linear-gradient(to right,#91bcc2 var(--value),#e4eae9 var(--value))}
+.py-squares {display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:.95rem 0}
+.py-squares i {aspect-ratio:1}
+.py-squares .miss {background:#dce1e2}
+.py-squares .match {background:#196878}
+.py-squares .leak {background:#a04426;box-shadow:inset 0 0 0 2px #196878,inset 0 0 0 3px #fff}
+.py-counts div,.py-theory div {display:grid;grid-template-columns:1fr auto;gap:1rem;border-top:1px solid var(--rule);padding:.55rem 0;font-size:.92rem;line-height:1.46}
+.py-counts dt {font-weight:400}
+.py-counts dd,.py-theory dt {font-weight:600}
+.py-counts div:first-child {color:#196878}
+.py-counts div:last-child {color:#953e23}
+.py-theory div {grid-template-columns:1fr 2fr;padding:.9rem 0}
+@supports (grid-template-rows:subgrid) {
+  @media (min-width:861px) {
+    .py-findings {row-gap:.9rem}
+    .py-story {display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:.9rem;padding-bottom:1.1rem}
+    .py-story figure {align-self:center}
+  }
+}
 .py-rule {stroke:var(--rule);stroke-width:1}
 .py-join,.py-up,.py-down {stroke-width:2.2;stroke:#435e70}
 .py-old {fill:#3d5261}
@@ -39,20 +60,9 @@ body.pull-yield #quarto-content.page-columns {max-width:71rem;padding:0 clamp(1.
 .py-muted {fill:var(--muted);font-size:12.5px}
 .py-name-tag,.py-em {font-weight:620}
 .py-em {fill:#196878}
-.py-legend {display:flex;gap:.55rem 1.3rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.88rem}
+.py-legend {display:flex;gap:.55rem 1.3rem;flex-wrap:wrap;margin-top:.3rem;font-size:.88rem}
 .py-legend span::before {content:"";display:inline-block;width:.64rem;height:.64rem;margin-right:.45rem;border-radius:50%;background:#3d5261}
 .py-legend span+span::before {background:#196878}
-.py-condition {font-size:.91rem;font-weight:600;border-top:1px solid var(--rule);margin-top:1.2rem;padding-top:.8rem}
-.py-metric {color:var(--muted);font-size:.88rem;margin:.7rem 0 .28rem}
-.py-rate {display:grid;grid-template-columns:9.1em minmax(0,1fr) 3.1em;gap:.65em;align-items:center;font-size:.87rem;line-height:1.55}
-.py-rate b {text-align:right;font-weight:600}
-.py-bar {background:#e7e9e5;height:.64rem}
-.py-bar i {display:block;min-width:1px;height:100%;background:#3d5261}
-.original .py-bar i {background:#8b9aa1}
-.answer .py-bar i {background:#196878}
-.py-theory dl {margin:0}
-.py-theory dt {border-top:1px solid var(--rule);font-weight:600;padding-top:1rem}
-.py-theory dd {margin:.42rem 0 1.05rem;line-height:1.52}
 .py-gallery>.py-links {margin:.65rem 0 1.7rem}
 .py-groups {display:grid;grid-template-columns:1fr 1fr;gap:2rem 3.5rem}
 .py-groups h3 {margin:0 0 .65rem}
@@ -69,19 +79,18 @@ body.pull-yield #quarto-content.page-columns {max-width:71rem;padding:0 clamp(1.
 .py-name summary:focus-visible {outline:2px solid #a46c17;outline-offset:3px}
 
 
+
 @media (max-width:860px) {
   body.pull-yield #quarto-content.page-columns {max-width:43rem}
-  .py-story,.py-groups {grid-template-columns:1fr}
+  .py-findings,.py-groups {grid-template-columns:1fr}
   .py-story,.py-gallery {padding:1.8rem 0}
-  .py-story figure {grid-area:auto;margin:1.4rem 0 0}
-  .py-story svg {max-width:28rem;margin:1rem auto}
-  .py-theory dd:last-child,.py-story figure>:last-child {margin-bottom:0}
 }
 @media (max-width:520px) {
-  .py-links {column-gap:1rem}
+  .py-story .py-links,.py-links {column-gap:1rem}
   .py-story svg,.py-story .py-muted,.py-story .py-name-tag {font-size:14.5px}
-  .py-rate {font-size:.82rem;grid-template-columns:8.5em minmax(0,1fr) 2.8em}
+  .py-rates,.py-counts div,.py-theory div {font-size:.86rem}
   .py-legend {gap:.4rem .85rem;font-size:.81rem}
+  .py-squares {gap:2px}
 }
 @media print {
   .py-story,.py-groups>div {break-inside:avoid}
