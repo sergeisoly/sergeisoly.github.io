@@ -96,3 +96,39 @@ body.pull-yield #quarto-content.page-columns {max-width:71rem;padding:0 clamp(1.
   .py-story,.py-groups>div {break-inside:avoid}
   .py-story figure {print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* Reading lists follow the gallery order. */
+.py-refs {padding:2rem 0;border-top:1px solid var(--rule);scroll-margin-top:5rem}
+.pull-yield .py-refs>h2 {margin-bottom:1rem}
+.py-refs details {border-top:1px solid var(--rule);scroll-margin-top:5rem}
+.py-refs summary {margin:0;display:flex;align-items:baseline;gap:.9rem;cursor:pointer;padding:.78rem 0;font-size:1.04rem;font-weight:550;line-height:1.4;list-style:none}
+.py-refs summary::-webkit-details-marker {display:none}
+.py-refs summary span {flex:0 0 6rem;font-size:.88rem;font-weight:400;color:var(--muted)}
+.py-refs summary::after {content:"+";margin-left:auto;color:var(--accent);font-size:1.25rem;line-height:1}
+.py-refs details[open] summary::after {content:"−"}
+.py-refs summary:hover,.py-refs details[open] summary {color:var(--accent)}
+.py-refs details>div {margin:.35rem 0 1.65rem 6.9rem;max-width:49rem}
+.pull-yield .py-refs h3 {font-size:1.18rem;line-height:1.35}
+.py-refs details p {margin:.45rem 0 0;color:var(--muted);font-size:.94rem}
+.py-refs ul {margin:.5rem 0 0;padding:0;list-style:none}
+.py-refs li {padding:.47rem 0;line-height:1.45;font-size:.96rem;overflow-wrap:anywhere;break-inside:avoid}
+.py-refs li span {color:var(--muted);font-size:.88rem;display:block;margin-top:.16rem}
+.py-refs .py-filter:not([hidden]) {display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:0 0 1.2rem;font-size:.93rem}
+.py-filter input {background:transparent;border:1px solid #a2b0b8;border-radius:.2rem;padding:.48rem .75rem;width:min(24rem,100%);color:inherit;min-width:0}
+.py-filter output {color:var(--muted)}
+.py-filter button {background:none;border:none;color:var(--accent);margin-left:auto;padding:.4rem 0}
+.py-filter button:hover {text-decoration:underline}
+.py-refs :is(input,button,summary):focus-visible {outline:2px solid #a46c17;outline-offset:3px}
+@media (max-width:700px) {
+  .py-refs details>div {margin-left:0}
+  .py-refs summary {flex-wrap:wrap;gap:.25rem;font-size:1rem;position:relative;padding-right:1.5rem}
+  .py-refs summary span {flex-basis:100%}
+  .py-refs summary::after {position:absolute;right:.1rem;top:1.05rem}
+  .py-filter input {width:100%;font-size:1rem}
+}
+@media print {
+  .py-refs .py-filter:not([hidden]),.py-refs summary::after {display:none}
+  .py-refs summary,.py-refs h3 {break-after:avoid}
+  .py-refs details>div {margin-left:0}
+  .py-refs details::details-content {content-visibility:visible}
+}
