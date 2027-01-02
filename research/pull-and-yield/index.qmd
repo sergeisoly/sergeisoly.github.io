@@ -22,13 +22,14 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="overview.css?v=2">
+<link rel="stylesheet" href="overview.css?v=3">
 
 <p class="py-lede">We study how harmful behaviour emerges during training and spreads to new tasks. Our goal is to prevent this kind of misalignment generalisation while preserving a language model’s ability to generalise.</p>
 <p class="py-intro">We combine controlled experiments on small language models with mathematical analysis of how models learn. These six findings come from ongoing work. The gallery includes intermediate results and discoveries we made when predictions failed, such as <a href="gallery.html#11">a model’s preference for the first item in a list</a>.</p>
 <nav class="py-links py-menu" aria-label="Programme">
   <a href="#gallery">Browse all 18 research pages ↓</a>
   <a href="../research-statement/">Research statement</a>
+  <a href="#references">References ↓</a>
 </nav>
 <details class="py-name">
   <summary>Why we call it “Pull and Yield”</summary>
@@ -179,6 +180,11 @@ resources:
   </div>
 </section>
 
+```
+
+{{< include _references.qmd >}}
+
+```{=html}
 <div class="ai-disclosure"><p>AI assistants helped develop ideas, review the literature, run experiments, analyse results and prepare this collection.</p></div>
 <div class="py-links">
   <a href="../../research.html">All research</a>

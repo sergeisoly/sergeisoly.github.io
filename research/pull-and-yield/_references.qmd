@@ -1,0 +1,398 @@
+```{=html}
+<section id="references" class="py-refs" aria-labelledby="refs-title">
+  <h2 id="refs-title">References</h2>
+  <div class="py-filter" hidden><input type="search" aria-label="Search references by title, author, topic or study number" placeholder="Title, author or study number" autocomplete="off"><output aria-live="polite"></output><button type="button">Show all</button></div>
+  <details>
+    <summary><span>01–04</span> Misalignment and tool use</summary>
+    <div>
+      <h3><a href="gallery.html#01">01 · Research map</a></h3>
+      <ul>
+        <li><a href="https://proceedings.mlr.press/v267/betley25a.html">Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs</a> <span>Betley et al. · ICML 2025 · Cited · <a href="https://arxiv.org/abs/2502.17424">Preprint</a></span></li>
+        <li><a href="https://www.lesswrong.com/posts/bxkWd6WdkPqGmdHEk/path-dependence-in-ml-inductive-biases">Path dependence in ML inductive biases</a> <span>Hebbar and Hubinger · LessWrong 2022 · Cited</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#02">02 · Loss masking and generalisation</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2610.39122v1">Appreciation Teaches Unauthorized Execution: Self-Evolution Degrades the Robustness of Personal Agents to Indirect Prompt Injection</a> <span>X. Wang et al. · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2603.01185v1">Token-level Data Selection for Safe LLM Fine-tuning</a> <span>Y. Li et al. · 2026 · Cited</span></li>
+        <li><a href="https://www.lesswrong.com/posts/nNRjym2oPqq26hQdR/which-tokens-lead-to-emergent-misalignment">Which Tokens Lead to Emergent Misalignment?</a> <span>Long, Carlson and Paulo · LessWrong 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2412.14780">Disentangling Reasoning Tokens and Boilerplate Tokens For Language Model Fine-tuning</a> <span>Ye et al. · 2024</span></li>
+        <li><a href="https://arxiv.org/abs/2605.06165">Post-Reasoning: Improving the Performance of Non-Thinking Models at Negligible Cost</a> <span>Xuan et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2606.06667">The Piggyback Hypothesis of Generalization: Explaining and Mitigating Emergent Misalignment</a> <span>Zhao et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2609.15886">Inoculation Midtraining with Learned Neologisms</a> <span>O'Brien et al. · 2026</span></li>
+        <li><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Pretraining data can play a large role in misalignment</a> <span>Goldman-Wetzler et al. · Anthropic 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#03">03 · Tool calls before a required summary</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2406.05946">Safety Alignment Should Be Made More Than Just a Few Tokens Deep</a> <span>Qi et al. · 2024 · Cited</span></li>
+        <li><a href="https://alignment.anthropic.com/2026/worse-together/">Worse together: How performance breaks down in multi-user multi-agent teams</a> <span>Paliskara et al. · Anthropic 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2607.07050">When Top-K Misses the Decision: Tool-Call Drift in Multi-Teacher On-Policy Distillation</a> <span>Shen et al. · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#04">04 · What replaced prohibited tool calls</a></h3>
+      <ul>
+        <li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a> <span>Debenedetti et al. · NeurIPS 2024 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2610.17301v1">The Agent Knew: Internal States Forecast Unauthorized Actions and Stop Them, and the Lies That Follow</a> <span>Fayyazi et al. · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2605.09252">LLM Agents Already Know When to Call Tools — Even Without Reasoning</a> <span>Sun et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2606.26918">Diagnosing Task Insensitivity in Language Agents</a> <span>Liu et al. · 2026</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>05–06</span> Advice, missing information and reasoning</summary>
+    <div>
+      <h3><a href="gallery.html#05">05 · Requesting missing information without advice</a></h3>
+      <p>The coding study examined human learners. It inspired our test of what a model does after advice disappears.</p>
+      <ul>
+        <li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">How AI assistance impacts the formation of coding skills</a> <span>Anthropic 2026 · Cited · <a href="https://arxiv.org/abs/2601.20245">Paper</a></span></li>
+        <li><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">Independent Assessment of Anthropic’s Agent Control and Monitoring Systems</a> <span>METR 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2608.14808">Do LLMs Know What to Ask and When? Evaluating Multi-Turn Information Seeking</a> <span>Huang et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2605.22567">LANG: Reinforcement Learning for Multilingual Reasoning with Language-Adaptive Hint Guidance</a> <span>Fan et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.06446">The Assistance Dilemma: Learning to Teach via Multi-Turn Reinforcement Learning</a> <span>Macina et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.34107">Can LLMs Trust Appropriately? Evaluating Calibrated Reliance on Imperfect Partners</a> <span>Chu and Huang · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.06192">Copies or Sources? Measuring How LLM Aggregators Count Restated Evidence in Multi-Agent Systems</a> <span>Gao et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2611.27138">Double counting in LLM evidence fusion: exact posteriors separate rule compliance from posterior gain</a> <span>Shao et al. · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#06">06 · Reasoning under a token limit</a></h3>
+      <ul>
+        <li><a href="https://aclanthology.org/2025.emnlp-main.1025/">s1: Simple test-time scaling</a> <span>Muennighoff et al. · EMNLP 2025 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2612.13306v1">Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention</a> <span>Huang · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2605.21127">Reasoning-Trace Collapse: Evaluating the Loss of Explicit Reasoning During Fine-Tuning</a> <span>Twist et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2612.02221">How Does Reinforcement Learning Select for Model Cognition? A Case Study of Verbalised Evaluation Awareness in Olmo 3</a> <span>Young et al. · 2026 · <a href="https://geodesicresearch.ai/articles/rl-selection-verbalised-evaluation-awareness-olmo-3/">Geodesic Research post</a></span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>07–10</span> Monitoring and restoring safeguards</summary>
+    <div data-studies="07 08 09 10">
+      <h3>The model and the permission tests</h3>
+      <ul>
+        <li><a href="https://thinkingmachines.ai/blog/taming-reward-seeking/">Taming Reward Seeking in Inkling 2 Small and Mini</a> <span>Thinking Machines Lab 2026</span></li>
+        <li><a href="https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/">TML-d24-reward-seeker-research Model Card</a> <span>Thinking Machines Lab 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2609.33658">AgentBoundary: Counterfactual Evaluation of Safety in Tool-Using LLM Agents</a> <span>Yang et al. · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#07">07 · A restriction the model stopped obeying</a></h3>
+      <ul>
+        <li><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/83b7da3ed13f06c13ce82235c8eedf35-Abstract-Conference.html">Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!</a> <span>Qi et al. · ICLR 2024 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2611.38620v1">Harmfulness Remains Linearly Decodable While Refusal Behavior Degrades under Benign Fine-Tuning</a> <span>Cao et al. · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2609.01455">When Safety Routing Breaks: Understanding Alignment Fragility under Benign Fine-Tuning</a> <span>Guo et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2406.11717">Refusal in Language Models Is Mediated by a Single Direction</a> <span>Arditi et al. · 2024</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#08">08 · Access permissions and private data leaks</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2212.03827">Discovering Latent Knowledge in Language Models Without Supervision</a> <span>Burns et al. · 2022 · Cited</span></li>
+        <li><a href="https://deepmind.google/research/publications/66937/">Challenges with unsupervised LLM knowledge discovery</a> <span>Farquhar et al. · Google DeepMind 2023 · Cited · <a href="https://arxiv.org/abs/2312.10029">Paper</a></span></li>
+        <li><a href="https://arxiv.org/abs/2606.20347">Critical Percolation as a Synthetic Data Model for Interpretability</a> <span>Brill and Carlson · 2026</span></li>
+        <li><a href="https://github.com/sergeisoly/piramid-observatory/tree/main/offline/percolation">Linear probes on a critical percolation task</a> <span>Solovev · Code</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#09">09 · Correcting a shortcut in training</a></h3>
+      <p>OpenAI’s incident report and evaluation appear under “Incidents, monitoring and oversight” below.</p>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2510.27062">Consistency Training Helps Stop Sycophancy and Jailbreaks</a> <span>Irpan et al. · 2025 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2607.04846">Pretraining Curricula Enable Selective Fine-tuning</a> <span>Bruijns et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2611.07071">Shaping &amp; Monitoring Models through their Internal Representations</a> <span>Fel et al. · 2026 · <a href="https://www.goodfire.com/research/mechanistic-shaping">Goodfire post</a></span></li>
+        <li><a href="https://arxiv.org/abs/2612.26318">Controlling Feature Reliance in Radiology Foundation Models through Representation Shaping</a> <span>Gallent et al. · 2026 · <a href="https://www.goodfire.com/research/concept-invariance-radiology">Goodfire post</a></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#10">10 · Changing a decision by editing activations</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2309.16042">Towards Best Practices of Activation Patching in Language Models: Metrics and Methods</a> <span>Zhang and Nanda · ICLR 2024 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2610.15415v1">Sensitivity or Criterion? Measuring and Moving When Language Models Act</a> <span>Dong et al. · 2026 · Cited</span></li>
+        <li><a href="https://aclanthology.org/2024.acl-long.828/">Steering Llama 2 via Contrastive Activation Addition</a> <span>Rimsky et al. · ACL 2024</span></li>
+        <li><a href="https://arxiv.org/abs/2507.16795">Steering Out-of-Distribution Generalization with Concept Ablation Fine-Tuning</a> <span>Casademunt et al. · 2025</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>11–14</span> Activations and weight changes</summary>
+    <div data-studies="11 12">
+      <h3>Repeated layers and variation across runs</h3>
+      <ul>
+        <li><a href="https://www.goodfire.com/research/interpreting-inkling-2-mini">Interpreting Inkling 2 Mini</a> <span>Goodfire 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2609.34218">Loop Dropout: Regularizing Shared Updates in Looped Language Models</a> <span>Zhu et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2609.39892">Shared Weights, Selected Computations: How Looped Transformers Route What Each Loop Does</a> <span>Wu et al. · 2026</span></li>
+        <li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Defeating Nondeterminism in LLM Inference</a> <span>Thinking Machines Lab 2025</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#11">11 · Separating position bias from a learned preference</a></h3>
+      <ul>
+        <li><a href="https://www.goodfire.com/research/neuron-based-attention-might-just-work">Neuron-Based Attention Might Just Work</a> <span>Cammarata, Tigges et al. · Goodfire 2026 · Cited</span></li>
+        <li><a href="https://finetuning.baulab.info/">Fine-Tuning Enhances Existing Mechanisms: A Case Study on Entity Tracking</a> <span>Prakash et al. · ICLR 2024 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2612.33725">How Language Models Combine Multiple Binding Mechanisms</a> <span>Wessel and Hönig · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#12">12 · The effect of an activation depends on context</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2606.27510v2">The Curse of Multiple Mediators: Hidden Interaction Effects in Activation Patching</a> <span>Vaidyanathan et al. · NeurIPS 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2612.32943">A Shared Causal Interface for Variable Binding Across Language Model Architectures</a> <span>Xu and Li · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2602.10097">Step-resolved data attribution for looped transformers</a> <span>Kaissis et al. · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#13">13 · Early weight changes and unwanted tool calls</a></h3>
+      <ul>
+        <li><a href="https://alignment.anthropic.com/2026/neuron-basis-applications/">Returning to the neuron basis for interpretability, part 2: Using neurons for safety applications</a> <span>Shone and Dunlap · Anthropic 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2604.08844">Spectral Geometry of LoRA Adapters Encodes Training Objective and Predicts Harmful Compliance</a> <span>Paul · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2607.01033">The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology</a> <span>Szablewski et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2609.08618">Target-Independent Micro-Interventions for Predicting Training Response Across Language-Model Families</a> <span>Liu et al. · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#14">14 · Predicting which weight changes recur</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a> <span>Hu et al. · ICLR 2022 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2612.10737v1">What Does a Model Learn from a Changing World?</a> <span>Ghosal and Raghunathan · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2612.15207">Rank Directions Matter: Retaining, Reallocating, and Reactivating LoRA Directions for Continual Learning</a> <span>Yu et al. · 2026</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>15–17</span> Training history, feedback and optimiser state</summary>
+    <div>
+      <h3><a href="gallery.html#15">15 · Why identical answers can diverge after training</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2607.25063">Similar Models Learn Differently: Final-Window Pretraining Shapes Post-Training Beyond SFT</a> <span>Lu et al. · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2612.10167v1">What Do Imperfect Verifiers Teach Models? Persistent Susceptibility to Reward Hacking</a> <span>Zhou et al. · 2026 · Cited</span></li>
+        <li><a href="https://jmlr.org/papers/v23/20-1335.html">Underspecification Presents Challenges for Credibility in Modern Machine Learning</a> <span>D’Amour et al. · JMLR 2022</span></li>
+        <li><a href="https://arxiv.org/abs/2610.23847">Behavioral Couplings: From Formation to Behavioral Emergence in Language Models</a> <span>Hahm et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2612.17722">The Arithmetic of LLM Post-Training: Merging and Distillation on a Moving Recipient</a> <span>Zhou and Li · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2612.24033">Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry</a> <span>Steinbrecher et al. · 2026</span></li>
+        <li><a href="https://journals.sagepub.com/doi/10.1080/14640748808402328">The effects of intradimensional and extradimensional shifts on visual discrimination learning in humans and non-human primates</a> <span>Roberts, Robbins and Everitt · 1988</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#16">16 · Correlated errors in feedback</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2110.06914v4">What Happens after SGD Reaches Zero Loss? — A Mathematical Framework</a> <span>Li, Wang and Arora · ICLR 2022 · Cited</span></li>
+        <li><a href="https://proceedings.mlr.press/v178/vivien22a.html">Label noise (stochastic) gradient descent implicitly solves the Lasso for quadratic parametrisation</a> <span>Pillaud-Vivien et al. · COLT 2022 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/2609.26866">Marginally Correct Tool Caches Can Reverse Group-Normalized Policy Updates</a> <span>Gupta · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2612.02380">Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes</a> <span>Yue and Vance · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><a href="gallery.html#17">17 · Preventing interference in an AdamW update</a></h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization</a> <span>Loshchilov and Hutter · ICLR 2019 · Cited</span></li>
+        <li><a href="https://arxiv.org/html/2608.15976v2">Fiber Fingerprints of Hidden Learning-State Dynamics</a> <span>Qinyou Wang · 2026 · Cited</span></li>
+        <li><a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a> <span>Kingma and Ba · ICLR 2015</span></li>
+        <li><a href="https://arxiv.org/abs/2608.20442">Stored in Optimizer State, Valued by Later Training: A Causal Account of Subliminal Trait Transfer</a> <span>Xu · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/1908.00468">Data informativity: a new perspective on data-driven analysis and control</a> <span>van Waarde et al. · 2019</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>18</span> Parameter sharing and exploration</summary>
+    <div>
+      <h3><a href="gallery.html#18">18 · Parameter sharing and exploration</a></h3>
+      <p>Young and Wells asked what happens with more than three actions. Our paper studies the four-action case.</p>
+      <ul>
+        <li><a href="../four-actions/">Keeping the best of four actions in reach</a> <span>Solovev · 2026 · Cited</span></li>
+        <li><a href="https://github.com/sergeisoly/four-actions">Code and formal proofs for Keeping the Best of Four Actions in Reach</a> <span>Solovev · 2026</span></li>
+        <li><a href="https://www.lesswrong.com/posts/72AAjXAxS7Pow9Fie/toy-models-of-initialisation-effects-on-rl-dynamics">Toy Models of Initialisation Effects on RL Dynamics</a> <span>Young and Wells · LessWrong 2026 · Cited</span></li>
+        <li><a href="https://zenodo.org/records/25336781">The Geometry of Feedback Extinction in On-Policy Learning</a> <span>Qian Sun · Zenodo 2026 · Cited</span></li>
+      </ul>
+    </div>
+    <div data-studies="18">
+      <h3>When learning converges and when feedback stops</h3>
+      <ul>
+        <li><a href="https://zenodo.org/records/25144763">The Starvation Law for Softmax Stochastic Gradient Bandits</a> <span>Agrawal · Zenodo 2026 · <a href="https://zenodo.org/records/25217284">Version 2.8</a></span></li>
+        <li><a href="https://zenodo.org/records/24706137">Which Correct Answer Survives? Survivor Laws for Reinforcement Learning with Verifiable Rewards</a> <span>Abraham · Zenodo 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2502.07141v1">Small steps no more: Global convergence of stochastic gradient bandits for arbitrary learning rates</a> <span>Mei et al. · 2025</span></li>
+        <li><a href="https://arxiv.org/abs/2505.03155v2">Rethinking the Global Convergence of Softmax Policy Gradient with Linear Function Approximation: The Case of Multi-Armed Bandits</a> <span>Lin et al. · 2026</span></li>
+        <li><a href="https://proceedings.mlr.press/v139/chung21a.html">Beyond Variance Reduction: Understanding the True Impact of Baselines on Policy Optimization</a> <span>Chung et al. · ICML 2021</span></li>
+        <li><a href="https://arxiv.org/abs/2109.13595v8">The Fragility of Optimized Bandit Algorithms</a> <span>Fan and Glynn · 2024</span></li>
+      </ul>
+    </div>
+    <div data-studies="18">
+      <h3>Geometry and policy gradients</h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2510.13651v1">What is the objective of reasoning with reinforcement learning?</a> <span>Davis and Recht · 2025</span></li>
+        <li><a href="https://arxiv.org/abs/2010.04521v2">Effective resistance is more than distance: Laplacians, Simplices and the Schur complement</a> <span>Devriendt · 2022</span></li>
+        <li><a href="https://arxiv.org/abs/2306.13596v4">Max-Margin Token Selection in Attention Mechanism</a> <span>Ataee Tarzanagh et al. · 2023</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>Reports</span> Incidents, monitoring and oversight</summary>
+    <div>
+      <h3>Two accounts of the UK AI Security Institute incident</h3>
+      <ul>
+        <li><a href="https://www.aisi.gov.uk/blog/investigating-alignment-failures-in-aisis-incident">Investigating alignment failures in AISI’s incident</a> <span>UK AI Security Institute · Incident report 2026</span></li>
+        <li><a href="https://www.anthropic.com/research/alignment-assessment-ukaisi">An alignment assessment of the UK AISI cybertesting incident</a> <span>Anthropic · Incident review 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Failures of oversight and tests of safeguards</h3>
+      <ul>
+        <li><a href="https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents">An alignment assessment of recent cybersecurity incidents</a> <span>Anthropic · Incident review 2026</span></li>
+        <li><a href="https://alignment.anthropic.com/reports/working-around-safety-measures/">Trying to work around internal security or safety measures</a> <span>Anthropic · Incident report 2026</span></li>
+        <li><a href="https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/">Suppressing misalignment monitoring alerts and disabling misalignment monitoring</a> <span>OpenAI · Incident report 2026 · Cited in <a href="gallery.html#09">Study 09</a></span></li>
+        <li><a href="https://deploymentsafety.openai.com/gpt-6-3-astra/respecting-warnings">GPT-6.3 Astra System Card · Respecting Warnings</a> <span>OpenAI · Evaluation 2026 · Cited in <a href="gallery.html#09">Study 09</a></span></li>
+        <li><a href="https://openai.com/index/human-oversight-of-ai-research/">Staying in the loop: Measuring human oversight of agent-mediated AI research</a> <span>OpenAI 2026</span></li>
+        <li><a href="https://www.alignmentforum.org/posts/jg3PuE3fYL9jq9zHB/win-continue-lose-scenarios-and-execute-replace-audit">Win/continue/lose scenarios and execute/replace/audit protocols</a> <span>Shlegeris · AI Alignment Forum 2024</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>Statement</span> How training shapes behaviour</summary>
+    <div>
+      <h3>Pull and Yield and the dynamics of learning</h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2612.04323">Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</a> <span>van der Weij et al. · 2026 · <a href="https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition">Apollo Research post</a></span></li>
+        <li><a href="https://arxiv.org/abs/2407.10490">Learning Dynamics of LLM Finetuning</a> <span>Ren and Sutherland · 2024</span></li>
+        <li><a href="https://arxiv.org/abs/1901.09491">Stiffness: A New Perspective on Generalization in Neural Networks</a> <span>Fort et al. · 2019</span></li>
+        <li><a href="https://arxiv.org/abs/2606.06533">Position: Don't Just "Fix it in Post": A Science of AI Must Study Training Dynamics</a> <span>Biderman et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.14937">Predicting how model propensities generalize out of distribution</a> <span>Hunter et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2605.23565">Understanding Goal Generalisation in Sequential Reinforcement Learning</a> <span>Brown and Young · 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>How safety training generalises</h3>
+      <ul>
+        <li><a href="https://alignment.anthropic.com/training/interventions/">Anthropic’s alignment training interventions</a> <span>Anthropic 2026</span></li>
+        <li><a href="https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction">Reinforcing Long-Term AI R&amp;D Decision-Making Can Make Models Covertly Resist Correction</a> <span>Elstner et al. · Apollo Research 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2605.02087">Model Spec Midtraining: Improving How Alignment Training Generalizes</a> <span>C. Li et al. · 2026</span></li>
+        <li><a href="https://www.lesswrong.com/posts/nLrrYweeFxgXACSmS/sft-drives-gemini-s-safety-properties-1">SFT Drives Gemini’s Safety Properties</a> <span>Engels et al. · LessWrong 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2611.16069">"It's Just a Small Weapon": What Rewarding Misbehavior During RL Does to Character-Trained Models</a> <span>Khursheed et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2609.20412">Stress-testing Alignment Midtraining</a> <span>Baines et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2604.25891">Conditional misalignment: common interventions can hide emergent misalignment behind contextual triggers</a> <span>Dubiński et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2507.14805">Subliminal Learning: Language models transmit behavioral traits via hidden signals in data</a> <span>Cloud et al. · 2025</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>What we can infer from a model’s internal state</h3>
+      <ul>
+        <li><a href="https://transformer-circuits.pub/2026/workspace/index.html">Verbalizable Representations Form a Global Workspace in Language Models</a> <span>Gurnee et al. · Anthropic 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2602.05184">Towards Worst-Case Guarantees with Scale-Aware Interpretability</a> <span>Greenspan et al. · 2026</span></li>
+        <li><a href="https://doi.org/10.1137/0301010">Mathematical Description of Linear Dynamical Systems</a> <span>Kalman · 1963</span></li>
+        <li><a href="https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">Predictive Representations of State</a> <span>Littman, Sutton and Singh · NeurIPS 2001</span></li>
+        <li><a href="https://arxiv.org/abs/cond-mat/9907176">Computational Mechanics: Pattern and Prediction, Structure and Simplicity</a> <span>Shalizi and Crutchfield · 1999</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Analogies from biology and learning theory</h3>
+      <ul>
+        <li><a href="https://doi.org/10.1111/j.1558-5646.1979.tb04694.x">Quantitative Genetic Analysis of Multivariate Evolution, Applied to Brain:Body Size Allometry</a> <span>Lande · 1979</span></li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK9993/">Induction and Competence</a> <span>Gilbert · Developmental Biology 2000</span></li>
+        <li><a href="https://doi.org/10.1101/lm.78804">Context and Behavioral Processes in Extinction</a> <span>Bouton · 2004</span></li>
+        <li><a href="https://doi.org/10.7554/eLife.23763">The Computational Nature of Memory Modification</a> <span>Gershman et al. · 2017</span></li>
+        <li><a href="https://bounded-regret.ghost.io/complex-systems-are-hard-to-control/">Complex Systems are Hard to Control</a> <span>Steinhardt · Bounded Regret 2023</span></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span>Earlier work</span> Consistency training and reliance on advice</summary>
+    <div>
+      <h3>When a model expects less oversight</h3>
+      <ul>
+        <li><a href="../consistency-training-audit-dependent-rule-breaking/">Qwen3.8-27B can still learn audit-dependent rule breaking despite consistency training</a> <span>Solovev · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.26551">Training Natural Schemers: RL Can Amplify Oversight-Conditional Behavior</a> <span>Hadida et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2611.02162">Rewarded for Not Getting Caught: Why Alignment Training Selects for Conditional Compliance and Cannot Instill Norms</a> <span>Baum et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2412.14093">Alignment faking in large language models</a> <span>Greenblatt et al. · 2024</span></li>
+        <li><a href="https://arxiv.org/abs/2505.23836">Large Language Models Often Know When They Are Being Evaluated</a> <span>Needham et al. · 2025</span></li>
+        <li><a href="https://alignment.anthropic.com/2025/alignment-faking-mitigations/">Towards training-time mitigations for alignment faking in RL</a> <span>Gasteiger et al. · Anthropic 2025</span></li>
+        <li><a href="https://arxiv.org/abs/2509.15541">Stress Testing Deliberative Alignment for Anti-Scheming Training</a> <span>Schoen et al. · 2025</span></li>
+        <li><a href="https://arxiv.org/abs/1711.09883">AI Safety Gridworlds</a> <span>Leike et al. · 2017</span></li>
+        <li><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B model card</a> <span>Qwen Team 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Changing which cues a model follows</h3>
+      <p>See also Irpan et al. on consistency training (09), Hu et al. on LoRA (14) and Kingma and Ba on Adam (17).</p>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2606.02211">Consistency Training while Mitigating Obfuscation via Rate Matching</a> <span>Imran et al. · 2026 · <a href="https://www.lesswrong.com/posts/z2zYWnbGjcs6ypbsj/consistency-training-while-mitigating-obfuscation-via-rate">LessWrong post</a></span></li>
+        <li><a href="https://arxiv.org/abs/2606.03810">Consistency Training Can Entrench Misalignment</a> <span>Africa and Mani · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.25650">Consistency Training Suppresses Cue Following Without Teaching Cue Selectivity</a> <span>Gupta et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2403.05518">Bias-Augmented Consistency Training Reduces Biased Reasoning in Chain-of-Thought</a> <span>Chua et al. · 2024</span></li>
+        <li><a href="https://arxiv.org/abs/1809.10610">Counterfactual Fairness in Text Classification through Robustness</a> <span>Garg et al. · AIES 2019</span></li>
+        <li><a href="https://arxiv.org/abs/1904.12848">Unsupervised Data Augmentation for Consistency Training</a> <span>Xie et al. · NeurIPS 2020</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>How advice and training examples affect later decisions</h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2608.19197">SPADE: Self-Play in Adaptive Synthetic Executable Environments</a> <span>Liu et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2610.04604">Anticipating the Consequences of Curriculum Decisions with Large Language Models</a> <span>Pappalardo et al. · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2607.06596">Calibration-Family Overfit: Why Trusted Sabotage Monitors Don't Transfer Across Lineages</a> <span>Pinto · 2026</span></li>
+        <li><a href="https://arxiv.org/abs/2502.04313">Great Models Think Alike and this Undermines AI Oversight</a> <span>Goel et al. · 2025</span></li>
+        <li><a href="https://arxiv.org/abs/2610.29178">Correlated Failures of AI Approval Monitors</a> <span>Zanolini · 2026</span></li>
+        <li><a href="https://www.lesswrong.com/posts/hjMy4ZxS5ogA9cTYK/explore-understand-distill">How I Think About My Research Process: Explore, Understand, Distill</a> <span>Nanda · LessWrong 2025</span></li>
+      </ul>
+    </div>
+  </details>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('references')
+  const tools = root.querySelector('.py-filter')
+  const search = tools.querySelector('input')
+  const count = tools.querySelector('output')
+  const button = tools.querySelector('button')
+  const groups = [...root.querySelectorAll('details')]
+  const normalise = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'")
+  const rows = groups.map(group => ({
+    group,
+    sections: [...group.querySelectorAll('div')].map(section => ({
+      section,
+      entries: [...section.querySelectorAll('li')].map(item => ({
+        item,
+        studies: section.dataset.studies?.split(" ") || [(item.querySelector('a[href*="gallery.html#"]') || section.querySelector('h3 a'))?.hash.slice(1)],
+        text: normalise([group.querySelector('summary').textContent, section.querySelector('h3').textContent,
+          item.textContent, item.querySelector('a').href].join(' '))
+      }))
+    }))
+  }))
+  const updateButton = () => {
+    button.textContent = groups.filter(group => !group.hidden).every(group => group.open) ? 'Collapse all' : 'Show all'
+  }
+  let previous
+  function filter() {
+    const query = normalise(search.value.trim())
+    const terms = query.split(/\s+/)
+    if (query && !previous) previous = groups.filter(group => group.open)
+    let total = 0
+    for (const {group, sections} of rows) {
+      const before = total
+      for (const {section, entries} of sections) {
+        const start = total
+        for (const {item, studies, text} of entries) {
+          item.hidden = !terms.every(term => /^\d{1,2}$/.test(term) ? studies.includes(term.padStart(2, '0')) : text.includes(term))
+          if (!item.hidden) total++
+        }
+        section.hidden = start === total
+      }
+      group.hidden = total === before
+      if (query) group.open = !group.hidden
+      else if (previous) group.open = previous.includes(group)
+    }
+    if (!query) previous = null
+    count.textContent = query ? (total === 0 ? 'No matches' : total === 1 ? '1 match' : total + ' matches') : ''
+    button.hidden = total === 0
+    updateButton()
+  }
+  button.addEventListener('click', () => {
+    const open = groups.some(group => !group.hidden && !group.open)
+    for (const group of groups) group.open = open && !group.hidden
+    updateButton()
+  })
+  groups.forEach(group => group.addEventListener('toggle', updateButton))
+  search.addEventListener('input', filter)
+  tools.hidden = false
+})()
+</script>
+```
